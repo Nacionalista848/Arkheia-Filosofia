@@ -3,966 +3,784 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enciclopedia de Filosofía y Teorías Políticas</title>
+    <title>Enciclopedia de Filósofos y sus Teorías</title>
     <style>
         :root {
-            --fondo: #f6f4ef;
-            --superficie: #ffffff;
-            --borde: #d9d3c7;
-            --texto: #1e1d1b;
-            --secundario: #524e49;
-            --acento: #2b4c7e;
-            --acento-oscuro: #1d3559;
-            --resalte: #eef3fa;
-            --etiqueta: #ece8df;
+            --fondo: #f4f0e8;
+            --tarjeta: #ffffff;
+            --texto: #23201e;
+            --suave: #57524d;
+            --acento: #7c4a21;
+            --acento-oscuro: #5a3415;
+            --etiqueta: #ece4d8;
+            --borde-suave: #e6dfd3;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
 
         body {
             background-color: var(--fondo);
             color: var(--texto);
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.7;
+            line-height: 1.65;
         }
 
         header {
-            background-color: var(--superficie);
-            border-bottom: 2px solid var(--borde);
-            padding: 2rem 1.25rem;
-        }
-
-        .header-inner {
-            max-width: 1120px;
-            margin: 0 auto;
-        }
-
-        .enciclopedia-tag {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--acento);
-            background: var(--resalte);
-            padding: 4px 10px;
-            border-radius: 4px;
-            margin-bottom: 0.6rem;
+            background: linear-gradient(135deg, #1f1c1a 0%, #362f2a 100%);
+            color: #f4f0e8;
+            text-align: center;
+            padding: 3rem 1.2rem 2.4rem;
         }
 
         header h1 {
-            font-family: 'Linux Libertine', Georgia, 'Times New Roman', serif;
-            font-size: 2.3rem;
-            font-weight: 600;
-            border-bottom: 1px solid var(--borde);
-            padding-bottom: 0.5rem;
-            margin-bottom: 0.8rem;
+            font-family: Georgia, serif;
+            font-size: 2.35rem;
+            margin-bottom: 0.6rem;
         }
 
         header p {
-            color: var(--secundario);
-            max-width: 820px;
-            margin-bottom: 1.3rem;
-            font-size: 1rem;
+            color: #d8d1c5;
+            max-width: 740px;
+            margin: 0 auto 1.5rem auto;
+            font-size: 1.02rem;
         }
 
-        .barra-busqueda {
+        .search-form {
             display: flex;
-            flex-wrap: wrap;
+            justify-content: center;
             gap: 0.5rem;
-            margin-bottom: 1rem;
+            max-width: 600px;
+            margin: 0 auto 1.2rem auto;
+            flex-wrap: wrap;
         }
 
-        .barra-busqueda input {
+        .search-form input {
             flex: 1;
             min-width: 240px;
-            padding: 11px 15px;
-            border: 1px solid #b8b0a2;
-            border-radius: 4px;
+            padding: 12px 18px;
+            border-radius: 25px;
+            border: none;
             font-size: 1rem;
-            background: #fff;
-            color: var(--texto);
+            outline: none;
         }
 
-        .barra-busqueda button {
-            padding: 11px 18px;
-            border: 1px solid var(--acento);
-            border-radius: 4px;
+        .search-form button {
+            padding: 12px 22px;
+            border-radius: 25px;
+            border: none;
             background-color: var(--acento);
             color: #fff;
             font-weight: 600;
-            cursor: pointer;
             font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
         }
 
-        .barra-busqueda button:hover {
+        .search-form button:hover {
             background-color: var(--acento-oscuro);
         }
 
-        .barra-busqueda button.secundario {
-            background-color: var(--etiqueta);
-            color: var(--texto);
-            border-color: #b8b0a2;
+        .search-form button.btn-limpiar {
+            background-color: #57524d;
         }
 
-        .barra-busqueda button.secundario:hover {
-            background-color: #dfd9cc;
+        .search-form button.btn-limpiar:hover {
+            background-color: #3f3b37;
         }
 
-        .filtros-grupo {
+        .filtros-epoca {
             display: flex;
+            justify-content: center;
             flex-wrap: wrap;
-            gap: 0.45rem;
-            align-items: center;
-            margin-bottom: 0.6rem;
+            gap: 0.5rem;
+            max-width: 840px;
+            margin: 0 auto;
         }
 
-        .filtro-label {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--secundario);
-            margin-right: 0.25rem;
-        }
-
-        .chip-btn {
-            padding: 5px 12px;
-            border: 1px solid var(--borde);
-            border-radius: 4px;
-            background: var(--fondo);
-            color: var(--texto);
+        .filtro-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #f4f0e8;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 16px;
             font-size: 0.85rem;
             cursor: pointer;
+            transition: all 0.2s;
         }
 
-        .chip-btn.activo {
-            background: var(--acento);
-            color: #fff;
+        .filtro-btn:hover, .filtro-btn.activo {
+            background-color: var(--acento);
             border-color: var(--acento);
+        }
+
+        .estado-resultados {
+            max-width: 1180px;
+            margin: 1.5rem auto 0;
+            padding: 0 1.2rem;
+            color: var(--suave);
             font-weight: 600;
-        }
-
-        .layout {
-            max-width: 1120px;
-            margin: 1.5rem auto 3rem;
-            padding: 0 1.25rem;
-        }
-
-        .indice-box {
-            background: var(--superficie);
-            border: 1px solid var(--borde);
-            border-left: 4px solid var(--acento);
-            padding: 1rem 1.25rem;
-            margin-bottom: 1.25rem;
-            border-radius: 4px;
-        }
-
-        .indice-box h2 {
             font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--secundario);
-            margin-bottom: 0.6rem;
         }
 
-        .indice-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem 0.9rem;
-            font-size: 0.9rem;
+        main {
+            max-width: 1180px;
+            margin: 1.2rem auto 2.5rem;
+            padding: 0 1.2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.8rem;
         }
 
-        .indice-links a {
-            color: var(--acento);
-            text-decoration: none;
-        }
-
-        .indice-links a:hover {
-            text-decoration: underline;
-        }
-
-        .barra-estado {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.2rem;
-            font-size: 0.92rem;
-            color: var(--secundario);
-            font-weight: 600;
-        }
-
-        .articulos-lista {
+        .tarjeta {
+            background-color: var(--tarjeta);
+            border-radius: 12px;
+            padding: 1.8rem;
+            border-top: 5px solid var(--acento);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .articulo {
-            background: var(--superficie);
-            border: 1px solid var(--borde);
-            border-radius: 4px;
-            padding: 1.5rem;
-            scroll-margin-top: 20px;
-        }
-
-        .articulo-cabecera {
-            display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            border-bottom: 1px solid var(--borde);
-            padding-bottom: 0.6rem;
-            margin-bottom: 0.9rem;
         }
 
-        .articulo h2 {
-            font-family: 'Linux Libertine', Georgia, 'Times New Roman', serif;
-            font-size: 1.65rem;
-            font-weight: 600;
-        }
-
-        .badges {
-            display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-        }
-
-        .badge {
+        .epoca {
             font-size: 0.78rem;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 3px;
-            background: var(--resalte);
-            color: var(--acento);
-            border: 1px solid #c9d7ec;
-        }
-
-        .badge.epoca {
-            background: var(--etiqueta);
-            color: var(--secundario);
-            border-color: var(--borde);
-        }
-
-        .ficha-grid {
-            display: grid;
-            grid-template-columns: 2.2fr 1fr;
-            gap: 1.25rem;
-            align-items: start;
-        }
-
-        @media (max-width: 820px) {
-            .ficha-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .subtitulo-wiki {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-top: 0.8rem;
-            margin-bottom: 0.3rem;
-            color: var(--texto);
-            border-bottom: 1px solid #ece8df;
-            padding-bottom: 2px;
-        }
-
-        .subtitulo-wiki:first-child {
-            margin-top: 0;
-        }
-
-        .articulo p {
-            margin-bottom: 0.65rem;
-            font-size: 0.96rem;
-        }
-
-        .infobox {
-            background: #faf9f6;
-            border: 1px solid var(--borde);
-            border-radius: 4px;
-            padding: 0.9rem 1rem;
-            font-size: 0.88rem;
-        }
-
-        .infobox-titulo {
-            font-weight: 700;
-            text-align: center;
-            background: var(--etiqueta);
-            padding: 6px;
-            margin: -0.9rem -1rem 0.75rem;
-            border-bottom: 1px solid var(--borde);
-            font-size: 0.9rem;
-        }
-
-        .infobox-fila {
-            margin-bottom: 0.55rem;
-            padding-bottom: 0.45rem;
-            border-bottom: 1px dashed #e2ddd2;
-        }
-
-        .infobox-fila:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .infobox-label {
-            font-weight: 700;
-            display: block;
-            color: var(--secundario);
-            font-size: 0.8rem;
             text-transform: uppercase;
+            letter-spacing: 0.85px;
+            color: var(--acento);
+            font-weight: 700;
         }
 
-        .tags {
+        .tarjeta h2 {
+            font-family: Georgia, serif;
+            font-size: 1.62rem;
+            margin: 0.3rem 0;
+        }
+
+        .teoria {
+            font-weight: 700;
+            font-size: 1.03rem;
+            color: var(--texto);
+            margin-bottom: 0.85rem;
+            display: block;
+        }
+
+        .seccion-titulo {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            color: var(--acento);
+            font-weight: 700;
+            margin-top: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .tarjeta p {
+            color: #36322f;
+            font-size: 0.95rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .conceptos {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.35rem;
-            margin-top: 0.25rem;
+            gap: 0.4rem;
+            margin-top: 0.4rem;
         }
 
-        .tag {
-            background: var(--etiqueta);
-            padding: 2px 8px;
-            border-radius: 3px;
-            font-size: 0.78rem;
+        .concepto-tag {
+            background-color: var(--etiqueta);
+            color: var(--texto);
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 12px;
             font-weight: 600;
+        }
+
+        .biblio {
+            margin-top: 0.95rem;
+            padding: 0.75rem 0.95rem;
+            background-color: #faf7f2;
+            border-radius: 8px;
+            border: 1px solid var(--borde-suave);
+            font-size: 0.86rem;
+            color: var(--suave);
+        }
+
+        .biblio-titulo {
+            font-weight: 700;
+            color: var(--acento);
+            text-transform: uppercase;
+            font-size: 0.76rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .biblio ul {
+            padding-left: 1.1rem;
+        }
+
+        .biblio li {
+            margin-bottom: 0.2rem;
+        }
+
+        .cita {
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            background-color: #faf7f2;
+            border-left: 4px solid var(--acento);
+            font-style: italic;
+            color: var(--suave);
+            font-size: 0.92rem;
         }
 
         .sin-resultados {
             display: none;
-            background: var(--superficie);
-            border: 1px solid var(--borde);
-            padding: 2rem;
             text-align: center;
-            border-radius: 4px;
+            max-width: 620px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .referencias-generales {
+            max-width: 1180px;
+            margin: 0 auto 3rem;
+            padding: 0 1.2rem;
+        }
+
+        .referencias-box {
+            background: var(--tarjeta);
+            border-radius: 12px;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid var(--acento);
+        }
+
+        .referencias-box h2 {
+            font-family: Georgia, serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .referencias-box ul {
+            padding-left: 1.25rem;
+            color: var(--suave);
+            font-size: 0.93rem;
+        }
+
+        .referencias-box li {
+            margin-bottom: 0.4rem;
         }
 
         footer {
             text-align: center;
-            padding: 1.5rem;
-            border-top: 1px solid var(--borde);
-            color: var(--secundario);
-            font-size: 0.88rem;
-            background: var(--superficie);
+            padding: 2rem 1rem;
+            background-color: #23201e;
+            color: #d8d1c5;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
 
-<header>
-    <div class="header-inner">
-        <span class="enciclopedia-tag">Enciclopedia Digital • Filosofía y Política</span>
-        <h1>Filósofos, Teorías Políticas y Corrientes</h1>
-        <p>Consulta artículos amplios con contexto histórico, tesis centrales, obras y conceptos clave. Busca por autor, teoría política (como <em>conservadurismo, liberalismo, socialismo, marxismo, anarquismo, utilitarismo</em>) o tema.</p>
+    <header>
+        <h1>Enciclopedia de Filósofos y sus Teorías</h1>
+        <p>Busca por filósofo, teoría política, corriente, obra o referencia bibliográfica (por ejemplo: <em>conservadurismo, burke, liberalismo, marxismo, anarquismo, utilitarismo, contrato social, caverna</em>) y presiona Buscar o Enter.</p>
 
-        <form class="barra-busqueda" onsubmit="enviarBusqueda(event)">
-            <input type="text" id="buscador" placeholder="Buscar en toda la enciclopedia (ej. conservadurismo, marxismo, locke, caverna)..." oninput="filtrar()">
+        <form class="search-form" onsubmit="ejecutarBusqueda(event)">
+            <input type="text" id="buscador" placeholder="Buscar filósofo, teoría política, obra o autor..." oninput="filtrar()">
             <button type="submit">Buscar</button>
-            <button type="button" class="secundario" onclick="resetearTodo()">Limpiar / Ver todo</button>
+            <button type="button" class="btn-limpiar" onclick="limpiarBusqueda()">Ver todos</button>
         </form>
 
-        <div class="filtros-grupo">
-            <span class="filtro-label">Tipo:</span>
-            <button class="chip-btn activo" data-tipo-grupo onclick="setTipo('todos', this)">Todo</button>
-            <button class="chip-btn" data-tipo-grupo onclick="setTipo('teoria-politica', this)">Teorías políticas</button>
-            <button class="chip-btn" data-tipo-grupo onclick="setTipo('filosofo', this)">Filósofos</button>
-            <button class="chip-btn" data-tipo-grupo onclick="setTipo('corriente', this)">Corrientes filosóficas</button>
+        <div class="filtros-epoca">
+            <button class="filtro-btn activo" onclick="filtrarPorEpoca('todas', this)">Todas las épocas</button>
+            <button class="filtro-btn" onclick="filtrarPorEpoca('antiguedad', this)">Antigüedad</button>
+            <button class="filtro-btn" onclick="filtrarPorEpoca('modernidad', this)">Modernidad</button>
+            <button class="filtro-btn" onclick="filtrarPorEpoca('ilustracion', this)">Ilustración</button>
+            <button class="filtro-btn" onclick="filtrarPorEpoca('contemporanea', this)">Contemporánea</button>
         </div>
+    </header>
 
-        <div class="filtros-grupo">
-            <span class="filtro-label">Época:</span>
-            <button class="chip-btn activo" data-epoca-grupo onclick="setEpoca('todas', this)">Todas</button>
-            <button class="chip-btn" data-epoca-grupo onclick="setEpoca('antiguedad', this)">Antigüedad</button>
-            <button class="chip-btn" data-epoca-grupo onclick="setEpoca('modernidad', this)">Modernidad</button>
-            <button class="chip-btn" data-epoca-grupo onclick="setEpoca('ilustracion', this)">Ilustración</button>
-            <button class="chip-btn" data-epoca-grupo onclick="setEpoca('contemporanea', this)">Contemporánea</button>
-        </div>
-    </div>
-</header>
-
-<div class="layout">
-    <nav class="indice-box">
-        <h2>Índice rápido de artículos</h2>
-        <div class="indice-links">
-            <a href="#conservadurismo">Conservadurismo</a>
-            <a href="#liberalismo">Liberalismo</a>
-            <a href="#socialismo">Socialismo y Marxismo</a>
-            <a href="#anarquismo">Anarquismo</a>
-            <a href="#utilitarismo">Utilitarismo</a>
-            <a href="#contractualismo">Contractualismo</a>
-            <a href="#maquiavelo">Maquiavelo</a>
-            <a href="#hobbes">Hobbes</a>
-            <a href="#locke">John Locke</a>
-            <a href="#burke">Edmund Burke</a>
-            <a href="#montesquieu">Montesquieu</a>
-            <a href="#rousseau">Rousseau</a>
-            <a href="#marx">Karl Marx</a>
-            <a href="#rawls">John Rawls</a>
-            <a href="#socrates">Sócrates</a>
-            <a href="#platon">Platón</a>
-            <a href="#aristoteles">Aristóteles</a>
-            <a href="#kant">Immanuel Kant</a>
-        </div>
-    </nav>
-
-    <div class="barra-estado">
-        <span id="contador">Mostrando 18 artículos</span>
-        <span>Consejo: escribe sin tildes si prefieres (ej. "utilitarismo", "anarquismo", "platon").</span>
-    </div>
+    <div class="estado-resultados" id="contador">Mostrando 14 fichas ampliadas</div>
 
     <div class="sin-resultados" id="sinResultados">
-        <h3>Sin resultados para esta búsqueda</h3>
-        <p style="margin-top:0.5rem; color:#524e49;">Prueba con otra palabra o haz clic en <strong>Limpiar / Ver todo</strong>.</p>
+        <h3>No encontramos coincidencias exactas</h3>
+        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con palabras como <strong>conservadurismo, liberalismo, marxismo, anarquismo, utilitarismo, contrato social, burke</strong> o haz clic en <strong>Ver todos</strong>.</p>
     </div>
 
-    <main class="articulos-lista" id="listaArticulos">
-
+    <main id="grid">
         <!-- 1. CONSERVADURISMO -->
-        <article class="articulo" id="conservadurismo" data-tipo="teoria-politica" data-epoca="ilustracion">
-            <div class="articulo-cabecera">
+        <article class="tarjeta" data-epoca="ilustracion">
+            <div>
+                <span class="epoca">Teoría Política • Ilustración y Tradición Moderna</span>
                 <h2>Conservadurismo</h2>
-                <div class="badges">
-                    <span class="badge">Teoría política</span>
-                    <span class="badge epoca">Ilustración / Contemporánea</span>
+                <span class="teoria">Continuidad Histórica, Instituciones y Reforma Gradual</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>El <strong>conservadurismo</strong> es una tradición de pensamiento político y social que enfatiza el valor de la continuidad histórica, las instituciones heredadas, el orden social y la prudencia ante cambios abruptos o esquemas puramente abstractos.</p>
+                <p>Frente a la idea de rediseñar la sociedad desde cero mediante planes racionales abstractos, argumenta que las leyes, costumbres y prácticas sociales decantadas por el tiempo incorporan experiencia práctica y sabiduría colectiva que conviene preservar y reformar de manera gradual.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Conservadurismo</span>
+                    <span class="concepto-tag">Tradición</span>
+                    <span class="concepto-tag">Reforma gradual</span>
+                    <span class="concepto-tag">Orden e instituciones</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Burke, E. (1790). <em>Reflexiones sobre la revolución en Francia</em>.</li>
+                        <li>Scruton, R. (2001). <em>The Meaning of Conservatism</em>.</li>
+                        <li>Oakeshott, M. (1962). <em>Rationalism in Politics and Other Essays</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Definición y tesis central</h3>
-                    <p>El <strong>conservadurismo</strong> es una tradición de pensamiento político y social que valora la continuidad histórica, las instituciones heredadas, el orden social y la prudencia frente a los cambios bruscos o revolucionarios.</p>
-                    <p>A diferencia de las propuestas que buscan rediseñar la sociedad desde cero a partir de teorías abstractas, el conservadurismo sostiene que las costumbres, leyes y prácticas probadas en el tiempo acumulan experiencia colectiva que no debe destruirse a la ligera.</p>
-
-                    <h3 class="subtitulo-wiki">Rasgos principales</h3>
-                    <p>Suele defender el <strong>cambio gradual o reforma prudente</strong>, la importancia de la familia, la religión o la comunidad como mediadores sociales, el respeto por el Estado de derecho y una visión cautelosa sobre la naturaleza humana.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Ficha enciclopédica</div>
-                    <div class="infobox-fila"><span class="infobox-label">Referente clásico</span>Edmund Burke</div>
-                    <div class="infobox-fila"><span class="infobox-label">Ideas clave</span>Tradición, orden, reforma gradual, instituciones</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Conservadurismo</span><span class="tag">Política</span><span class="tag">Tradición</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"Una disposición a conservar y una capacidad para mejorar, tomadas juntas, constituirían el estándar del estadista."</div>
         </article>
 
         <!-- 2. LIBERALISMO -->
-        <article class="articulo" id="liberalismo" data-tipo="teoria-politica" data-epoca="modernidad">
-            <div class="articulo-cabecera">
+        <article class="tarjeta" data-epoca="modernidad">
+            <div>
+                <span class="epoca">Teoría Política • Modernidad e Ilustración</span>
                 <h2>Liberalismo</h2>
-                <div class="badges">
-                    <span class="badge">Teoría política</span>
-                    <span class="badge epoca">Modernidad / Ilustración</span>
+                <span class="teoria">Libertad Individual, Derechos Fundamentales y Constitucionalismo</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>El <strong>liberalismo</strong> sitúa al individuo, sus libertades civiles y políticas, la igualdad ante la ley y los límites constitucionales al poder estatal en el centro de la organización política.</p>
+                <p>A lo largo de su historia ha abarcado desde el liberalismo clásico —enfocado en derechos de propiedad, tolerancia, mercado y limitación del Estado— hasta el liberalismo social o igualitario, que vincula la libertad efectiva con la justicia y la igualdad de oportunidades.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Liberalismo</span>
+                    <span class="concepto-tag">Derechos individuales</span>
+                    <span class="concepto-tag">Estado de derecho</span>
+                    <span class="concepto-tag">Tolerancia y libertad</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Locke, J. (1689). <em>Segundo tratado sobre el gobierno civil</em>.</li>
+                        <li>Mill, J. S. (1859). <em>Sobre la libertad</em>.</li>
+                        <li>Rawls, J. (1971). <em>Teoría de la justicia</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Definición y tesis central</h3>
-                    <p>El <strong>liberalismo</strong> es una corriente filosófica y política centrada en la libertad individual, la igualdad ante la ley, los derechos fundamentales y la limitación del poder del Estado.</p>
-                    <p>En su vertiente clásica enfatiza las libertades civiles, la propiedad privada y el gobierno constitucional; en el liberalismo social o igualitario se añade la preocupación por asegurar oportunidades reales y condiciones de justicia.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Ficha enciclopédica</div>
-                    <div class="infobox-fila"><span class="infobox-label">Autores vinculados</span>John Locke, Montesquieu, John Rawls</div>
-                    <div class="infobox-fila"><span class="infobox-label">Ideas clave</span>Libertad individual, derechos, constitucionalismo</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Liberalismo</span><span class="tag">Derechos</span><span class="tag">Política</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"Sobre sí mismo, sobre su propio cuerpo y mente, el individuo es soberano." — John Stuart Mill</div>
         </article>
 
         <!-- 3. SOCIALISMO Y MARXISMO -->
-        <article class="articulo" id="socialismo" data-tipo="teoria-politica" data-epoca="contemporanea">
-            <div class="articulo-cabecera">
+        <article class="tarjeta" data-epoca="contemporanea">
+            <div>
+                <span class="epoca">Teoría Política y Económica • Siglos XIX–XX</span>
                 <h2>Socialismo y Marxismo</h2>
-                <div class="badges">
-                    <span class="badge">Teoría política</span>
-                    <span class="badge epoca">Contemporánea</span>
+                <span class="teoria">Materialismo Histórico, Lucha de Clases y Justicia Social</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>El <strong>socialismo</strong> comprende diversas corrientes que promueven la propiedad social o colectiva de los medios de producción, la cooperación, la equidad y la superación de desigualdades estructurales.</p>
+                <p>El <strong>marxismo</strong>, formulado por Karl Marx y Friedrich Engels, analiza el desarrollo histórico a través del <strong>materialismo histórico</strong>: las fuerzas y relaciones de producción conforman la base económica sobre la que se levantan instituciones jurídicas, políticas e ideológicas, motorizadas por los conflictos entre clases sociales.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Socialismo</span>
+                    <span class="concepto-tag">Marxismo</span>
+                    <span class="concepto-tag">Materialismo histórico</span>
+                    <span class="concepto-tag">Lucha de clases</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Marx, K. y Engels, F. (1848). <em>Manifiesto del Partido Comunista</em>.</li>
+                        <li>Marx, K. (1867). <em>El capital</em> (Libro I).</li>
+                        <li>Hobsbawm, E. (2011). <em>Cómo cambiar el mundo: Marx y el marxismo</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Definición y tesis central</h3>
-                    <p>El <strong>socialismo</strong> abarca diversas teorías políticas, sociales y económicas que ponen énfasis en la propiedad colectiva o social de los medios de producción, la cooperación, la reducción de desigualdades y la justicia social.</p>
-                    <p>El <strong>marxismo</strong>, desarrollado por Karl Marx y Friedrich Engels, analiza la historia a través del <strong>materialismo histórico</strong> y la <strong>lucha de clases</strong>, examinando cómo las relaciones económicas moldean las instituciones políticas y sociales.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Ficha enciclopédica</div>
-                    <div class="infobox-fila"><span class="infobox-label">Autores vinculados</span>Karl Marx, Friedrich Engels</div>
-                    <div class="infobox-fila"><span class="infobox-label">Ideas clave</span>Lucha de clases, propiedad colectiva, economía política</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Socialismo</span><span class="tag">Marxismo</span><span class="tag">Clases sociales</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"La historia de toda sociedad hasta nuestros días es la historia de las luchas de clases." — Marx y Engels</div>
         </article>
 
         <!-- 4. ANARQUISMO -->
-        <article class="articulo" id="anarquismo" data-tipo="teoria-politica" data-epoca="contemporanea">
-            <div class="articulo-cabecera">
+        <article class="tarjeta" data-epoca="contemporanea">
+            <div>
+                <span class="epoca">Teoría Política • Siglos XIX–XX</span>
                 <h2>Anarquismo</h2>
-                <div class="badges">
-                    <span class="badge">Teoría política</span>
-                    <span class="badge epoca">Contemporánea</span>
+                <span class="teoria">Crítica al Estado, Autogestión y Apoyo Mutuo</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>El <strong>anarquismo</strong> es una corriente de filosofía política que cuestiona la legitimidad del Estado y de toda autoridad coercitiva impuesta jerárquicamente, defendiendo la libertad plena, la autonomía individual y la organización social voluntaria.</p>
+                <p>Sus distintas tradiciones —como el mutualismo, el anarcosindicalismo, el anarcocomunismo y el anarquismo individualista— plantean alternativas de coordinación económica y comunitaria mediante federaciones libres, consejos o acuerdos mutuos sin coerción estatal.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Anarquismo</span>
+                    <span class="concepto-tag">Antiestatismo</span>
+                    <span class="concepto-tag">Apoyo mutuo</span>
+                    <span class="concepto-tag">Autogestión</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Proudhon, P.-J. (1840). <em>¿Qué es la propiedad?</em></li>
+                        <li>Kropotkin, P. (1902). <em>El apoyo mutuo: un factor de la evolución</em>.</li>
+                        <li>Woodcock, G. (1962). <em>Anarchism: A History of Libertarian Ideas and Movements</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Definición y tesis central</h3>
-                    <p>El <strong>anarquismo</strong> es una filosofía política que rechaza el Estado, la autoridad coercitiva impuesta y las estructuras de dominación jerárquica, proponiendo la organización social mediante la cooperación voluntaria, el apoyo mutuo y la autonomía.</p>
-                    <p>Cuenta con distintas ramas —como el anarquismo social/colectivista y el anarquismo individualista— que discuten cómo organizar la economía y la vida comunitaria sin un Estado centralizado.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Ficha enciclopédica</div>
-                    <div class="infobox-fila"><span class="infobox-label">Ideas clave</span>Antiestatismo, apoyo mutuo, autonomía, cooperación</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Anarquismo</span><span class="tag">Política</span><span class="tag">Autonomía</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"La libertad es la madre, no la hija, del orden." — Pierre-Joseph Proudhon</div>
         </article>
 
         <!-- 5. UTILITARISMO -->
-        <article class="articulo" id="utilitarismo" data-tipo="corriente" data-epoca="ilustracion">
-            <div class="articulo-cabecera">
+        <article class="tarjeta" data-epoca="ilustracion">
+            <div>
+                <span class="epoca">Ética y Filosofía Política • Ilustración y Siglo XIX</span>
                 <h2>Utilitarismo</h2>
-                <div class="badges">
-                    <span class="badge">Corriente filosófica</span>
-                    <span class="badge epoca">Ilustración / Contemporánea</span>
+                <span class="teoria">Consecuencialismo y Principio de Mayor Felicidad</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>El <strong>utilitarismo</strong> es una teoría ética y política consecuencialista que evalúa la corrección moral de una acción, ley o institución según sus resultados para maximizar la utilidad, el bienestar o la felicidad y minimizar el sufrimiento.</p>
+                <p>Mientras Jeremy Bentham enfatizó el cálculo cuantitativo del placer y el dolor, John Stuart Mill introdujo distinciones cualitativas entre placeres superiores (intelectuales, morales y estéticos) e inferiores, conectando el bienestar individual con la libertad y la justicia.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Utilitarismo</span>
+                    <span class="concepto-tag">Consecuencialismo</span>
+                    <span class="concepto-tag">Mayor felicidad</span>
+                    <span class="concepto-tag">Bienestar</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Bentham, J. (1789). <em>Introducción a los principios de la moral y la legislación</em>.</li>
+                        <li>Mill, J. S. (1861). <em>El utilitarismo</em>.</li>
+                        <li>Singer, P. (1979). <em>Ética práctica</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Definición y tesis central</h3>
-                    <p>El <strong>utilitarismo</strong> es una teoría ética y política consecuencialista según la cual la acción moralmente correcta es aquella que produce la mayor felicidad o bienestar para el mayor número de personas.</p>
-                    <p>Impulsado por pensadores como Jeremy Bentham y John Stuart Mill, evalúa las leyes, políticas públicas y decisiones morales por sus consecuencias reales en el bienestar humano.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Ficha enciclopédica</div>
-                    <div class="infobox-fila"><span class="infobox-label">Autores vinculados</span>Jeremy Bentham, John Stuart Mill</div>
-                    <div class="infobox-fila"><span class="infobox-label">Ideas clave</span>Consecuencialismo, bienestar, mayor felicidad</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Utilitarismo</span><span class="tag">Ética</span><span class="tag">Bienestar</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"Es mejor ser un ser humano insatisfecho que un cerdo satisfecho." — John Stuart Mill</div>
         </article>
 
         <!-- 6. CONTRACTUALISMO -->
-        <article class="articulo" id="contractualismo" data-tipo="teoria-politica" data-epoca="modernidad">
-            <div class="articulo-cabecera">
+        <article class="tarjeta" data-epoca="modernidad">
+            <div>
+                <span class="epoca">Teoría Política • Modernidad e Ilustración</span>
                 <h2>Contractualismo</h2>
-                <div class="badges">
-                    <span class="badge">Teoría política</span>
-                    <span class="badge epoca">Modernidad / Ilustración</span>
+                <span class="teoria">El Contrato Social y la Legitimidad del Poder</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>El <strong>contractualismo</strong> sostiene que la sociedad organizada y la autoridad política se justifican a partir de un pacto o <strong>contrato social</strong> entre personas libres o racionales, superando las explicaciones puramente divinas o naturalistas del poder.</p>
+                <p>Los autores contractualistas varían en su diagnóstico del estado de naturaleza y el alcance del pacto: Hobbes prioriza la seguridad y el orden soberano; Locke, los derechos naturales y el consentimiento; Rousseau, la soberanía popular y la voluntad general; Rawls, la justicia imparcial.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Contractualismo</span>
+                    <span class="concepto-tag">Contrato social</span>
+                    <span class="concepto-tag">Estado de naturaleza</span>
+                    <span class="concepto-tag">Soberanía</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Hobbes, T. (1651). <em>Leviatán</em>.</li>
+                        <li>Rousseau, J.-J. (1762). <em>El contrato social</em>.</li>
+                        <li>Rawls, J. (1971). <em>Teoría de la justicia</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Definición y tesis central</h3>
-                    <p>El <strong>contractualismo</strong> explica el origen y la legitimidad de la sociedad y del Estado a partir de un pacto o <strong>contrato social</strong> (explícito o hipotético) entre individuos.</p>
-                    <p>Cada autor interpreta ese pacto de forma distinta: Hobbes lo vincula al orden y la seguridad; Locke, a la protección de derechos naturales; Rousseau, a la voluntad general y la soberanía popular.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Ficha enciclopédica</div>
-                    <div class="infobox-fila"><span class="infobox-label">Autores vinculados</span>Hobbes, Locke, Rousseau, Rawls</div>
-                    <div class="infobox-fila"><span class="infobox-label">Ideas clave</span>Contrato social, estado de naturaleza, legitimidad</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Contractualismo</span><span class="tag">Contrato social</span><span class="tag">Estado</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"Encontrar una forma de asociación que defienda y proteja con toda la fuerza común la persona y los bienes de cada asociado." — Rousseau</div>
         </article>
 
-        <!-- 7. MAQUIAVELO -->
-        <article class="articulo" id="maquiavelo" data-tipo="filosofo" data-epoca="modernidad">
-            <div class="articulo-cabecera">
-                <h2>Nicolás Maquiavelo (1469–1527)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Modernidad</span>
+        <!-- 7. MAQUIAVELO Y REALISMO POLÍTICO -->
+        <article class="tarjeta" data-epoca="modernidad">
+            <div>
+                <span class="epoca">Renacimiento y Modernidad • Florencia (1469 - 1527)</span>
+                <h2>Nicolás Maquiavelo</h2>
+                <span class="teoria">Realismo Político, Virtù, Fortuna y Razón de Estado</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>Maquiavelo inauguró el <strong>realismo político</strong> moderno al estudiar la política tal como opera en los hechos históricos y en las relaciones de poder, más allá de cómo se desearía que fuera en tratados idealistas.</p>
+                <p>Analizó cómo los gobernantes adquieren, conservan y pierden el poder mediante la <em>virtù</em> (capacidad estratégica, decisión, energía y adaptación a las circunstancias) frente a la <em>fortuna</em> (el azar y los acontecimientos imprevisibles), tanto en principados como en repúblicas.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Realismo político</span>
+                    <span class="concepto-tag">El Príncipe</span>
+                    <span class="concepto-tag">Virtù y fortuna</span>
+                    <span class="concepto-tag">Poder político</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Maquiavelo, N. (1532). <em>El Príncipe</em>.</li>
+                        <li>Maquiavelo, N. (1531). <em>Discursos sobre la primera década de Tito Livio</em>.</li>
+                        <li>Skinner, Q. (1981). <em>Machiavelli: A Very Short Introduction</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Contexto y obra</h3>
-                    <p>Pensador y diplomático florentino del Renacimiento, autor de <em>El Príncipe</em> y <em>Discursos sobre la primera década de Tito Livio</em>.</p>
-                    <h3 class="subtitulo-wiki">Aporte a la teoría política</h3>
-                    <p>Sentó bases del <strong>realismo político</strong> al analizar cómo funciona el poder en la práctica, distinguiendo la eficacia política y la estabilidad del Estado (<em>virtù</em> y <em>fortuna</em>) de los ideales morales abstractos.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Nicolás Maquiavelo</div>
-                    <div class="infobox-fila"><span class="infobox-label">Obras</span>El Príncipe, Discursos</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Realismo político, virtù y fortuna</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Realismo político</span><span class="tag">Poder</span><span class="tag">Maquiavelo</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"Conviene examinar cómo debe conducirse un príncipe en el modo de tratar a los súbditos y a los aliados." — Maquiavelo</div>
         </article>
 
-        <!-- 8. HOBBES -->
-        <article class="articulo" id="hobbes" data-tipo="filosofo" data-epoca="modernidad">
-            <div class="articulo-cabecera">
-                <h2>Thomas Hobbes (1588–1679)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Modernidad</span>
+        <!-- 8. MONTESQUIEU Y REPUBLICANISMO -->
+        <article class="tarjeta" data-epoca="ilustracion">
+            <div>
+                <span class="epoca">Ilustración • Francia (1689 - 1755)</span>
+                <h2>Montesquieu</h2>
+                <span class="teoria">Separación de Poderes, Leyes y Libertad Política</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>En <em>El espíritu de las leyes</em>, Montesquieu estudió las leyes como relaciones necesarias derivadas de la naturaleza de las cosas, ligadas a la forma de gobierno, el comercio, las costumbres y el entorno social.</p>
+                <p>Formuló una teoría clásica de la <strong>separación de poderes</strong> —legislativo, ejecutivo y judicial— y de contrapesos institucionales para impedir la concentración arbitraria de autoridad y resguardar la libertad de los ciudadanos.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Separación de poderes</span>
+                    <span class="concepto-tag">Republicanismo</span>
+                    <span class="concepto-tag">Controles y contrapesos</span>
+                    <span class="concepto-tag">Espíritu de las leyes</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Montesquieu (1748). <em>El espíritu de las leyes</em>.</li>
+                        <li>Montesquieu (1734). <em>Consideraciones sobre las causas de la grandeza de los romanos y de su decadencia</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Contexto y obra</h3>
-                    <p>Filósofo inglés marcado por las guerras civiles, autor de <em>Leviatán</em> (1651).</p>
-                    <h3 class="subtitulo-wiki">Teoría política</h3>
-                    <p>Propuso que sin un poder común los seres humanos viven en inseguridad constante y que mediante un contrato social establecen una autoridad soberana capaz de garantizar la paz y la ley.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Thomas Hobbes</div>
-                    <div class="infobox-fila"><span class="infobox-label">Obra principal</span>Leviatán</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Contractualismo, estado de naturaleza, soberanía</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Hobbes</span><span class="tag">Leviatán</span><span class="tag">Contrato social</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"Para que no se pueda abusar del poder es preciso que, por la disposición de las cosas, el poder frene al poder." — Montesquieu</div>
         </article>
 
-        <!-- 9. LOCKE -->
-        <article class="articulo" id="locke" data-tipo="filosofo" data-epoca="modernidad">
-            <div class="articulo-cabecera">
-                <h2>John Locke (1632–1704)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Modernidad</span>
+        <!-- 9. JOHN RAWLS Y JUSTICIA POLÍTICA -->
+        <article class="tarjeta" data-epoca="contemporanea">
+            <div>
+                <span class="epoca">Filosofía Política Contemporánea • EE. UU. (1921 - 2002)</span>
+                <h2>John Rawls</h2>
+                <span class="teoria">Justicia como Equidad, Velo de Ignorancia y Socialdemocracia Liberal</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>Rawls revitalizó la filosofía política normativa con su obra <em>Teoría de la justicia</em>, proponiendo determinar los principios de una sociedad justa desde una posición original hipotética cubierta por un <strong>velo de ignorancia</strong> (sin saber clase social, talentos, género o convicciones particulares).</p>
+                <p>De ese razonamiento derivó dos principios centrales: igual esquema de libertades básicas para todos y un principio de diferencia que permite desigualdades socioeconómicas solo si redundan en mayor beneficio de los miembros menos favorecidos de la sociedad.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Justicia como equidad</span>
+                    <span class="concepto-tag">Velo de ignorancia</span>
+                    <span class="concepto-tag">Liberalismo igualitario</span>
+                    <span class="concepto-tag">Principio de diferencia</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Rawls, J. (1971). <em>Teoría de la justicia</em>.</li>
+                        <li>Rawls, J. (1993). <em>El liberalismo político</em>.</li>
+                        <li>Rawls, J. (2001). <em>La justicia como equidad: una reformulación</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Teoría del conocimiento y política</h3>
-                    <p>Figura central del <strong>empirismo</strong> (<em>Ensayo sobre el entendimiento humano</em>) y del <strong>liberalismo político</strong> (<em>Segundo tratado sobre el gobierno civil</em>). Defendió los derechos naturales a la vida, la libertad y la propiedad, y el consentimiento de los gobernados.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">John Locke</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Empirismo, liberalismo, derechos naturales</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Locke</span><span class="tag">Liberalismo</span><span class="tag">Empirismo</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"La justicia es la primera virtud de las instituciones sociales, como lo es la verdad de los sistemas de pensamiento." — Rawls</div>
         </article>
 
-        <!-- 10. BURKE -->
-        <article class="articulo" id="burke" data-tipo="filosofo" data-epoca="ilustracion">
-            <div class="articulo-cabecera">
-                <h2>Edmund Burke (1729–1797)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Ilustración</span>
+        <!-- 10. ESTOICISMO -->
+        <article class="tarjeta" data-epoca="antiguedad">
+            <div>
+                <span class="epoca">Filosofía Helenística y Romana • Antigüedad</span>
+                <h2>Estoicismo</h2>
+                <span class="teoria">Ética de la Virtud, Razón Cósmica y Autodominio</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>El <strong>estoicismo</strong> concibe el cosmos ordenado por una razón universal (<em>logos</em>) y propone vivir en concordia con la naturaleza y la razón, cultivando la virtud (sabiduría, justicia, valentía y templanza) como el único bien propiamente moral.</p>
+                <p>Una de sus ideas más influyentes es distinguir entre lo que depende de nosotros (juicios, deseos, intenciones y acciones) y lo que no depende de nosotros (salud, fama, riqueza o sucesos externos), reduciendo el sufrimiento al entrenar la mente frente a las pasiones desordenadas.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Estoicismo</span>
+                    <span class="concepto-tag">Virtud</span>
+                    <span class="concepto-tag">Autocontrol</span>
+                    <span class="concepto-tag">Logos</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Epicteto (s. II d. C.). <em>Manual (Enquiridión)</em> y <em>Disertaciones</em>.</li>
+                        <li>Marco Aurelio (s. II d. C.). <em>Meditaciones</em>.</li>
+                        <li>Séneca (s. I d. C.). <em>Cartas morales a Lucilio</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Conservadurismo y crítica política</h3>
-                    <p>Estadista y filósofo político conocido por <em>Reflexiones sobre la revolución en Francia</em> (1790). Argumentó que el orden social depende de instituciones históricas, costumbres y reformas prudentes antes que de rupturas abruptas.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Edmund Burke</div>
-                    <div class="infobox-fila"><span class="infobox-label">Obra clave</span>Reflexiones sobre la revolución en Francia</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Conservadurismo clásico, prudencia política</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Burke</span><span class="tag">Conservadurismo</span><span class="tag">Tradición</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"No nos afectan las cosas mismas, sino las opiniones que tenemos sobre las cosas." — Epicteto</div>
         </article>
 
-        <!-- 11. MONTESQUIEU -->
-        <article class="articulo" id="montesquieu" data-tipo="filosofo" data-epoca="ilustracion">
-            <div class="articulo-cabecera">
-                <h2>Montesquieu (1689–1755)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Ilustración</span>
+        <!-- 11. SÓCRATES Y PLATÓN -->
+        <article class="tarjeta" data-epoca="antiguedad">
+            <div>
+                <span class="epoca">Filosofía Antigua • Atenas (Siglos V–IV a. C.)</span>
+                <h2>Sócrates y Platón</h2>
+                <span class="teoria">Mayéutica, Teoría de las Ideas y Alegoría de la Caverna</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p><strong>Sócrates</strong> transformó la filosofía al poner en el centro el examen ético de la vida, la definición conceptual y la <strong>mayéutica</strong>, dialogando para examinar opiniones y revelar contradicciones.</p>
+                <p><strong>Platón</strong> sistematizó el diálogo socrático y formuló la <strong>Teoría de las Ideas</strong>, separando el mundo sensible (mudable y aparente) del mundo inteligible de las esencias eternas, ilustrando el proceso educativo y filosófico mediante la <strong>Alegoría de la Caverna</strong> en <em>La República</em>.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Sócrates</span>
+                    <span class="concepto-tag">Platón</span>
+                    <span class="concepto-tag">Mayéutica</span>
+                    <span class="concepto-tag">Teoría de las Ideas</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Platón (s. IV a. C.). <em>Apología de Sócrates</em>; <em>Fedón</em>; <em>La República</em>.</li>
+                        <li>Jenofonte (s. IV a. C.). <em>Recuerdos de Sócrates</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Separación de poderes</h3>
-                    <p>En <em>El espíritu de las leyes</em> (1748) analizó los sistemas de gobierno y propuso dividir el poder en legislativo, ejecutivo y judicial para prevenir abusos y resguardar la libertad.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Montesquieu</div>
-                    <div class="infobox-fila"><span class="infobox-label">Obra clave</span>El espíritu de las leyes</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Separación de poderes, moderación política</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Montesquieu</span><span class="tag">Leyes</span><span class="tag">Política</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"Hasta que los filósofos no gobiernen en las ciudades... no cesarán los males de las ciudades." — Platón</div>
         </article>
 
-        <!-- 12. ROUSSEAU -->
-        <article class="articulo" id="rousseau" data-tipo="filosofo" data-epoca="ilustracion">
-            <div class="articulo-cabecera">
-                <h2>Jean-Jacques Rousseau (1712–1778)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Ilustración</span>
+        <!-- 12. ARISTÓTELES -->
+        <article class="tarjeta" data-epoca="antiguedad">
+            <div>
+                <span class="epoca">Filosofía Antigua • Estagira y Atenas (384 - 322 a. C.)</span>
+                <h2>Aristóteles</h2>
+                <span class="teoria">Hilemorfismo, Lógica, Ética del Justo Medio y Política</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>Aristóteles articuló una filosofía enciclopédica basada en la observación empírica, la clasificación y la lógica formal (el silogismo). Con el <strong>hilemorfismo</strong> explicó las sustancias concretas como unidad de materia y forma, y el cambio como paso de la potencia al acto.</p>
+                <p>En <em>Ética a Nicómaco</em> sostuvo que la felicidad humana plena (<em>eudaimonía</em>) se logra mediante la actividad racional conforme a la virtud —el <strong>justo medio</strong> entre exceso y defecto—, mientras que en <em>Política</em> estudió las constituciones y el carácter social del ser humano.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Aristóteles</span>
+                    <span class="concepto-tag">Hilemorfismo</span>
+                    <span class="concepto-tag">Justo medio</span>
+                    <span class="concepto-tag">Eudaimonía</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Aristóteles (s. IV a. C.). <em>Ética a Nicómaco</em>.</li>
+                        <li>Aristóteles (s. IV a. C.). <em>Política</em> y <em>Metafísica</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Contrato social y voluntad general</h3>
-                    <p>En <em>El contrato social</em> (1762) sostuvo que la legitimidad política nace de la soberanía popular y de la <strong>voluntad general</strong> orientada al interés común.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Jean-Jacques Rousseau</div>
-                    <div class="infobox-fila"><span class="infobox-label">Obra clave</span>El contrato social</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Voluntad general, soberanía popular</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Rousseau</span><span class="tag">Contrato social</span><span class="tag">Democracia</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"El hombre es por naturaleza un animal político." — Aristóteles</div>
         </article>
 
-        <!-- 13. MARX -->
-        <article class="articulo" id="marx" data-tipo="filosofo" data-epoca="contemporanea">
-            <div class="articulo-cabecera">
-                <h2>Karl Marx (1818–1883)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Contemporánea</span>
+        <!-- 13. DESCARTES Y RACIONALISMO -->
+        <article class="tarjeta" data-epoca="modernidad">
+            <div>
+                <span class="epoca">Filosofía Moderna • Francia (1596 - 1650)</span>
+                <h2>René Descartes y el Racionalismo</h2>
+                <span class="teoria">Duda Metódica, Cogito y Fundamento Racional</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p>El <strong>racionalismo</strong> sostiene que la razón y las ideas claras y distintas constituyen la base principal del conocimiento seguro. Descartes aplicó la <strong>duda metódica</strong> para someter a prueba todo saber heredado o sensorial hasta hallar una certeza indubitable.</p>
+                <p>Al constatar que incluso al dudar o ser engañado está pensando, formuló su principio fundacional (<em>Pienso, luego existo</em>) y propuso un método analítico y deductivo inspirado en la matemática.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Descartes</span>
+                    <span class="concepto-tag">Racionalismo</span>
+                    <span class="concepto-tag">Duda metódica</span>
+                    <span class="concepto-tag">Cogito</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Descartes, R. (1637). <em>Discurso del método</em>.</li>
+                        <li>Descartes, R. (1641). <em>Meditaciones metafísicas</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Materialismo histórico y crítica económica</h3>
-                    <p>Autor de <em>El capital</em> y coautor del <em>Manifiesto comunista</em>. Estudió las transformaciones históricas a partir de los modos de producción, las relaciones de clase y las dinámicas del sistema capitalista.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Karl Marx</div>
-                    <div class="infobox-fila"><span class="infobox-label">Obras</span>El capital, Manifiesto comunista</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Materialismo histórico, lucha de clases</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Marx</span><span class="tag">Marxismo</span><span class="tag">Socialismo</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"Pienso, luego existo." — René Descartes</div>
         </article>
 
-        <!-- 14. RAWLS -->
-        <article class="articulo" id="rawls" data-tipo="filosofo" data-epoca="contemporanea">
-            <div class="articulo-cabecera">
-                <h2>John Rawls (1921–2002)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Contemporánea</span>
+        <!-- 14. KANT Y EXISTENCIALISMO -->
+        <article class="tarjeta" data-epoca="contemporanea">
+            <div>
+                <span class="epoca">Ilustración y Filosofía Contemporánea</span>
+                <h2>Immanuel Kant y el Existencialismo</h2>
+                <span class="teoria">Imperativo Categórico, Autonomía Moral y Existencia</span>
+                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
+                <p><strong>Kant</strong> desarrolló el idealismo trascendental —la mente organiza la experiencia mediante formas sensibles y categorías— y la ética deontológica del <strong>imperativo categórico</strong>, centrada en el deber, la autonomía racional y el respeto a las personas como fines en sí mismas.</p>
+                <p>El <strong>existencialismo</strong> (con figuras como Kierkegaard, Sartre y Simone de Beauvoir) profundizó en la libertad y la responsabilidad concreta del individuo frente a la existencia y la ausencia de esencias fijas previas a la elección.</p>
+                <div class="seccion-titulo">Conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Kant</span>
+                    <span class="concepto-tag">Imperativo categórico</span>
+                    <span class="concepto-tag">Existencialismo</span>
+                    <span class="concepto-tag">Libertad</span>
+                </div>
+                <div class="biblio">
+                    <div class="biblio-titulo">Referencias bibliográficas</div>
+                    <ul>
+                        <li>Kant, I. (1781/1787). <em>Crítica de la razón pura</em>; (1785). <em>Fundamentación de la metafísica de las costumbres</em>.</li>
+                        <li>Sartre, J.-P. (1946). <em>El existencialismo es un humanismo</em>.</li>
+                        <li>Beauvoir, S. de (1949). <em>El segundo sexo</em>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Justicia como equidad</h3>
-                    <p>En <em>Teoría de la justicia</em> (1971) propuso imaginar la elección de principios políticos y sociales tras un <strong>velo de ignorancia</strong>, equilibrando libertades iguales y equidad socioeconómica.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">John Rawls</div>
-                    <div class="infobox-fila"><span class="infobox-label">Obra clave</span>Teoría de la justicia</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Justicia como equidad, velo de ignorancia</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Rawls</span><span class="tag">Justicia</span><span class="tag">Liberalismo</span></div>
-                    </div>
-                </aside>
-            </div>
+            <div class="cita">"Obra solo según aquella máxima por la cual puedas querer que al mismo tiempo se convierta en ley universal." — Kant</div>
         </article>
-
-        <!-- 15. SÓCRATES -->
-        <article class="articulo" id="socrates" data-tipo="filosofo" data-epoca="antiguedad">
-            <div class="articulo-cabecera">
-                <h2>Sócrates (c. 470–399 a. C.)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Antigüedad</span>
-                </div>
-            </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Mayéutica y ética</h3>
-                    <p>Filósofo ateniense que centró su indagación en la virtud, la justicia y el autoconocimiento mediante el diálogo crítico y la <strong>mayéutica</strong>.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Sócrates</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Mayéutica, intelectualismo moral</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Sócrates</span><span class="tag">Mayéutica</span><span class="tag">Ética</span></div>
-                    </div>
-                </aside>
-            </div>
-        </article>
-
-        <!-- 16. PLATÓN -->
-        <article class="articulo" id="platon" data-tipo="filosofo" data-epoca="antiguedad">
-            <div class="articulo-cabecera">
-                <h2>Platón (c. 427–347 a. C.)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Antigüedad</span>
-                </div>
-            </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Teoría de las Ideas y República</h3>
-                    <p>Planteó la distinción entre el mundo sensible y el mundo inteligible de las Ideas, usando la alegoría de la caverna y reflexionando sobre la justicia en <em>La República</em>.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Platón</div>
-                    <div class="infobox-fila"><span class="infobox-label">Obra clave</span>La República</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Teoría de las Ideas, alegoría de la caverna</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Platón</span><span class="tag">Ideas</span><span class="tag">Caverna</span></div>
-                    </div>
-                </aside>
-            </div>
-        </article>
-
-        <!-- 17. ARISTÓTELES -->
-        <article class="articulo" id="aristoteles" data-tipo="filosofo" data-epoca="antiguedad">
-            <div class="articulo-cabecera">
-                <h2>Aristóteles (384–322 a. C.)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Antigüedad</span>
-                </div>
-            </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Hilemorfismo, virtud y política</h3>
-                    <p>Desarrolló el hilemorfismo, la lógica formal, la ética de la virtud basada en el justo medio y el estudio de las formas de gobierno en su obra <em>Política</em>.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Aristóteles</div>
-                    <div class="infobox-fila"><span class="infobox-label">Obras</span>Ética a Nicómaco, Política</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Hilemorfismo, justo medio, eudaimonía</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Aristóteles</span><span class="tag">Justo medio</span><span class="tag">Política</span></div>
-                    </div>
-                </aside>
-            </div>
-        </article>
-
-        <!-- 18. KANT -->
-        <article class="articulo" id="kant" data-tipo="filosofo" data-epoca="ilustracion">
-            <div class="articulo-cabecera">
-                <h2>Immanuel Kant (1724–1804)</h2>
-                <div class="badges">
-                    <span class="badge">Filósofo</span>
-                    <span class="badge epoca">Ilustración</span>
-                </div>
-            </div>
-            <div class="ficha-grid">
-                <div>
-                    <h3 class="subtitulo-wiki">Criticismo e imperativo categórico</h3>
-                    <p>En <em>Crítica de la razón pura</em> y <em>Fundamentación de la metafísica de las costumbres</em> articuló conocimiento, autonomía moral y el imperativo categórico.</p>
-                </div>
-                <aside class="infobox">
-                    <div class="infobox-titulo">Immanuel Kant</div>
-                    <div class="infobox-fila"><span class="infobox-label">Teorías</span>Idealismo trascendental, imperativo categórico</div>
-                    <div class="infobox-fila"><span class="infobox-label">Etiquetas</span>
-                        <div class="tags"><span class="tag">Kant</span><span class="tag">Ética</span><span class="tag">Ilustración</span></div>
-                    </div>
-                </aside>
-            </div>
-        </article>
-
     </main>
-</div>
 
-<footer>
-    Enciclopedia de Filosofía y Teorías Políticas • Publicada con GitHub Pages
-</footer>
+    <section class="referencias-generales">
+        <div class="referencias-box">
+            <h2>Bibliografía general recomendada para investigación</h2>
+            <ul>
+                <li><strong>Historia de la filosofía y teoría política:</strong> Sabine, G. H. (1937). <em>Historia de la teoría política</em>. Fondo de Cultura Económica.</li>
+                <li><strong>Corrientes políticas contemporáneas:</strong> Heywood, A. (2017). <em>Political Ideologies: An Introduction</em> (6.ª ed.). Palgrave Macmillan.</li>
+                <li><strong>Diccionarios y enciclopedias académicas:</strong> Audi, R. (Ed.). <em>The Cambridge Dictionary of Philosophy</em>; <em>Stanford Encyclopedia of Philosophy (SEP)</em>.</li>
+            </ul>
+        </div>
+    </section>
 
-<script>
-    let tipoActual = "todos";
-    let epocaActual = "todas";
+    <footer>
+        <p>Enciclopedia de Filósofos y sus Teorías • Publicada con GitHub Pages</p>
+    </footer>
 
-    function normalizar(texto) {
-        return texto
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "");
-    }
+    <script>
+        let epocaActual = 'todas';
 
-    function enviarBusqueda(event) {
-        event.preventDefault();
-        filtrar();
-    }
-
-    function setTipo(tipo, boton) {
-        tipoActual = tipo;
-        document.querySelectorAll("[data-tipo-grupo]").forEach(b => b.classList.remove("activo"));
-        boton.classList.add("activo");
-        filtrar();
-    }
-
-    function setEpoca(epoca, boton) {
-        epocaActual = epoca;
-        document.querySelectorAll("[data-epoca-grupo]").forEach(b => b.classList.remove("activo"));
-        boton.classList.add("activo");
-        filtrar();
-    }
-
-    function resetearTodo() {
-        document.getElementById("buscador").value = "";
-        tipoActual = "todos";
-        epocaActual = "todas";
-
-        document.querySelectorAll("[data-tipo-grupo]").forEach((b, i) => b.classList.toggle("activo", i === 0));
-        document.querySelectorAll("[data-epoca-grupo]").forEach((b, i) => b.classList.toggle("activo", i === 0));
-        filtrar();
-    }
-
-    function filtrar() {
-        const consulta = normalizar(document.getElementById("buscador").value.trim());
-        const articulos = document.querySelectorAll(".articulo");
-        let visibles = 0;
-
-        articulos.forEach(art => {
-            const textoArt = normalizar(art.innerText);
-            const tipoArt = art.getAttribute("data-tipo");
-            const epocaArt = art.getAttribute("data-epoca");
-
-            const matchTexto = consulta === "" || textoArt.includes(consulta);
-            const matchTipo = tipoActual === "todos" || tipoArt === tipoActual;
-            const matchEpoca = epocaActual === "todas" || epocaArt === epocaActual;
-
-            if (matchTexto && matchTipo && matchEpoca) {
-                art.style.display = "block";
-                visibles++;
-            } else {
-                art.style.display = "none";
-            }
-        });
-
-        const contador = document.getElementById("contador");
-        const sinResultados = document.getElementById("sinResultados");
-
-        if (visibles === 0) {
-            contador.textContent = "0 artículos encontrados";
-            sinResultados.style.display = "block";
-        } else {
-            contador.textContent = visibles === 1 ? "Mostrando 1 artículo" : `Mostrando ${visibles} artículos`;
-            sinResultados.style.display = "none";
+        function normalizar(texto) {
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
         }
-    }
-</script>
 
-</body>
-</html>
+        function ejecutarBusqueda(event) {
+            event.preventDefault();
+            filtrar();
+        }
+
+        function filtrarPorEpoca(epoca, boton) {
+            epocaActual = epoca;
+            document.querySelectorAll('.filtro-btn').forEach(btn => btn.classList.remove('activo'));
+            boton.classList.add('activo');
+            filtrar();
+        }
+
+        function limpiarBusqueda() {
+            document.getElementById("buscador").value = "";
+            epocaActual = 'todas';
+            document.querySelectorAll('.filtro-btn').forEach((btn, idx) => {
+                btn.classList.toggle('activo', idx === 0);
+            });
+            filtrar();
+        }
+
+        function filtrar() {
+            const consulta = normalizar(document.getElementById("buscador").value.trim());
+            const tarjetas = document.querySelectorAll(".tarjeta");
+            let visibles = 0;
+
+            tarjetas.forEach(tarjeta => {
+                const contenido = normalizar(tarjeta.innerText);
+                const epocaTarjeta = tarjeta.getAttribute("data-epoca");
+
+                const coincideTexto = consulta === "" || contenido.includes(consulta);
+                const coincideEpoca = epocaActual === "todas" || epocaTarjeta === epocaActual;
+
+                if (coincideTexto && coincideEpoca) {
+                    tarjeta.style.display = "flex";
+                    visibles++;
+                } else {
+                    tarjeta.style.display = "none";
+                }
+            });
+
+            const contador = document.getElementById("contador");
+            const sinResultados = document.getElementById("sinResultados");
+
+            if (visibles === 0) {
+                contador.textContent = "0 resultados encontrados";
+                sinResultados.style.display = "block";
+            } else {
+                contador.textContent = visibles === 1
+                    ? "Mostrando 1 ficha ampliada"
+                    : `Mostrando ${visibles} fichas ampliadas`;
+                sinResultados.style.display = "none";
+            }
+        }
+    </script>
