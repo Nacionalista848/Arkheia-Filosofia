@@ -3,107 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filósofos y sus Teorías</title>
+    <title>Enciclopedia de Filósofos y sus Teorías</title>
     <style>
         :root {
-            --fondo: #f5f2eb;
+            --fondo: #f4f0e8;
             --tarjeta: #ffffff;
-            --texto: #262422;
-            --suave: #5c5752;
-            --acento: #7c4d25;
+            --texto: #23201e;
+            --suave: #57524d;
+            --acento: #7c4a21;
+            --acento-oscuro: #5a3415;
+            --etiqueta: #ece4d8;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
 
         body {
             background-color: var(--fondo);
             color: var(--texto);
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         header {
-            background-color: var(--texto);
-            color: var(--fondo);
+            background: linear-gradient(135deg, #1f1c1a 0%, #362f2a 100%);
+            color: #f4f0e8;
             text-align: center;
-            padding: 2.5rem 1rem;
+            padding: 3rem 1.2rem 2.5rem;
         }
 
         header h1 {
             font-family: Georgia, serif;
-            font-size: 2.2rem;
-            margin-bottom: 0.5rem;
+            font-size: 2.4rem;
+            margin-bottom: 0.6rem;
         }
 
         header p {
-            color: #d6d0c4;
-            max-width: 580px;
-            margin: 0 auto 1.2rem auto;
+            color: #d8d1c5;
+            max-width: 680px;
+            margin: 0 auto 1.6rem auto;
+            font-size: 1.05rem;
         }
 
-        #buscador {
-            width: 100%;
-            max-width: 380px;
-            padding: 10px 16px;
-            border-radius: 20px;
+        .search-form {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            max-width: 540px;
+            margin: 0 auto 1.2rem auto;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 240px;
+            padding: 12px 18px;
+            border-radius: 25px;
             border: none;
             font-size: 1rem;
+            outline: none;
+        }
+
+        .search-form button {
+            padding: 12px 22px;
+            border-radius: 25px;
+            border: none;
+            background-color: var(--acento);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-form button:hover {
+            background-color: var(--acento-oscuro);
+        }
+
+        .search-form button.btn-limpiar {
+            background-color: #57524d;
+        }
+
+        .search-form button.btn-limpiar:hover {
+            background-color: #3f3b37;
+        }
+
+        .filtros-epoca {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .filtro-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #f4f0e8;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filtro-btn:hover, .filtro-btn.activo {
+            background-color: var(--acento);
+            border-color: var(--acento);
+        }
+
+        .estado-resultados {
+            max-width: 1100px;
+            margin: 1.5rem auto 0;
+            padding: 0 1.2rem;
+            color: var(--suave);
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
         main {
-            max-width: 1050px;
-            margin: 2rem auto;
-            padding: 0 1rem;
+            max-width: 1100px;
+            margin: 1.2rem auto 3rem;
+            padding: 0 1.2rem;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1.8rem;
         }
 
         .tarjeta {
             background-color: var(--tarjeta);
-            border-radius: 10px;
-            padding: 1.4rem;
-            border-top: 4px solid var(--acento);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+            border-radius: 12px;
+            padding: 1.8rem;
+            border-top: 5px solid var(--acento);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .epoca {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.9px;
             color: var(--acento);
             font-weight: 700;
         }
 
         .tarjeta h2 {
             font-family: Georgia, serif;
-            font-size: 1.4rem;
-            margin: 0.25rem 0;
+            font-size: 1.65rem;
+            margin: 0.3rem 0;
         }
 
         .teoria {
-            font-weight: 600;
-            color: var(--suave);
-            margin-bottom: 0.7rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--texto);
+            margin-bottom: 0.9rem;
             display: block;
         }
 
+        .seccion-titulo {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--acento);
+            font-weight: 700;
+            margin-top: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .tarjeta p {
+            color: #36322f;
+            font-size: 0.96rem;
+        }
+
+        .conceptos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .concepto-tag {
+            background-color: var(--etiqueta);
+            color: var(--texto);
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
         .cita {
-            margin-top: 0.9rem;
-            padding-left: 0.8rem;
-            border-left: 3px solid #d6d0c4;
+            margin-top: 1.2rem;
+            padding: 0.8rem 1rem;
+            background-color: #faf7f2;
+            border-left: 4px solid var(--acento);
             font-style: italic;
             color: var(--suave);
+            font-size: 0.94rem;
+        }
+
+        .sin-resultados {
+            display: none;
+            text-align: center;
+            max-width: 600px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
         }
 
         footer {
             text-align: center;
             padding: 2rem 1rem;
-            color: var(--suave);
+            background-color: #23201e;
+            color: #d8d1c5;
             font-size: 0.9rem;
         }
     </style>
@@ -111,58 +230,269 @@
 <body>
 
     <header>
-        <h1>Filósofos y sus Teorías</h1>
-        <p>Explora ideas clave de la historia de la filosofía y filtra por nombre, época o teoría.</p>
-        <input type="text" id="buscador" placeholder="Buscar filósofo o teoría..." onkeyup="filtrar()">
+        <h1>Enciclopedia de Filósofos y sus Teorías</h1>
+        <p>Busca por filósofo, teoría, obra o concepto (por ejemplo: <em>mayéutica, caverna, nihilismo, contrato social, ética</em>) y presiona Buscar o Enter.</p>
+        
+        <form class="search-form" onsubmit="ejecutarBusqueda(event)">
+            <input type="text" id="buscador" placeholder="Escribe un filósofo, teoría o tema..." oninput="filtrar()">
+            <button type="submit">Buscar</button>
+            <button type="button" class="btn-limpiar" onclick="limpiarBusqueda()">Ver todos</button>
+        </form>
+
+        <div class="filtros-epoca">
+            <button class="filtro-btn activo" onclick="filtrarPorEpoca('todas', this)">Todas las épocas</button>
+            <button class="filtro-btn" onclick="filtrarPorEpoca('antiguedad', this)">Antigüedad</button>
+            <button class="filtro-btn" onclick="filtrarPorEpoca('modernidad', this)">Modernidad</button>
+            <button class="filtro-btn" onclick="filtrarPorEpoca('ilustracion', this)">Ilustración</button>
+            <button class="filtro-btn" onclick="filtrarPorEpoca('contemporanea', this)">Contemporánea</button>
+        </div>
     </header>
 
+    <div class="estado-resultados" id="contador">Mostrando 8 filósofos</div>
+
+    <div class="sin-resultados" id="sinResultados">
+        <h3>No encontramos coincidencias exactas</h3>
+        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con otras palabras como <strong>ética, razón, libertad, política, caverna</strong> o haz clic en <strong>Ver todos</strong>.</p>
+    </div>
+
     <main id="grid">
-        <article class="tarjeta">
-            <span class="epoca">Antigüedad</span>
-            <h2>Sócrates</h2>
-            <span class="teoria">La Mayéutica</span>
-            <p>Sostenía que el conocimiento se descubre mediante el diálogo y las preguntas guiadas para examinar creencias.</p>
-            <div class="cita">"Solo sé que no sé nada."</div>
+        <!-- 1. SÓCRATES -->
+        <article class="tarjeta" data-epoca="antiguedad">
+            <div>
+                <span class="epoca">Filosofía Antigua • Atenas (470 - 399 a.C.)</span>
+                <h2>Sócrates</h2>
+                <span class="teoria">La Mayéutica y el Intelectualismo Moral</span>
+                
+                <div class="seccion-titulo">¿En qué consiste su teoría?</div>
+                <p>Sócrates revolucionó la filosofía al centrarla en el ser humano, la ética y el autoconocimiento. Su método, la <strong>mayéutica</strong>, consiste en dialogar mediante preguntas incisivas para que el interlocutor descubra sus propias contradicciones y dé a luz la verdad por sí mismo. En ética, defendió el <strong>intelectualismo moral</strong>: quien realmente conoce qué es el bien, actúa bien; por tanto, el mal es fruto de la ignorancia.</p>
+
+                <div class="seccion-titulo">Aportes y conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Mayéutica</span>
+                    <span class="concepto-tag">Ironía socrática</span>
+                    <span class="concepto-tag">Intelectualismo moral</span>
+                    <span class="concepto-tag">Conócete a ti mismo</span>
+                </div>
+            </div>
+            <div class="cita">"Una vida sin examen no merece ser vivida."</div>
         </article>
 
-        <article class="tarjeta">
-            <span class="epoca">Antigüedad</span>
-            <h2>Platón</h2>
-            <span class="teoria">Teoría de las Ideas</span>
-            <p>Planteó que el mundo sensible es un reflejo imperfecto de un plano inteligible de formas o ideas estables.</p>
-            <div class="cita">"La buena educación es lo que da a la mente y al cuerpo toda la belleza de que son capaces."</div>
+        <!-- 2. PLATÓN -->
+        <article class="tarjeta" data-epoca="antiguedad">
+            <div>
+                <span class="epoca">Filosofía Antigua • Atenas (427 - 347 a.C.)</span>
+                <h2>Platón</h2>
+                <span class="teoria">Teoría de las Ideas y el Dualismo Ontológico</span>
+                
+                <div class="seccion-titulo">¿En qué consiste su teoría?</div>
+                <p>Platón dividió la realidad en dos planos: el <strong>Mundo Sensible</strong> (material, cambiante y captado por los sentidos, que nos engañan) y el <strong>Mundo Inteligible</strong> (eterno, perfecto e inmutable, donde habitan las Ideas o Esencias puras como la Justicia, el Bien y la Belleza). Mediante su célebre <strong>Alegoría de la Caverna</strong> explicó cómo la educación filosófica libera al alma de las sombras hacia la luz de la razón. En <em>La República</em> propuso un Estado ideal gobernado por filósofos-reyes.</p>
+
+                <div class="seccion-titulo">Obras y conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Mito de la Caverna</span>
+                    <span class="concepto-tag">Mundo de las Ideas</span>
+                    <span class="concepto-tag">La República</span>
+                    <span class="concepto-tag">Dualismo alma-cuerpo</span>
+                </div>
+            </div>
+            <div class="cita">"El precio de desentenderse de la política es ser gobernado por los peores hombres."</div>
         </article>
 
-        <article class="tarjeta">
-            <span class="epoca">Modernidad</span>
-            <h2>René Descartes</h2>
-            <span class="teoria">Duda Metódica y Racionalismo</span>
-            <p>Buscó un punto de partida seguro frente a la duda y llegó a la certeza de la propia existencia al pensar.</p>
-            <div class="cita">"Pienso, luego existo."</div>
+        <!-- 3. ARISTÓTELES -->
+        <article class="tarjeta" data-epoca="antiguedad">
+            <div>
+                <span class="epoca">Filosofía Antigua • Estagira (384 - 322 a.C.)</span>
+                <h2>Aristóteles</h2>
+                <span class="teoria">Hilemorfismo, Lógica y Ética de la Virtud</span>
+                
+                <div class="seccion-titulo">¿En qué consiste su teoría?</div>
+                <p>Discípulo de Platón, rechazó que las Ideas existieran fuera de las cosas físicas. Propuso el <strong>hilemorfismo</strong>: toda sustancia está compuesta de materia y forma unidas. Sistematizó la lógica formal (el silogismo) y estudió la naturaleza desde la observación empírica. En <em>Ética a Nicómaco</em> planteó que el fin último del ser humano es la felicidad (<em>eudaimonía</em>), alcanzada cultivando virtudes mediante el <strong>justo medio</strong> entre dos extremos viciosos.</p>
+
+                <div class="seccion-titulo">Obras y conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Justo medio</span>
+                    <span class="concepto-tag">Eudaimonía</span>
+                    <span class="concepto-tag">Animal político</span>
+                    <span class="concepto-tag">Lógica y silogismo</span>
+                </div>
+            </div>
+            <div class="cita">"Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto, sino un hábito."</div>
         </article>
 
-        <article class="tarjeta">
-            <span class="epoca">Ilustración</span>
-            <h2>Immanuel Kant</h2>
-            <span class="teoria">Idealismo Trascendental</span>
-            <p>Propuso que la mente organiza la experiencia sensible mediante categorías y formuló una ética basada en el deber.</p>
-            <div class="cita">"Atrévete a saber."</div>
+        <!-- 4. RENÉ DESCARTES -->
+        <article class="tarjeta" data-epoca="modernidad">
+            <div>
+                <span class="epoca">Filosofía Moderna • Francia (1596 - 1650)</span>
+                <h2>René Descartes</h2>
+                <span class="teoria">Racionalismo y Duda Metódica</span>
+                
+                <div class="seccion-titulo">¿En qué consiste su teoría?</div>
+                <p>Considerado el padre de la filosofía moderna, buscó un fundamento absolutamente indudable para la ciencia. Aplicó la <strong>duda metódica</strong>: decidió poner en duda todo conocimiento proveniente de los sentidos, los razonamientos e incluso la existencia del mundo físico (hipótesis del genio maligno). Descubrió que de lo único que no podía dudar era de que estaba dudando y pensando, llegando a su primera certeza: <em>Cogito, ergo sum</em> (Pienso, luego existo).</p>
+
+                <div class="seccion-titulo">Obras y conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Duda metódica</span>
+                    <span class="concepto-tag">Pienso, luego existo</span>
+                    <span class="concepto-tag">Racionalismo</span>
+                    <span class="concepto-tag">Discurso del Método</span>
+                </div>
+            </div>
+            <div class="cita">"No basta tener buen ingenio; lo principal es aplicarlo bien."</div>
+        </article>
+
+        <!-- 5. JOHN LOCKE -->
+        <article class="tarjeta" data-epoca="modernidad">
+            <div>
+                <span class="epoca">Empirismo y Liberalismo • Inglaterra (1632 - 1704)</span>
+                <h2>John Locke</h2>
+                <span class="teoria">Empirismo y Contrato Social Liberal</span>
+                
+                <div class="seccion-titulo">¿En qué consiste su teoría?</div>
+                <p>Frente al racionalismo, sostuvo que la mente humana nace como una <strong>tabula rasa</strong> (una hoja en blanco) sin ideas innatas, y que todo conocimiento procede de la experiencia sensorial y la reflexión. En filosofía política, afirmó que todos los seres humanos poseen <strong>derechos naturales</strong> inalienables (vida, libertad y propiedad) y que los gobiernos existen únicamente por consentimiento de los ciudadanos para proteger esos derechos.</p>
+
+                <div class="seccion-titulo">Obras y conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Tabula rasa</span>
+                    <span class="concepto-tag">Empirismo</span>
+                    <span class="concepto-tag">Derechos naturales</span>
+                    <span class="concepto-tag">División de poderes</span>
+                </div>
+            </div>
+            <div class="cita">"Donde no hay ley, no hay libertad."</div>
+        </article>
+
+        <!-- 6. IMMANUEL KANT -->
+        <article class="tarjeta" data-epoca="ilustracion">
+            <div>
+                <span class="epoca">Ilustración • Prusia (1724 - 1804)</span>
+                <h2>Immanuel Kant</h2>
+                <span class="teoria">Idealismo Trascendental e Imperativo Categórico</span>
+                
+                <div class="seccion-titulo">¿En qué consiste su teoría?</div>
+                <p>Realizó el llamado "giro copernicano" en filosofía: el conocimiento no solo depende de los objetos externos, sino de cómo nuestra mente estructura la experiencia mediante el espacio, el tiempo y las categorías del entendimiento (distinguiendo entre <em>fenómeno</em> y <em>noúmeno</em>). En ética formuló el <strong>imperativo categórico</strong>: actúa solo según aquella máxima que puedas querer al mismo tiempo que se torne ley universal, tratando siempre a las personas como fines en sí mismas y nunca solo como medios.</p>
+
+                <div class="seccion-titulo">Obras y conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Crítica de la razón pura</span>
+                    <span class="concepto-tag">Imperativo categórico</span>
+                    <span class="concepto-tag">Fenómeno y noúmeno</span>
+                    <span class="concepto-tag">Sapere aude</span>
+                </div>
+            </div>
+            <div class="cita">"Ten el valor de servirte de tu propia razón."</div>
+        </article>
+
+        <!-- 7. FRIEDRICH NIETZSCHE -->
+        <article class="tarjeta" data-epoca="contemporanea">
+            <div>
+                <span class="epoca">Filosofía Contemporánea • Alemania (1844 - 1900)</span>
+                <h2>Friedrich Nietzsche</h2>
+                <span class="teoria">Crítica a la Moral, Nihilismo y el Superhombre</span>
+                
+                <div class="seccion-titulo">¿En qué consiste su teoría?</div>
+                <p>Cuestionó radicalmente la tradición filosófica occidental, la religión y la moral tradicional por considerarlas contrarias a los instintos vitales. Con la frase <em>"Dios ha muerto"</em> diagnosticó la crisis de los valores absolutos y el avance del <strong>nihilismo</strong> (pérdida de sentido). Propuso una transvaloración de todos los valores encarnada en el <strong>Superhombre</strong> (<em>Übermensch</em>), capaz de afirmar la vida terrenal, ejercer su voluntad de poder creativa y aceptar el <strong>eterno retorno</strong>.</p>
+
+                <div class="seccion-titulo">Obras y conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">Superhombre</span>
+                    <span class="concepto-tag">Nihilismo</span>
+                    <span class="concepto-tag">Voluntad de poder</span>
+                    <span class="concepto-tag">Eterno retorno</span>
+                </div>
+            </div>
+            <div class="cita">"Quien con monstruos lucha cuide de no convertirse a su vez en monstruo."</div>
+        </article>
+
+        <!-- 8. SIMONE DE BEAUVOIR -->
+        <article class="tarjeta" data-epoca="contemporanea">
+            <div>
+                <span class="epoca">Existencialismo • Francia (1908 - 1986)</span>
+                <h2>Simone de Beauvoir</h2>
+                <span class="teoria">Existencialismo Ético y Feminismo Filosófico</span>
+                
+                <div class="seccion-titulo">¿En qué consiste su teoría?</div>
+                <p>Desde el existencialismo, defendió que el ser humano no tiene una esencia predeterminada, sino que se define por sus decisiones y compromisos en situación. En su obra fundamental <em>El segundo sexo</em> (1949), demostró mediante análisis histórico, biológico y filosófico que la subordinación de la mujer no es un destino natural, sino una construcción cultural que la define como "lo Otro" frente al sujeto masculino, reclamando emancipación e igualdad real.</p>
+
+                <div class="seccion-titulo">Obras y conceptos clave</div>
+                <div class="conceptos">
+                    <span class="concepto-tag">El segundo sexo</span>
+                    <span class="concepto-tag">Existencialismo</span>
+                    <span class="concepto-tag">Alteridad ("lo Otro")</span>
+                    <span class="concepto-tag">Libertad situada</span>
+                </div>
+            </div>
+            <div class="cita">"No se nace mujer: se llega a serlo."</div>
         </article>
     </main>
 
     <footer>
-        <p>Página de filosofía publicada con GitHub Pages</p>
+        <p>Enciclopedia Filosófica Interactiva • Publicada en GitHub Pages</p>
     </footer>
 
     <script>
+        let epocaActual = 'todas';
+
+        // Quita tildes/acentos y pasa a minúsculas para que "Platon" encuentre "Platón"
+        function normalizar(texto) {
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function ejecutarBusqueda(event) {
+            event.preventDefault(); // Evita que la página se recargue al presionar Enter o Buscar
+            filtrar();
+        }
+
+        function filtrarPorEpoca(epoca, boton) {
+            epocaActual = epoca;
+            document.querySelectorAll('.filtro-btn').forEach(btn => btn.classList.remove('activo'));
+            boton.classList.add('activo');
+            filtrar();
+        }
+
+        function limpiarBusqueda() {
+            document.getElementById("buscador").value = "";
+            epocaActual = 'todas';
+            document.querySelectorAll('.filtro-btn').forEach((btn, idx) => {
+                btn.classList.toggle('activo', idx === 0);
+            });
+            filtrar();
+        }
+
         function filtrar() {
-            const texto = document.getElementById("buscador").value.toLowerCase();
+            const consulta = normalizar(document.getElementById("buscador").value.trim());
             const tarjetas = document.querySelectorAll(".tarjeta");
+            let visibles = 0;
 
             tarjetas.forEach(tarjeta => {
-                const contenido = tarjeta.innerText.toLowerCase();
-                tarjeta.style.display = contenido.includes(texto) ? "block" : "none";
+                const contenido = normalizar(tarjeta.innerText);
+                const epocaTarjeta = tarjeta.getAttribute("data-epoca");
+
+                const coincideTexto = consulta === "" || contenido.includes(consulta);
+                const coincideEpoca = epocaActual === "todas" || epocaTarjeta === epocaActual;
+
+                if (coincideTexto && coincideEpoca) {
+                    tarjeta.style.display = "flex";
+                    visibles++;
+                } else {
+                    tarjeta.style.display = "none";
+                }
             });
+
+            const contador = document.getElementById("contador");
+            const sinResultados = document.getElementById("sinResultados");
+
+            if (visibles === 0) {
+                contador.textContent = "0 resultados encontrados";
+                sinResultados.style.display = "block";
+            } else {
+                contador.textContent = visibles === 1 
+                    ? "Mostrando 1 filósofo" 
+                    : `Mostrando ${visibles} filósofos`;
+                sinResultados.style.display = "none";
+            }
         }
     </script>
 
