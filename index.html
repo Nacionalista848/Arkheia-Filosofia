@@ -45,7 +45,7 @@
 
         header p {
             color: #d8d1c5;
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto 1.5rem auto;
             font-size: 1.02rem;
         }
@@ -54,7 +54,7 @@
             display: flex;
             justify-content: center;
             gap: 0.5rem;
-            max-width: 640px;
+            max-width: 660px;
             margin: 0 auto 1.2rem auto;
             flex-wrap: wrap;
         }
@@ -99,7 +99,7 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 0.5rem;
-            max-width: 860px;
+            max-width: 880px;
             margin: 0 auto;
         }
 
@@ -272,10 +272,10 @@
 
     <header>
         <h1>Enciclopedia de Filosofía y Teoría Política</h1>
-        <p>Artículos extensos de nivel universitario con genealogía histórica, arquitectura conceptual, disputas internas, objeciones críticas y bibliografía académica.</p>
+        <p>Artículos extensos de nivel universitario sobre tradiciones políticas, teorías «neo» y corrientes filosóficas, con genealogía, debates, objeciones y bibliografía.</p>
 
         <form class="search-form" id="formBusqueda" onsubmit="ejecutarBusqueda(event)">
-            <input type="text" id="buscador" placeholder="Buscar teoría, filósofo, concepto, objeción o bibliografía..." autocomplete="off">
+            <input type="text" id="buscador" placeholder="Buscar neorrealismo, neoliberalismo, neoconservadurismo, neomarxismo, waltz..." autocomplete="off">
             <button type="submit" id="btnBuscar">Buscar</button>
             <button type="button" class="btn-limpiar" id="btnLimpiar" onclick="limpiarBusqueda()">Ver todos</button>
         </form>
@@ -287,16 +287,16 @@
         </div>
     </header>
 
-    <div class="estado-resultados" id="contador">Mostrando 2 artículos de investigación</div>
+    <div class="estado-resultados" id="contador">Mostrando 8 artículos de investigación</div>
 
     <div class="sin-resultados" id="sinResultados">
         <h3>No encontramos coincidencias exactas</h3>
-        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con palabras como <strong>conservadurismo, burke, oakeshott, prescripcion, liberalismo, locke, mill, berlin, rawls, pluralismo</strong> o haz clic en <strong>Ver todos</strong>.</p>
+        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con palabras como <strong>neorrealismo, waltz, mearsheimer, neoliberalismo, neoconservadurismo, neomarxismo, conservadurismo, liberalismo</strong> o haz clic en <strong>Ver todos</strong>.</p>
     </div>
 
     <main id="grid">
 
-        <!-- ARTÍCULO 1: CONSERVADURISMO -->
+        <!-- 1. CONSERVADURISMO -->
         <article class="tarjeta" data-epoca="modernidad">
             <span class="epoca">Teoría Política • Modernidad, Ilustración y Contemporánea</span>
             <h2>Conservadurismo</h2>
@@ -305,56 +305,26 @@
             <h3>1. El problema filosófico y el giro anti-racionalista</h3>
             <p>Para comprender el conservadurismo moderno como tradición filosófica y no meramente como una actitud psicológica de apego al pasado, hay que situarlo frente a la <strong>epistemología constructivista y racionalista</strong> de la modernidad ilustrada. Durante los siglos XVII y XVIII, amplios sectores de la filosofía política y jurídica tendieron a concebir la sociedad y el Estado como artefactos que podían diseñarse, depurarse o refundarse mediante principios racionales universales, leyes deducidas <em>a priori</em> o declaraciones abstractas de derechos.</p>
             <p>Cuando estalla la Revolución francesa en 1789, <strong>Edmund Burke</strong> publica <em>Reflections on the Revolution in France</em> (1790) y formula una objeción de fondo: tratar una comunidad política histórica como si fuera una hoja en blanco o un problema geométrico equivale a ignorar la densidad temporal, moral e institucional que hace posible la convivencia. Para Burke, los «derechos abstractos» de los metafísicos políticos —definidos al margen de circunstancias, deberes recíprocos, hábitos y arreglos concretos— resultan ambiguos, conflictivos y políticamente destructivos cuando se intentan aplicar sin mediaciones.</p>
-            <p>Esta crítica epistemológica adquiere una formulación aún más sistemática en el siglo XX con <strong>Michael Oakeshott</strong>, particularmente en <em>Rationalism in Politics</em> (1962). Oakeshott contrapone dos formas de saber:</p>
-            <ul>
-                <li><strong>El conocimiento técnico:</strong> susceptible de formularse en reglas explícitas, preceptos, esquemas o manuales, y de transmitirse de manera codificada.</li>
-                <li><strong>El conocimiento práctico (o tradicional):</strong> inseparable de la actividad misma, aprendido por participación, habituación y ejemplo dentro de una práctica o tradición viva, que no puede reducirse íntegramente a fórmulas abstractas sin empobrecerse.</li>
-            </ul>
-            <p>Desde esta perspectiva, el «racionalismo en la política» comete el error de creer que toda acción inteligente consiste en aplicar un plan o ideología concebida de antemano por la razón técnica, subestimando el saber implícito inscrito en las instituciones, las prácticas jurídicas y los hábitos cívicos.</p>
+            <p>Esta crítica epistemológica adquiere una formulación aún más sistemática en el siglo XX con <strong>Michael Oakeshott</strong>, particularmente en <em>Rationalism in Politics</em> (1962). Oakeshott contrapone el <em>conocimiento técnico</em> (codificable en reglas o manuales) al <em>conocimiento práctico o tradicional</em> (aprendido por participación y habituación dentro de una práctica viva). El «racionalismo en la política» yerra al reducir la acción política inteligente a la ejecución de un plan abstracto previo, subestimando el saber tácito inscrito en las instituciones y costumbres.</p>
 
             <h3>2. Prescripción, continuidad temporal y antropología de la limitación</h3>
-            <p>Un eje decisivo del argumento conservador es la <strong>prescripción</strong> (un concepto tomado del derecho y adaptado a la filosofía política). En la tradición jurídica, la prescripción reconoce que la posesión continuada, pacífica y de buena fe a lo largo del tiempo genera títulos y expectativas legítimas. Trasladada a la teoría política, la prescripción sostiene que una institución, norma o práctica que ha perdurado y articulado la vida social durante generaciones posee una presunción de validez práctica: no es «irracional» por no haber sido inventada ayer mediante un cálculo abstracto.</p>
-            <p>A ello se suma una <strong>antropología política de la limitación</strong> (o del realismo moral):</p>
-            <ul>
-                <li>El ser humano es visto como un agente finito, situado y falible, expuesto al autoengaño, al interés propio, a las pasiones y a los límites de la previsión racional.</li>
-                <li>Quienes aspiran a construir un orden social perfecto o a redimir radicalmente la condición humana mediante el poder político suelen subestimar las consecuencias no intencionales de sus propias medidas.</li>
-                <li>En consecuencia, el propósito de las instituciones políticas y jurídicas no es fabricar virtudes angélicas ni imponer una utopía final, sino <strong>contener excesos, canalizar conflictos, proteger la estabilidad y preservar márgenes de orden</strong> frente a la fragilidad humana.</li>
-            </ul>
+            <p>El argumento de la <strong>prescripción</strong> traslada a la teoría política una noción jurídica: la posesión y vigencia continuada, pacífica y de buena fe a lo largo del tiempo genera títulos y expectativas legítimas. Una institución que ha articulado la convivencia durante generaciones posee una presunción de validez práctica y no requiere justificarse como si fuera un invento reciente nacido de la nada.</p>
+            <p>A ello se añade una <strong>antropología política de la limitación</strong>: los seres humanos son agentes finitos, situados y falibles, sujetos a pasiones, autoengaño e imprevisión. Pretender diseñar un orden perfecto o redimir radicalmente la condición humana mediante el poder político suele generar consecuencias no deseadas; por ello, las instituciones deben moderar excesos, canalizar conflictos y preservar márgenes de estabilidad.</p>
 
-            <h3>3. Sociedad civil, cuerpos intermedios y el peso de la historia</h3>
-            <p>El conservadurismo suele rechazar tanto el <strong>atomismo individualista extremo</strong> —que concibe la sociedad como una mera colección de individuos aislados o meros contratos momentáneos— como el <strong>estatismo absorcionista</strong> —que pretende que el Estado ocupe o reemplace todas las esferas de la vida social—. En su lugar, destaca el papel de las <strong>instituciones y asociaciones intermedias</strong>: la familia, las comunidades locales, las escuelas, las iglesias o confesiones, las asociaciones cívicas y las tradiciones jurídicas.</p>
-            <p>Estas instancias cumplen una doble función en la teoría conservadora:</p>
-            <ol>
-                <li><strong>Socialización y transmisión moral:</strong> enseñan lealtades, responsabilidades, reciprocidad y moderación antes de que el individuo enfrente las exigencias más impersonales del Estado o del mercado.</li>
-                <li><strong>Contención y arraigo:</strong> ofrecen pertenencia, sentido y protección frente al desarraigo y frente a la concentración desmedida del poder central.</li>
-            </ol>
+            <h3>3. Sociedad civil, cuerpos intermedios y genealogía</h3>
+            <p>El conservadurismo rechaza tanto el atomismo individualista extremo como el estatismo absorcionista, destacando la importancia de las <strong>instituciones intermedias</strong> (familia, comunidades locales, escuelas, iglesias, asociaciones cívicas y tradiciones jurídicas) para la socialización moral y el arraigo. Históricamente se bifurca entre la reacción contrarrevolucionaria continental (Joseph de Maistre, Louis de Bonald) y la tradición anglosajona más constitucionalista y reformista (Burke, Oakeshott, Roger Scruton, John Kekes), además de variantes sociales y neoconservadoras.</p>
 
-            <h3>4. Genealogía interna y bifurcaciones históricas</h3>
-            <p>A lo largo de más de dos siglos, el conservadurismo no ha sido un bloque monolítico, sino un campo de tensiones y reconfiguraciones:</p>
-            <ul>
-                <li><strong>Contrarrevolución continental frente a conservadurismo anglosajón:</strong> En la Europa continental posterior a 1789, autores como <strong>Joseph de Maistre</strong> y <strong>Louis de Bonald</strong> desarrollaron un pensamiento contrarrevolucionario marcadamente teológico, antiliberal y hostil al individualismo ilustrado, defendiendo el trono, el altar y el orden jerárquico tradicional. En cambio, la línea anglosajona (Burke, Oakeshott, y más tarde <strong>Roger Scruton</strong> o <strong>John Kekes</strong>) articuló con mayor frecuencia la tradición con el constitucionalismo, la libertad civil, el imperio de la ley y una prudencia reformista.</li>
-                <li><strong>Conservadurismo liberal o constitucional:</strong> Integra la defensa de las instituciones heredadas y el orden social con la limitación jurídica del poder, los derechos civiles, la propiedad y el funcionamiento de los mercados.</li>
-                <li><strong>Conservadurismo social o de «una sola nación»:</strong> Sostiene que la estabilidad del orden social exige atender la cohesión comunitaria y evitar fracturas sociales extremas o miserias agudas que erosionen el sentido de pertenencia común.</li>
-                <li><strong>Neoconservadurismo:</strong> Surgido principalmente en la segunda mitad del siglo XX en Estados Unidos, retoma el escepticismo frente al utopismo social y la importancia de las instituciones y valores culturales, pero lo combina con una defensa más decidida de la democracia liberal, el dinamismo de mercado y una postura firme en política exterior y seguridad.</li>
-            </ul>
-
-            <h3>5. Objeciones críticas y debates abiertos en la academia</h3>
-            <p>En la discusión filosófica y politológica contemporánea, el conservadurismo enfrenta objeciones relevantes que todo estudiante o investigador debe conocer:</p>
-            <ol>
-                <li><strong>El problema de la justificación de injusticias históricas:</strong> Si una institución o costumbre es antigua y estable, ¿basta eso para considerarla legítima? Críticos de diversas tradiciones señalan que muchas prácticas de subordinación, desigualdad jurídica o exclusión fueron estables y «tradicionales» durante siglos antes de ser reconocidas como injustas.</li>
-                <li><strong>El criterio de «reforma prudente»:</strong> Decir que conviene cambiar «gradualmente» y «sin destruir lo esencial» plantea el problema de quién define qué es lo esencial, cuál es el ritmo adecuado de cambio y cuándo la prudencia se convierte en resistencia injustificada ante demandas urgentes de igualdad o derechos.</li>
-                <li><strong>Tradición en sociedades pluralistas y cambiantes:</strong> En sociedades modernas complejas, marcadas por el pluralismo cultural, la movilidad social y el cambio tecnológico acelerado, suele discutirse qué «tradición» debe tomarse como referencia cuando conviven memorias, valores y formas de vida distintos.</li>
-            </ol>
+            <h3>4. Objeciones críticas</h3>
+            <p>Sus principales críticas apuntan a la posibilidad de que la apelación a la tradición encubra jerarquías, exclusiones o injusticias históricas; a la dificultad de fijar un criterio objetivo sobre cuándo un cambio es «reforma prudente» o resistencia indebida; y a la complejidad de definir una tradición común en sociedades pluralistas y cambiantes.</p>
 
             <h3>Conceptos clave</h3>
             <div class="conceptos">
                 <span class="concepto-tag">Conservadurismo</span>
                 <span class="concepto-tag">Edmund Burke</span>
                 <span class="concepto-tag">Michael Oakeshott</span>
-                <span class="concepto-tag">Conocimiento práctico</span>
                 <span class="concepto-tag">Prescripción</span>
+                <span class="concepto-tag">Conocimiento práctico</span>
                 <span class="concepto-tag">Reforma gradual</span>
-                <span class="concepto-tag">Cuerpos intermedios</span>
             </div>
 
             <div class="biblio">
@@ -362,50 +332,33 @@
                 <ul>
                     <li>Burke, E. (1790). <em>Reflexiones sobre la revolución en Francia</em>. Madrid: Alianza Editorial.</li>
                     <li>Maistre, J. de (1797). <em>Consideraciones sobre Francia</em>.</li>
-                    <li>Oakeshott, M. (1962). <em>El racionalismo en la política y otros ensayos</em>. México: Fondo de Cultura Económica.</li>
+                    <li>Oakeshott, M. (1962). <em>El racionalismo en la política y otros ensayos</em>. México: FCE.</li>
                     <li>Kekes, J. (1998). <em>A Case for Conservatism</em>. Ithaca: Cornell University Press.</li>
-                    <li>Scruton, R. (2001). <em>The Meaning of Conservatism</em> (3.ª ed.). Basingstoke: Palgrave Macmillan.</li>
-                    <li>Heywood, A. (2017). <em>Political Ideologies: An Introduction</em> (6.ª ed.). Londres: Palgrave Macmillan.</li>
+                    <li>Scruton, R. (2001). <em>The Meaning of Conservatism</em> (3.ª ed.). Palgrave Macmillan.</li>
                 </ul>
             </div>
 
             <div class="cita">"Una sociedad es una asociación no solo entre quienes viven hoy, sino entre quienes viven, quienes han muerto y quienes están por nacer." — Edmund Burke</div>
         </article>
 
-        <!-- ARTÍCULO 2: LIBERALISMO -->
+        <!-- 2. LIBERALISMO -->
         <article class="tarjeta" data-epoca="modernidad">
             <span class="epoca">Teoría Política y Moral • Modernidad, Ilustración y Contemporánea</span>
             <h2>Liberalismo</h2>
-            <span class="subtitulo-ficha">Individualismo normativo, neutralidad pública, libertades negativas y positivas y justicia distributiva</span>
+            <span class="subtitulo-ficha">Individualismo normativo, derechos fundamentales, libertades negativas y positivas y pluralismo razonable</span>
 
-            <h3>1. Génesis histórica y el problema de la convivencia plural</h3>
-            <p>El liberalismo político se forma entre los siglos XVII y XVIII como respuesta a dos crisis estructurales de la modernidad temprana: las <strong>guerras de religión</strong> en Europa (que demostraron el costo devastador de intentar imponer una única verdad teológica mediante la espada) y el <strong>absolutismo monárquico</strong> (que concentraba la autoridad legislativa y ejecutiva sin frenos jurídicos efectivos ni reconocimiento de derechos prepolíticos).</p>
-            <p>Frente a concepciones organicistas o teocráticas que subordinaban el bien del individuo a la salvación impuesta, a la gloria dinástica o a una única definición estatal de la vida buena, el liberalismo reformula el problema político fundamental: <em>¿cómo construir un orden político legítimo, estable y justo entre personas libres e iguales que sostienen creencias religiosas, filosóficas y proyectos de vida diversos e incluso incompatibles?</em></p>
-            <p>En <strong>John Locke</strong> (<em>Segundo tratado sobre el gobierno civil</em>, 1689), la respuesta pasa por fundamentar la autoridad en el consentimiento de los gobernados y en la protección de los derechos naturales (vida, libertad y propiedad) mediante leyes promulgadas, jueces imparciales y el derecho de resistencia frente a la tiranía. Posteriormente, <strong>Montesquieu</strong> aporta la arquitectura institucional de la separación de poderes, mientras que en el siglo XIX <strong>John Stuart Mill</strong> (<em>Sobre la libertad</em>, 1859) desplaza el eje hacia la autonomía moral, el pluralismo vital, la libertad de discusión como condición del progreso del conocimiento y la defensa del individuo frente tanto al Estado como a la «tiranía de la mayoría» social.</p>
+            <h3>1. Génesis histórica y problema fundamental</h3>
+            <p>El liberalismo moderno surge entre los siglos XVII y XVIII frente a las guerras de religión y el absolutismo monárquico, planteando cómo organizar un orden político legítimo y estable entre personas libres e iguales que sostienen creencias y proyectos de vida diversos. En <strong>John Locke</strong> (1689), la legitimidad política descansa en el consentimiento y en la tutela de los derechos naturales (vida, libertad y propiedad) bajo leyes y jueces imparciales; en <strong>John Stuart Mill</strong> (1859), el foco se amplía hacia la autonomía moral, la libertad de discusión y el <em>principio del daño</em> frente al Estado y la «tiranía de la mayoría».</p>
 
-            <h3>2. Arquitectura conceptual: derechos, libertad y principio del daño</h3>
+            <h3>2. Arquitectura conceptual y bifurcaciones</h3>
             <ul>
-                <li><strong>Individualismo normativo:</strong> El individuo es la unidad última de preocupación moral y política. Ninguna colectividad, tradición o Estado posee derechos morales que anulen arbitrariamente la dignidad y los derechos básicos de las personas que la integran.</li>
-                <li><strong>Principio del daño (<em>harm principle</em>):</strong> Formulado por Mill, establece que la única razón legítima por la cual la sociedad o el Estado pueden ejercer coerción sobre una persona adulta contra su voluntad es evitar que perjudique a terceros. El mero desacuerdo moral, el paternalismo o la ofensa subjetiva no bastan por sí solos para justificar la prohibición legal.</li>
-                <li><strong>Libertad negativa y libertad positiva:</strong> En el siglo XX, <strong>Isaiah Berlin</strong> distinguió entre la <em>libertad negativa</em> (el ámbito en el que un sujeto puede actuar sin interferencia intencional ni coerción de otros) y la <em>libertad positiva</em> (la capacidad de autodeterminación o autogobierno racional). Berlin advirtió que el ideal positivo puede ser distorsionado históricamente para justificar la coerción si una autoridad afirma saber mejor que el propio individuo qué es lo que este «verdaderamente» debería querer.</li>
-                <li><strong>Estado de derecho y neutralidad liberal:</strong> El poder político debe ejercerse mediante normas generales, públicas y predecibles, bajo control constitucional y tribunales independientes. En su versión política contemporánea, el Estado liberal aspira a no imponer una doctrina comprehensiva única sobre el sentido último de la vida, manteniendo un marco imparcial para que convivan distintas visiones razonables.</li>
+                <li><strong>Libertad negativa y libertad positiva:</strong> Isaiah Berlin distinguió entre la ausencia de interferencia coercitiva externa (<em>libertad negativa</em>) y la capacidad de autodeterminación o autogobierno (<em>libertad positiva</em>), advirtiendo sobre los riesgos coercitivos de imponer fines «racionales» a terceros.</li>
+                <li><strong>Liberalismo clásico / libertarismo frente a liberalismo igualitario:</strong> Mientras el liberalismo clásico y el libertarismo (Hayek, Nozick) enfatizan la limitación del Estado, los derechos de propiedad y los mercados, el liberalismo igualitario (Rawls, Dworkin, Sen) sostiene que la libertad efectiva requiere igualdad equitativa de oportunidades y garantías socioeconómicas básicas.</li>
+                <li><strong>Pluralismo razonable:</strong> En <em>El liberalismo político</em> (1993), Rawls aborda la estabilidad en sociedades marcadas por doctrinas comprehensivas razonables pero incompatibles mediante un consenso entrecruzado sobre principios políticos de justicia.</li>
             </ul>
 
-            <h3>3. Bifurcaciones internas: del liberalismo clásico al igualitario</h3>
-            <p>A lo largo de los siglos XIX y XX, el liberalismo se dividió en torno a una pregunta decisiva: <em>¿basta la ausencia de coerción legal para ser libre, o la libertad real exige también condiciones materiales y educativas mínimas?</em></p>
-            <ul>
-                <li><strong>Liberalismo clásico y libertarismo:</strong> Defienden un Estado estrictamente limitado a proteger la vida, la libertad, la propiedad y el cumplimiento de contratos. Autores como <strong>Friedrich Hayek</strong> subrayan los límites del conocimiento estatal y el valor del mercado como orden espontáneo de coordinación, mientras que <strong>Robert Nozick</strong> (<em>Anarquía, Estado y utopía</em>, 1974) plantea un Estado mínimo basado en los derechos individuales inviolables.</li>
-                <li><strong>Liberalismo igualitario o social:</strong> Desarrollado por <strong>John Rawls</strong>, <strong>Ronald Dworkin</strong> y <strong>Amartya Sen</strong>, sostiene que la libertad formal carece de valor equitativo si las personas nacen en condiciones de privación extrema o sin acceso real a educación y oportunidades. Por ello, defiende instituciones públicas y redistributivas que aseguren el «valor equitativo» de las libertades básicas y una competencia justa.</li>
-                <li><strong>Liberalismo político y pluralismo razonable:</strong> En <em>El liberalismo político</em> (1993), Rawls reformula el liberalismo ya no como una filosofía moral comprehensiva (como en Kant o Mill), sino como una concepción estrictamente política capaz de generar un <em>consenso entrecruzado</em> entre ciudadanos con distintas religiones o filosofías de vida.</li>
-            </ul>
-
-            <h3>4. Objeciones teóricas y debates contemporáneos</h3>
-            <p>El liberalismo ha sido objeto de tres grandes líneas de crítica académica:</p>
-            <ol>
-                <li><strong>Crítica comunitarista:</strong> Autores como <strong>Michael Sandel</strong>, <strong>Charles Taylor</strong> y <strong>Alasdair MacIntyre</strong> sostienen que el liberalismo presupone un «yo desvinculado» que elige sus fines en el vacío, ignorando que nuestra identidad, lenguaje y criterios morales se forman dentro de comunidades históricas concretas y compromisos heredados.</li>
-                <li><strong>Crítica republicana:</strong> Pensadores como <strong>Philip Pettit</strong> y <strong>Quentin Skinner</strong> argumentan que la libertad negativa es insuficiente: un esclavo con un amo benévolo no sufre interferencia actual, pero sigue siendo no-libre porque está sujeto a la voluntad arbitraria de otro. Por ello proponen entender la libertad como <em>no dominación</em> garantizada por instituciones cívicas y leyes.</li>
-                <li><strong>Crítica marxista y socialista:</strong> Señala que la igualdad jurídica y política formal propia del liberalismo suele convivir con asimetrías profundas de poder económico y de clase en las relaciones de producción, lo que restringe en la práctica la autonomía de quienes dependen de vender su fuerza de trabajo.</li>
-            </ol>
+            <h3>3. Objeciones críticas</h3>
+            <p>El comunitarismo (Sandel, Taylor, MacIntyre) cuestiona el supuesto de un «yo» previo o desvinculado de sus lazos comunitarios; el republicanismo cívico (Pettit, Skinner) exige además la ausencia de dominación arbitraria; y el marxismo señala la brecha entre igualdad jurídica formal y desigualdad material.</p>
 
             <h3>Conceptos clave</h3>
             <div class="conceptos">
@@ -414,7 +367,6 @@
                 <span class="concepto-tag">John Stuart Mill</span>
                 <span class="concepto-tag">Isaiah Berlin</span>
                 <span class="concepto-tag">John Rawls</span>
-                <span class="concepto-tag">Libertad negativa</span>
                 <span class="concepto-tag">Pluralismo razonable</span>
             </div>
 
@@ -424,13 +376,270 @@
                     <li>Locke, J. (1689). <em>Segundo tratado sobre el gobierno civil</em>. Madrid: Tecnos.</li>
                     <li>Mill, J. S. (1859). <em>Sobre la libertad</em>. Madrid: Alianza Editorial.</li>
                     <li>Berlin, I. (1969). <em>Cuatro ensayos sobre la libertad</em>. Madrid: Alianza Editorial.</li>
-                    <li>Nozick, R. (1974). <em>Anarquía, Estado y utopía</em>. México: Fondo de Cultura Económica.</li>
-                    <li>Sandel, M. (1982). <em>Liberalism and the Limits of Justice</em>. Cambridge University Press.</li>
                     <li>Rawls, J. (1993). <em>El liberalismo político</em>. Barcelona: Crítica.</li>
                 </ul>
             </div>
 
             <div class="cita">"El hecho de una pluralidad de doctrinas comprehensivas razonables pero incompatibles es el resultado normal del ejercicio de la razón humana dentro de instituciones libres." — John Rawls</div>
+        </article>
+
+        <!-- 3. NEORREALISMO (REALISMO ESTRUCTURAL) -->
+        <article class="tarjeta" data-epoca="contemporanea">
+            <span class="epoca">Teoría de Relaciones Internacionales y Teoría Política • Siglo XX – XXI</span>
+            <h2>Neorrealismo (Realismo Estructural)</h2>
+            <span class="subtitulo-ficha">Anarquía internacional, estructura del sistema, autoayuda, dilema de seguridad y polaridad</span>
+
+            <h3>1. Ruptura con el realismo clásico y génesis del neorrealismo</h3>
+            <p>El <strong>neorrealismo</strong> o <em>realismo estructural</em> emerge en la teoría de las relaciones internacionales a partir de la obra fundacional de <strong>Kenneth N. Waltz</strong>, <em>Theory of International Politics</em> (1979). Mientras el realismo clásico (asociado a figuras como Tucídides, Maquiavelo, Hobbes y, en el siglo XX, Hans Morgenthau o Reinhold Niebuhr) explicaba la política y el conflicto internacional primordialmente a partir de la <strong>naturaleza humana</strong> —el impulso de poder, el miedo, el orgullo o el egoísmo inherentes a los hombres—, Waltz desplaza el nivel de análisis hacia la <strong>estructura del sistema internacional</strong>.</p>
+            <p>Para Waltz, incluso si los dirigentes o las poblaciones fueran pacíficos o morales, la estructura anárquica del sistema internacional condiciona fuertemente los incentivos, las estrategias y los resultados de la interacción entre Estados. El neorrealismo no niega la importancia de los actores o de la política interna, pero sostiene que una teoría sistémica debe aislar los efectos de la estructura para explicar patrones recurrentes como las alianzas, los equilibrios de poder y las guerras.</p>
+
+            <h3>2. Arquitectura estructural: anarquía, funciones y distribución de capacidades</h3>
+            <p>Waltz define la estructura política internacional a partir de tres elementos:</p>
+            <ol>
+                <li><strong>Principio ordenador:</strong> A diferencia de la política doméstica —que suele ser <em>jerárquica</em> (con autoridades superiores y subordinadas, y un monopolio legítimo de la coerción)—, el sistema internacional es <strong>anárquico</strong>: no existe un gobierno mundial soberano por encima de los Estados con capacidad efectiva para imponer leyes y garantizar seguridad.</li>
+                <li><strong>Especificación de funciones:</strong> En un sistema anárquico, las unidades (Estados) son funcionalmente similares en tanto unidades que buscan sobrevivir y actuar de manera autónoma; no se diferencian por una división jerárquica de funciones de autoridad como ocurre dentro de un Estado.</li>
+                <li><strong>Distribución de capacidades:</strong> Lo que distingue estructuralmente a un sistema de otro es cómo se reparten los recursos y capacidades materiales (económicas, militares, tecnológicas, demográficas) entre los Estados, lo que define la <strong>polaridad</strong> del sistema (unipolaridad, bipolaridad o multipolaridad).</li>
+            </ol>
+            <p>De la anarquía se deriva la lógica de la <strong>autoayuda</strong> (<em>self-help</em>): cada Estado debe velar por su propia seguridad y supervivencia porque no puede confiar en una autoridad superior que acuda siempre en su auxilio. Esto alimenta el <strong>dilema de seguridad</strong>: las medidas que un Estado adopta para sentirse más seguro (como acumular armamento o formar alianzas) pueden ser percibidas por otros como amenazas, provocando reacciones defensivas o competitivas que acaban disminuyendo la seguridad de todos.</p>
+
+            <h3>3. Realismo defensivo frente a realismo ofensivo</h3>
+            <p>Dentro del neorrealismo posterior a Waltz se abrió un debate central entre dos variantes:</p>
+            <ul>
+                <li><strong>Neorrealismo defensivo (Kenneth Waltz, Stephen Walt, Robert Jervis):</strong> Sostiene que la anarquía incentiva sobre todo la <em>seguridad</em> y la preservación del propio lugar en el sistema, y que las expansiones agresivas excesivas suelen desencadenar coaliciones de equilibrio que castigan al expansionista. Por ello, los Estados racionales suelen buscar un nivel suficiente de seguridad y un <em>equilibrio de amenazas</em> o de poder antes que la dominación global a cualquier costo.</li>
+                <li><strong>Neorrealismo ofensivo (John Mearsheimer, <em>The Tragedy of Great Power Politics</em>, 2001):</strong> Argumenta que, dado que los Estados nunca pueden estar seguros de las intenciones futuras de otros y que el sistema carece de autoridad central, las grandes potencias tienen incentivos estructurales para maximizar su poder relativo —y, si es posible, alcanzar la hegemonía regional— como vía más segura para sobrevivir.</li>
+            </ul>
+
+            <h3>4. Objeciones y debates frente a otras teorías</h3>
+            <p>El neorrealismo ha sido criticado por el <strong>institucionalismo neoliberal</strong> (Robert Keohane, Joseph Nye), que argumenta que las instituciones internacionales, los regímenes y la interdependencia compleja reducen la incertidumbre, facilitan la cooperación y alargan la «sombra del futuro» incluso bajo anarquía; por el <strong>constructivismo</strong> (Alexander Wendt), que sostiene que «la anarquía es lo que los Estados hacen de ella» según las identidades, normas y culturas estratégicas compartidas; y por enfoques que critican su subestimación de la política doméstica, el cambio histórico profundo o los factores no materiales.</p>
+
+            <h3>Conceptos clave</h3>
+            <div class="conceptos">
+                <span class="concepto-tag">Neorrealismo</span>
+                <span class="concepto-tag">Kenneth Waltz</span>
+                <span class="concepto-tag">John Mearsheimer</span>
+                <span class="concepto-tag">Anarquía internacional</span>
+                <span class="concepto-tag">Autoayuda</span>
+                <span class="concepto-tag">Dilema de seguridad</span>
+                <span class="concepto-tag">Polaridad</span>
+            </div>
+
+            <div class="biblio">
+                <div class="biblio-titulo">Bibliografía académica esencial</div>
+                <ul>
+                    <li>Waltz, K. N. (1979). <em>Theory of International Politics</em>. Reading, MA: Addison-Wesley.</li>
+                    <li>Mearsheimer, J. J. (2001). <em>The Tragedy of Great Power Politics</em>. Nueva York: W. W. Norton.</li>
+                    <li>Keohane, R. O. (Ed.). (1986). <em>Neorealism and Its Critics</em>. Nueva York: Columbia University Press.</li>
+                    <li>Wendt, A. (1999). <em>Social Theory of International Politics</em>. Cambridge University Press.</li>
+                </ul>
+            </div>
+
+            <div class="cita">"En la política internacional, la anarquía es la regla y el orden, la excepción; la supervivencia es el requisito previo para alcanzar cualquier otro fin." — En la tradición del realismo estructural</div>
+        </article>
+
+        <!-- 4. NEOLIBERALISMO -->
+        <article class="tarjeta" data-epoca="contemporanea">
+            <span class="epoca">Economía Política y Teoría Política • Siglo XX – XXI</span>
+            <h2>Neoliberalismo</h2>
+            <span class="subtitulo-ficha">Racionalidad de mercado, desregulación, reforma del Estado, instituciones y ambigüedad conceptual</span>
+
+            <h3>1. Genealogía y polisemia del término</h3>
+            <p>A diferencia de otras etiquetas ideológicas que nacieron como autodenominación coherente de un movimiento único, el término <strong>neoliberalismo</strong> tiene una historia compleja y polisémica. En los años treinta y cuarenta del siglo XX, en el coloquio Walter Lippmann (1938) y en la escuela del <em>ordoliberalismo</em> alemán (Walter Eucken, Wilhelm Röpke), se usó para repensar un liberalismo capaz de evitar tanto el <em>laissez-faire</em> decimonónico como el colectivismo estatal, mediante un marco jurídico e institucional que protegiera la competencia y la estabilidad monetaria.</p>
+            <p>A partir de los años setenta y ochenta, el término adquirió un uso dominante asociado a las políticas de liberalización comercial y financiera, privatización de empresas públicas, desregulación, contención del gasto público o fiscalidad orientada a incentivos de oferta, y a la influencia intelectual de figuras como Friedrich Hayek, Milton Friedman y la Escuela de Chicago. En la literatura académica actual, «neoliberalismo» funciona a veces como programa de política económica, a veces como teoría de gobernanza y, con frecuencia, como categoría crítica utilizada por analistas sociales, sociólogos y economistas heterodoxos.</p>
+
+            <h3>2. Tesis centrales y mecanismos institucionales</h3>
+            <ul>
+                <li><strong>El mercado y el sistema de precios como mecanismo de información:</strong> En la tradición hayekiana, los precios en mercados competitivos condensan información dispersa y local que ningún planificador central puede reunir ni procesar racionalmente.</li>
+                <li><strong>Reconfiguración del rol del Estado:</strong> No necesariamente implica la ausencia total de Estado, sino su reorientación desde la provisión directa o intervención discrecional hacia la garantía de derechos de propiedad, estabilidad macroeconómica, apertura externa y reglas favorables a la inversión y la competencia.</li>
+                <li><strong>Gobernanza y subjetividad:</strong> En la sociología política contemporánea (por ejemplo, en lecturas inspiradas en Michel Foucault, Wendy Brown o David Harvey), el neoliberalismo se analiza también como una racionalidad gubernamental que extiende la lógica de la competencia, la eficiencia, el capital humano y la responsabilidad individual a ámbitos institucionales y cotidianos.</li>
+            </ul>
+
+            <h3>3. Debates y críticas</h3>
+            <p>Los debates giran en torno a los efectos distributivos y sociales de la desregulación y la apertura financiera (desigualdad de ingresos y riqueza, precarización laboral, vulnerabilidad ante crisis financieras globales o asimetrías entre economías centrales y periféricas), frente a los argumentos que destacan el crecimiento económico, la reducción de la inflación, la eficiencia asignativa y la ampliación de oportunidades de intercambio.</p>
+
+            <h3>Conceptos clave</h3>
+            <div class="conceptos">
+                <span class="concepto-tag">Neoliberalismo</span>
+                <span class="concepto-tag">Friedrich Hayek</span>
+                <span class="concepto-tag">Milton Friedman</span>
+                <span class="concepto-tag">Ordoliberalismo</span>
+                <span class="concepto-tag">Desregulación</span>
+                <span class="concepto-tag">Economía política</span>
+            </div>
+
+            <div class="biblio">
+                <div class="biblio-titulo">Bibliografía académica esencial</div>
+                <ul>
+                    <li>Hayek, F. A. (1944). <em>Camino de servidumbre</em>. Madrid: Alianza Editorial.</li>
+                    <li>Friedman, M. (1962). <em>Capitalismo y libertad</em>. Madrid: Rialp.</li>
+                    <li>Harvey, D. (2005). <em>A Brief History of Neoliberalism</em>. Oxford University Press.</li>
+                    <li>Brown, W. (2015). <em>Undoing the Demos: Neoliberalism's Stealth Revolution</em>. Nueva York: Zone Books.</li>
+                </ul>
+            </div>
+
+            <div class="cita">"El problema económico de la sociedad es, pues, no simplemente cómo asignar recursos 'dados'... sino la aseguración del mejor uso de los recursos conocidos por cualquiera de los miembros de la sociedad para fines cuya importancia relativa solo esos individuos conocen." — Friedrich A. Hayek</div>
+        </article>
+
+        <!-- 5. NEOCONSERVADURISMO -->
+        <article class="tarjeta" data-epoca="contemporanea">
+            <span class="epoca">Teoría Política y Relaciones Internacionales • Siglo XX – XXI</span>
+            <h2>Neoconservadurismo</h2>
+            <span class="subtitulo-ficha">Ex-liberales, crítica al utopismo social, instituciones, virtud cívica y primacía estratégica</span>
+
+            <h3>1. Origen histórico y perfil intelectual</h3>
+            <p>El <strong>neoconservadurismo</strong> surge en Estados Unidos entre las décadas de 1960 y 1970, impulsado en buena medida por intelectuales y ex-liberales o ex-socialdemócratas (como Irving Kristol, Daniel Bell, Nathan Glazer o Norman Podhoretz) que se distanciaron de los programas de «Gran Sociedad» y de las tendencias contraculturales y de política exterior de la izquierda de los años sesenta.</p>
+            <p>A diferencia del conservadurismo tradicionalista más nostálgico del orden premoderno, el neoconservadurismo acepta el marco básico de la democracia representativa y la economía de mercado, pero se muestra escéptico frente a la idea de que las políticas públicas burocráticas puedan resolver problemas profundamente culturales, familiares o morales.</p>
+
+            <h3>2. Ejes doctrinales</h3>
+            <ul>
+                <li><strong>Consecuencias no intencionales de la ingeniería social:</strong> Sostiene que intervenciones estatales amplias y bien intencionadas pueden debilitar la responsabilidad individual, la autoridad familiar o los incentivos cívicos si ignoran la complejidad social.</li>
+                <li><strong>Cultura, moral y religión:</strong> Enfatiza que la democracia liberal requiere un sustrato moral y cultural sólido —virtud cívica, autoridad legítima, sentido del deber— que el mercado por sí solo no produce ni garantiza.</li>
+                <li><strong>Política exterior y seguridad:</strong> Defiende una postura firme frente a regímenes autoritarios o adversarios estratégicos, la preservación de la primacía o liderazgo de seguridad y, en varias de sus expresiones, la promoción de instituciones democráticas.</li>
+            </ul>
+
+            <h3>3. Críticas</h3>
+            <p>Sus críticos —tanto desde el conservadurismo paleoconservador/aislacionista como desde el liberalismo y la izquierda— han cuestionado su propensión intervencionista en política exterior, el riesgo de sobrestimar la capacidad de exportar modelos políticos mediante la fuerza o la presión externa, y la tensión entre su defensa del dinamismo de mercado y su preocupación por la erosión de valores tradicionales.</p>
+
+            <h3>Conceptos clave</h3>
+            <div class="conceptos">
+                <span class="concepto-tag">Neoconservadurismo</span>
+                <span class="concepto-tag">Irving Kristol</span>
+                <span class="concepto-tag">Consecuencias no intencionales</span>
+                <span class="concepto-tag">Virtud cívica</span>
+                <span class="concepto-tag">Política exterior</span>
+            </div>
+
+            <div class="biblio">
+                <div class="biblio-titulo">Bibliografía académica esencial</div>
+                <ul>
+                    <li>Kristol, I. (1995). <em>Neoconservatism: The Autobiography of an Idea</em>. Nueva York: Free Press.</li>
+                    <li>Bell, D. (1976). <em>Las contradicciones culturales del capitalismo</em>. Madrid: Alianza Editorial.</li>
+                    <li>Fukuyama, F. (2006). <em>America at the Crossroads: Democracy, Power, and the Neoconservative Legacy</em>. Yale University Press.</li>
+                </ul>
+            </div>
+
+            <div class="cita">"El neoconservadurismo no es un sistema filosófico cerrado, sino una persuasión política formada por la experiencia de las consecuencias imprevistas de la reforma social." — En la tradición de Irving Kristol</div>
+        </article>
+
+        <!-- 6. NEOMARXISMO Y TEORÍA CRÍTICA -->
+        <article class="tarjeta" data-epoca="contemporanea">
+            <span class="epoca">Teoría Social, Filosofía y Crítica Cultural • Siglo XX – XXI</span>
+            <h2>Neomarxismo y Teoría Crítica</h2>
+            <span class="subtitulo-ficha">Hegemonía, Escuela de Fráncfort, razón instrumental, industria cultural y reconocimiento</span>
+
+            <h3>1. Ampliación del horizonte marxiano</h3>
+            <p>Ante el hecho de que las revoluciones socialistas previstas por el marxismo ortodoxo no triunfaran en los países capitalistas industrializados de Europa occidental —y ante el auge tanto del fascismo como del capitalismo de consumo y del Estado de bienestar en el siglo XX—, el <strong>neomarxismo</strong> y la <strong>Teoría Crítica</strong> (vinculada a la Escuela de Fráncfort, con Max Horkheimer, Theodor W. Adorno, Herbert Marcuse y, en una segunda y tercera generación, Jürgen Habermas y Axel Honneth) ampliaron el análisis más allá del determinismo económico estrecho.</p>
+            <p>Sin abandonar la crítica a la dominación y a las estructuras de desigualdad, pusieron mayor atención en la cultura, la ideología, la psicología social, el lenguaje, la comunicación y las formas de legitimación simbólica.</p>
+
+            <h3>2. Conceptos centrales</h3>
+            <ul>
+                <li><strong>Hegemonía (Antonio Gramsci):</strong> La dominación de una clase o bloque social no se sostiene únicamente por la coerción física o el aparato estatal, sino también por la dirección intelectual y moral y el consenso cultural articulado en la sociedad civil.</li>
+                <li><strong>Razón instrumental e industria cultural (Horkheimer y Adorno):</strong> Crítica a una racionalidad reducida al cálculo técnico de medios eficaces que cosifica la naturaleza y lo humano, así como a la estandarización mercantil de la cultura que fomenta conformidad pasiva.</li>
+                <li><strong>Acción comunicativa y reconocimiento (Habermas y Honneth):</strong> Reformulación de la teoría crítica en torno a la esfera pública deliberativa, las condiciones discursivas de validez y las luchas sociales por el reconocimiento moral y jurídico.</li>
+            </ul>
+
+            <h3>3. Críticas</h3>
+            <p>Se ha debatido si ciertas formulaciones de la teoría crítica pesimista dejan poco margen a la agencia transformadora cotidiana, así como la tensión entre la crítica radical a las instituciones modernas y la defensa de las garantías democráticas y jurídicas alcanzadas en ellas.</p>
+
+            <h3>Conceptos clave</h3>
+            <div class="conceptos">
+                <span class="concepto-tag">Neomarxismo</span>
+                <span class="concepto-tag">Teoría crítica</span>
+                <span class="concepto-tag">Antonio Gramsci</span>
+                <span class="concepto-tag">Hegemonía</span>
+                <span class="concepto-tag">Escuela de Fráncfort</span>
+                <span class="concepto-tag">Jürgen Habermas</span>
+            </div>
+
+            <div class="biblio">
+                <div class="biblio-titulo">Bibliografía académica esencial</div>
+                <ul>
+                    <li>Gramsci, A. (1971). <em>Cuadernos de la cárcel</em>. México: Era.</li>
+                    <li>Horkheimer, M. y Adorno, T. W. (1947). <em>Dialéctica de la Ilustración</em>. Madrid: Trotta.</li>
+                    <li>Habermas, J. (1981). <em>Teoría de la acción comunicativa</em>. Madrid: Trotta.</li>
+                    <li>Honneth, A. (1992). <em>La lucha por el reconocimiento</em>. Barcelona: Crítica.</li>
+                </ul>
+            </div>
+
+            <div class="cita">"La teoría crítica de la sociedad tiene como objeto al hombre como productor histórico en el conjunto de sus formas vitales." — En la tradición de Max Horkheimer</div>
+        </article>
+
+        <!-- 7. CONTRACTUALISMO -->
+        <article class="tarjeta" data-epoca="modernidad">
+            <span class="epoca">Teoría Política y Moral • Siglos XVII – XX</span>
+            <h2>Contractualismo</h2>
+            <span class="subtitulo-ficha">Justificación consensual del Estado, estado de naturaleza, voluntad general y posición original</span>
+
+            <h3>1. Estructura del argumento contractualista</h3>
+            <p>El contractualismo fundamenta la legitimidad de la autoridad política y de las normas básicas de convivencia en un pacto o acuerdo (histórico, hipotético o normativo) entre individuos. Permite examinar qué reglas o instituciones pueden justificarse racional o imparcialmente frente a quienes están sujetos a ellas.</p>
+
+            <h3>2. Variaciones clásicas y contemporáneas</h3>
+            <ul>
+                <li><strong>Hobbes (1651):</strong> En un estado de naturaleza sin poder común, la desconfianza y la inseguridad impulsan un pacto que instituye un soberano con fuerza suficiente para garantizar la paz y el cumplimiento de los acuerdos.</li>
+                <li><strong>Rousseau (1762):</strong> Vincula el pacto con la <em>voluntad general</em> y la soberanía popular, buscando que la obediencia a la ley coincida con la libertad cívica y la igualdad política.</li>
+                <li><strong>Rawls (1971):</strong> Sitúa el acuerdo en una <em>posición original</em> tras un <em>velo de ignorancia</em> para seleccionar principios de justicia equitativos.</li>
+            </ul>
+
+            <h3>3. Problemas y debates</h3>
+            <p>Incluyen la validez del consentimiento tácito, la tensión entre soberanía colectiva y derechos individuales o minoritarios, y las críticas sobre si un pacto hipotético genera obligaciones reales o si omite relaciones previas de dependencia y cuidado.</p>
+
+            <h3>Conceptos clave</h3>
+            <div class="conceptos">
+                <span class="concepto-tag">Contractualismo</span>
+                <span class="concepto-tag">Thomas Hobbes</span>
+                <span class="concepto-tag">Jean-Jacques Rousseau</span>
+                <span class="concepto-tag">Voluntad general</span>
+                <span class="concepto-tag">Velo de ignorancia</span>
+            </div>
+
+            <div class="biblio">
+                <div class="biblio-titulo">Bibliografía académica esencial</div>
+                <ul>
+                    <li>Hobbes, T. (1651). <em>Leviatán</em>. México: FCE.</li>
+                    <li>Rousseau, J.-J. (1762). <em>El contrato social</em>. Madrid: Tecnos.</li>
+                    <li>Rawls, J. (1971). <em>Teoría de la justicia</em>. México: FCE.</li>
+                </ul>
+            </div>
+
+            <div class="cita">"Los pactos que no descansan en la espada no son más que palabras, sin fuerza alguna para proteger al hombre." — Thomas Hobbes</div>
+        </article>
+
+        <!-- 8. REPUBLICANISMO CÍVICO -->
+        <article class="tarjeta" data-epoca="modernidad">
+            <span class="epoca">Teoría Política • Antigüedad, Renacimiento, Ilustración y Contemporánea</span>
+            <h2>Republicanismo Cívico</h2>
+            <span class="subtitulo-ficha">Libertad como no dominación, imperio de la ley, virtud cívica y gobierno mixto</span>
+
+            <h3>1. Libertad como «no dominación»</h3>
+            <p>El republicanismo cívico —con raíces en la República romana y Cicerón, reelaborado en el Renacimiento y la Ilustración (Maquiavelo, Montesquieu) y revitalizado en el debate contemporáneo (Quentin Skinner, Philip Pettit, Maurizio Viroli)— define la libertad política como <strong>no dominación</strong>: no estar sometido al poder arbitrario o caprichoso de otro agente, incluso si ese agente decide no interferir en un momento dado.</p>
+
+            <h3>2. Instituciones y virtud cívica</h3>
+            <ul>
+                <li><strong>Imperio de la ley y contrapesos:</strong> Las leyes deben ser generales, públicas y no arbitrarias, respaldadas por separación de poderes y controles institucionales.</li>
+                <li><strong>Virtud cívica y participación:</strong> Las instituciones libres requieren ciudadanos vigilantes, dispuestos a defender el bien común y los derechos cívicos frente a la corrupción o la apatía.</li>
+            </ul>
+
+            <h3>3. Debates actuales</h3>
+            <p>Se discute cómo sostener la virtud cívica sin caer en homogeneización moral excluyente, y cómo aplicar el concepto de no dominación a relaciones de poder no solo estatales sino también económicas, laborales o sociales.</p>
+
+            <h3>Conceptos clave</h3>
+            <div class="conceptos">
+                <span class="concepto-tag">Republicanismo</span>
+                <span class="concepto-tag">No dominación</span>
+                <span class="concepto-tag">Philip Pettit</span>
+                <span class="concepto-tag">Quentin Skinner</span>
+                <span class="concepto-tag">Virtud cívica</span>
+            </div>
+
+            <div class="biblio">
+                <div class="biblio-titulo">Bibliografía académica esencial</div>
+                <ul>
+                    <li>Pettit, P. (1997). <em>Republicanismo: Una teoría sobre la libertad y el gobierno</em>. Barcelona: Paidós.</li>
+                    <li>Skinner, Q. (1998). <em>Liberty before Liberalism</em>. Cambridge University Press.</li>
+                    <li>Montesquieu (1748). <em>El espíritu de las leyes</em>. Madrid: Tecnos.</li>
+                </ul>
+            </div>
+
+            <div class="cita">"La libertad exige no solo la ausencia de interferencia, sino la ausencia de una capacidad arbitraria de interferir impunemente." — En la tradición republicana de Philip Pettit</div>
         </article>
 
     </main>
@@ -576,3 +785,8 @@
                     primeraVisible.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }
             }
+        }
+    </script>
+
+</body>
+</html>
