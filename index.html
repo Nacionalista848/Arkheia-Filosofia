@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enciclopedia de Filósofos y sus Teorías</title>
+    <title>Enciclopedia de Filósofos y Teorías Políticas</title>
     <style>
         :root {
             --fondo: #f4f0e8;
@@ -26,7 +26,7 @@
         body {
             background-color: var(--fondo);
             color: var(--texto);
-            line-height: 1.68;
+            line-height: 1.75;
         }
 
         header {
@@ -44,7 +44,7 @@
 
         header p {
             color: #d8d1c5;
-            max-width: 760px;
+            max-width: 780px;
             margin: 0 auto 1.5rem auto;
             font-size: 1.02rem;
         }
@@ -118,7 +118,7 @@
         }
 
         .estado-resultados {
-            max-width: 1200px;
+            max-width: 1050px;
             margin: 1.5rem auto 0;
             padding: 0 1.2rem;
             color: var(--suave);
@@ -127,85 +127,95 @@
         }
 
         main {
-            max-width: 1200px;
-            margin: 1.2rem auto 2.5rem;
+            max-width: 1050px;
+            margin: 1.2rem auto 3rem;
             padding: 0 1.2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-            gap: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
         }
 
         .tarjeta {
             background-color: var(--tarjeta);
             border-radius: 12px;
-            padding: 1.85rem;
-            border-top: 5px solid var(--acento);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            padding: 2.2rem;
+            border-top: 6px solid var(--acento);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
         }
 
         .epoca {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.85px;
+            letter-spacing: 0.9px;
             color: var(--acento);
             font-weight: 700;
         }
 
         .tarjeta h2 {
             font-family: Georgia, serif;
-            font-size: 1.65rem;
+            font-size: 2rem;
             margin: 0.3rem 0;
         }
 
-        .teoria {
+        .subtitulo-ficha {
             font-weight: 700;
-            font-size: 1.04rem;
-            color: var(--texto);
-            margin-bottom: 0.85rem;
+            font-size: 1.08rem;
+            color: var(--suave);
+            margin-bottom: 1.2rem;
             display: block;
+            border-bottom: 1px solid var(--borde-suave);
+            padding-bottom: 0.7rem;
         }
 
-        .seccion-titulo {
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            color: var(--acento);
-            font-weight: 700;
-            margin-top: 0.95rem;
-            margin-bottom: 0.3rem;
+        .tarjeta h3 {
+            font-family: Georgia, serif;
+            font-size: 1.25rem;
+            color: var(--acento-oscuro);
+            margin-top: 1.4rem;
+            margin-bottom: 0.5rem;
         }
 
         .tarjeta p {
-            color: #36322f;
-            font-size: 0.95rem;
-            margin-bottom: 0.6rem;
+            color: #2e2a27;
+            font-size: 0.98rem;
+            margin-bottom: 0.85rem;
+            text-align: justify;
+        }
+
+        .tarjeta ul {
+            margin: 0.5rem 0 1rem 1.4rem;
+            color: #2e2a27;
+            font-size: 0.96rem;
+        }
+
+        .tarjeta li {
+            margin-bottom: 0.4rem;
         }
 
         .conceptos {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-top: 0.4rem;
+            gap: 0.45rem;
+            margin-top: 0.6rem;
+            margin-bottom: 1rem;
         }
 
         .concepto-tag {
             background-color: var(--etiqueta);
             color: var(--texto);
-            font-size: 0.8rem;
-            padding: 4px 10px;
-            border-radius: 12px;
+            font-size: 0.82rem;
+            padding: 4px 12px;
+            border-radius: 14px;
             font-weight: 600;
         }
 
         .biblio {
-            margin-top: 1rem;
-            padding: 0.8rem 1rem;
+            margin-top: 1.4rem;
+            padding: 1rem 1.2rem;
             background-color: #faf7f2;
             border-radius: 8px;
             border: 1px solid var(--borde-suave);
-            font-size: 0.86rem;
+            font-size: 0.9rem;
             color: var(--suave);
         }
 
@@ -213,27 +223,19 @@
             font-weight: 700;
             color: var(--acento);
             text-transform: uppercase;
-            font-size: 0.76rem;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.3rem;
-        }
-
-        .biblio ul {
-            padding-left: 1.15rem;
-        }
-
-        .biblio li {
-            margin-bottom: 0.25rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.6px;
+            margin-bottom: 0.4rem;
         }
 
         .cita {
-            margin-top: 1.05rem;
-            padding: 0.75rem 1rem;
+            margin-top: 1.2rem;
+            padding: 0.9rem 1.2rem;
             background-color: #faf7f2;
             border-left: 4px solid var(--acento);
             font-style: italic;
             color: var(--suave);
-            font-size: 0.92rem;
+            font-size: 0.96rem;
         }
 
         .sin-resultados {
@@ -245,36 +247,6 @@
             background: #fff;
             border-radius: 12px;
             box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-        }
-
-        .referencias-generales {
-            max-width: 1200px;
-            margin: 0 auto 3rem;
-            padding: 0 1.2rem;
-        }
-
-        .referencias-box {
-            background: var(--tarjeta);
-            border-radius: 12px;
-            padding: 1.7rem 1.9rem;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-            border-left: 5px solid var(--acento);
-        }
-
-        .referencias-box h2 {
-            font-family: Georgia, serif;
-            font-size: 1.45rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .referencias-box ul {
-            padding-left: 1.25rem;
-            color: var(--suave);
-            font-size: 0.94rem;
-        }
-
-        .referencias-box li {
-            margin-bottom: 0.45rem;
         }
 
         footer {
@@ -289,465 +261,191 @@
 <body>
 
     <header>
-        <h1>Enciclopedia de Filósofos y sus Teorías</h1>
-        <p>Busca por filósofo, teoría política, corriente, debate conceptual o referencia bibliográfica (por ejemplo: <em>conservadurismo, burke, liberalismo, marxismo, anarquismo, utilitarismo, contrato social, caverna</em>) y presiona Buscar o Enter.</p>
+        <h1>Enciclopedia de Filósofos y Teorías Políticas</h1>
+        <p>Artículos extensos de investigación con origen histórico, etimología, desarrollo conceptual, variantes por época y región, críticas y referencias bibliográficas.</p>
 
         <form class="search-form" onsubmit="ejecutarBusqueda(event)">
-            <input type="text" id="buscador" placeholder="Buscar filósofo, teoría política, obra o autor..." oninput="filtrar()">
+            <input type="text" id="buscador" placeholder="Buscar filósofo, teoría, obra, concepto o autor..." oninput="filtrar()">
             <button type="submit">Buscar</button>
             <button type="button" class="btn-limpiar" onclick="limpiarBusqueda()">Ver todos</button>
         </form>
 
         <div class="filtros-epoca">
             <button class="filtro-btn activo" onclick="filtrarPorEpoca('todas', this)">Todas las épocas</button>
-            <button class="filtro-btn" onclick="filtrarPorEpoca('antiguedad', this)">Antigüedad</button>
-            <button class="filtro-btn" onclick="filtrarPorEpoca('modernidad', this)">Modernidad</button>
-            <button class="filtro-btn" onclick="filtrarPorEpoca('ilustracion', this)">Ilustración</button>
+            <button class="filtro-btn" onclick="filtrarPorEpoca('ilustracion', this)">Ilustración y Modernidad</button>
             <button class="filtro-btn" onclick="filtrarPorEpoca('contemporanea', this)">Contemporánea</button>
         </div>
     </header>
 
-    <div class="estado-resultados" id="contador">Mostrando 14 fichas de investigación</div>
+    <div class="estado-resultados" id="contador">Mostrando 3 artículos extensos de investigación</div>
 
     <div class="sin-resultados" id="sinResultados">
         <h3>No encontramos coincidencias exactas</h3>
-        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con palabras como <strong>conservadurismo, liberalismo, marxismo, anarquismo, utilitarismo, contrato social, burke</strong> o haz clic en <strong>Ver todos</strong>.</p>
+        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con palabras como <strong>conservadurismo, burke, liberalismo, locke, mill, marxismo, lucha de clases</strong> o haz clic en <strong>Ver todos</strong>.</p>
     </div>
 
     <main id="grid">
-        <!-- 1. CONSERVADURISMO -->
+
+        <!-- ARTÍCULO 1: CONSERVADURISMO -->
         <article class="tarjeta" data-epoca="ilustracion">
-            <div>
-                <span class="epoca">Teoría Política • Siglo XVIII – XXI</span>
-                <h2>Conservadurismo</h2>
-                <span class="teoria">Continuidad Histórica, Prescripción Institucional y Prudencia Política</span>
-                <div class="seccion-titulo">Origen, tesis central y argumentación</div>
-                <p>El <strong>conservadurismo</strong> político moderno se articula en el siglo XVIII —en buena medida como respuesta crítica a la radicalidad abstracta de la Revolución francesa— y sostiene que el orden social legítimo descansa en la continuidad histórica, las instituciones consuetudinarias, la religión o moral compartida y los vínculos comunitarios intermedios (familia, gremios, municipios).</p>
-                <p>Su tesis epistémica y política central es la desconfianza frente a la "ingeniería social" basada en principios metafísicos o derechos abstractos desconectados de la historia concreta: las instituciones y costumbres que han sobrevivido condensan experiencia práctica acumulada (<em>empirismo político</em> o sabiduría de los antepasados). Por ello, favorece la <strong>reforma gradual y orgánica</strong> antes que la ruptura revolucionaria, advirtiendo que destruir rápidamente el tejido institucional puede desembocar en anarquía y luego en despotismo.</p>
-                <div class="seccion-titulo">Tensiones internas y debates</div>
-                <p>Distingue entre conservadurismo tradicionalista/orgánico, conservadurismo liberal o constitucional (que integra libertades civiles, imperio de la ley y mercado dentro de un marco institucional estable) y neoconservadurismo; su debate permanente gira en torno a cuánto cambio económico o social puede absorber una sociedad sin perder cohesión y legitimidad.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Conservadurismo</span>
-                    <span class="concepto-tag">Continuidad histórica</span>
-                    <span class="concepto-tag">Reforma gradual</span>
-                    <span class="concepto-tag">Instituciones y tradición</span>
-                    <span class="concepto-tag">Prudencia política</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Burke, E. (1790). <em>Reflexiones sobre la revolución en Francia</em>. Madrid: Alianza Editorial.</li>
-                        <li>Oakeshott, M. (1962). <em>El racionalismo en la política y otros ensayos</em>. México: FCE.</li>
-                        <li>Scruton, R. (2001). <em>The Meaning of Conservatism</em> (3.ª ed.). Basingstoke: Palgrave Macmillan.</li>
-                        <li>Kirk, R. (1953). <em>The Conservative Mind: From Burke to Eliot</em>. Chicago: Regnery.</li>
-                    </ul>
-                </div>
+            <span class="epoca">Teoría Política • Ilustración / Edad Contemporánea (Siglos XVIII – XXI)</span>
+            <h2>Conservadurismo</h2>
+            <span class="subtitulo-ficha">Continuidad histórica, prescripción institucional, prudencia política y reforma orgánica</span>
+
+            <h3>Etimología y definición</h3>
+            <p>El término <em>conservadurismo</em> proviene del latín <em>conservare</em> («guardar», «mantener», «preservar»). En filosofía política y ciencias sociales designa a una tradición intelectual y conjunto de corrientes que defienden el mantenimiento de las instituciones sociales, jurídicas, culturales y políticas heredadas, favoreciendo la estabilidad y la continuidad histórica frente a los cambios abruptos, utópicos o revolucionarios.</p>
+            <p>A diferencia de las ideologías que parten de un modelo ideal o abstracto de sociedad para intentar imponerlo sobre la realidad, el conservadurismo adopta una actitud escéptica frente al racionalismo político extremo. Considera que el orden social no es una máquina que pueda desmontarse y reconstruirse desde cero en una generación, sino un organismo histórico complejo cuyo equilibrio depende de costumbres, normas implícitas y consensos acumulados durante siglos.</p>
+
+            <h3>Origen histórico</h3>
+            <p>Aunque actitudes tradicionalistas han existido desde la Antigüedad, el conservadurismo político moderno surge de forma sistemática a finales del siglo XVIII como reacción crítica frente a la Ilustración radical y, muy especialmente, frente a la Revolución francesa de 1789. El pensador irlandés-británico <strong>Edmund Burke</strong>, en sus <em>Reflexiones sobre la revolución en Francia</em> (1790), sentó las bases filosóficas de esta tradición al advertir que la destrucción repentina de la monarquía, las corporaciones, la Iglesia y los usos tradicionales franceses no conduciría a la libertad, sino al vacío institucional, la violencia del Terror y, finalmente, a una dictadura militar —predicción que vio confirmada con el ascenso de Napoleón Bonaparte.</p>
+            <p>En la Europa continental, la reacción antirrevolucionaria adoptó formas más rígidas y teológicas en figuras como Joseph de Maistre y Louis de Bonald, quienes defendían la restauración del Antiguo Régimen y la autoridad absoluta. En contraste, el conservadurismo anglosajón mantuvo un carácter más pragmático y constitucionalista, aceptando reformas graduales siempre que preservaran la continuidad institucional.</p>
+
+            <h3>Principios y tesis centrales</h3>
+            <ul>
+                <li><strong>Tradición y sabiduría acumulada:</strong> Las leyes, costumbres, ritos e instituciones que han sobrevivido al paso del tiempo incorporan la experiencia práctica de incontables generaciones. Destruirlas en nombre de teorías abstractas equivale a desechar un capital moral e histórico irreemplazable.</li>
+                <li><strong>Imperfección humana y realismo moral:</strong> Frente al optimismo antropológico de algunos ilustrados que creían en la bondad natural del ser humano, el conservadurismo sostiene que la naturaleza humana es falible, limitada y propensa al egoísmo y al abuso de poder. Por ello, las normas, la moral pública y las leyes cumplen una función indispensable de contención.</li>
+                <li><strong>Organicismo social y cuerpos intermedios:</strong> La sociedad no es una mera suma de individuos aislados ni un contrato puramente mercantil, sino una comunidad viva compuesta por vínculos intermedios: la familia, el vecindario, las asociaciones civiles, las iglesias y los gremios. Estos espacios protegen al individuo tanto del aislamiento como de la invasión de un Estado todopoderoso.</li>
+                <li><strong>Cambio gradual frente a revolución:</strong> El conservadurismo burkeano no rechaza todo cambio; distingue entre la <em>reforma prudente</em> —necesaria para adaptar las instituciones a nuevas circunstancias sin romper su esencia— y la <em>revolución destructiva</em> que pretende hacer tabla rasa del pasado.</li>
+            </ul>
+
+            <h3>Variantes y evolución</h3>
+            <p>A lo largo de los siglos XIX y XX, el conservadurismo se diversificó en múltiples vertientes según el contexto nacional y los desafíos políticos:</p>
+            <ul>
+                <li><strong>Conservadurismo tradicionalista:</strong> Pone énfasis en la herencia cultural, la religión, la familia tradicional y el rechazo a la secularización o al relativismo moral acelerado.</li>
+                <li><strong>Conservadurismo liberal o constitucional:</strong> Integra el respeto a la tradición institucional con la defensa de la libertad individual, la propiedad privada, la separación de poderes y la economía de mercado.</li>
+                <li><strong>Conservadurismo social o compasivo:</strong> Sostiene que las élites y el Estado tienen el deber moral de velar por la cohesión comunitaria y aliviar la pobreza extrema para evitar la fractura social (ej. la tradición <em>One Nation</em> en el Reino Unido).</li>
+                <li><strong>Neoconservadurismo:</strong> Surgido en Estados Unidos en la segunda mitad del siglo XX, combina la defensa de la democracia liberal y el libre mercado con una política exterior activa y la preocupación por el deterioro de los valores cívicos tradicionales.</li>
+            </ul>
+
+            <h3>Conceptos clave</h3>
+            <div class="conceptos">
+                <span class="concepto-tag">Conservadurismo</span>
+                <span class="concepto-tag">Edmund Burke</span>
+                <span class="concepto-tag">Tradición</span>
+                <span class="concepto-tag">Reforma gradual</span>
+                <span class="concepto-tag">Organicismo social</span>
+                <span class="concepto-tag">Cuerpos intermedios</span>
             </div>
-            <div class="cita">"Una sociedad no puede cambiar sin los medios para cambiar, pero un Estado sin los medios para algún cambio carece de los medios para su propia conservación." — Edmund Burke</div>
+
+            <div class="biblio">
+                <div class="biblio-titulo">Referencias bibliográficas</div>
+                <ul>
+                    <li>Burke, E. (1790). <em>Reflexiones sobre la revolución en Francia</em>. Madrid: Alianza Editorial.</li>
+                    <li>De Maistre, J. (1797). <em>Consideraciones sobre Francia</em>.</li>
+                    <li>Kirk, R. (1953). <em>The Conservative Mind: From Burke to Eliot</em>. Chicago: Regnery.</li>
+                    <li>Oakeshott, M. (1962). <em>El racionalismo en la política y otros ensayos</em>. México: Fondo de Cultura Económica.</li>
+                    <li>Scruton, R. (2001). <em>The Meaning of Conservatism</em> (3.ª ed.). Basingstoke: Palgrave Macmillan.</li>
+                </ul>
+            </div>
+
+            <div class="cita">"Una sociedad es una asociación no solo entre quienes viven hoy, sino entre quienes viven, quienes han muerto y quienes están por nacer." — Edmund Burke</div>
         </article>
 
-        <!-- 2. LIBERALISMO -->
-        <article class="tarjeta" data-epoca="modernidad">
-            <div>
-                <span class="epoca">Teoría Política • Siglos XVII – XXI</span>
-                <h2>Liberalismo</h2>
-                <span class="teoria">Primacía del Individuo, Libertades Negativas y Positivas y Estado Constitucional</span>
-                <div class="seccion-titulo">Origen, tesis central y argumentación</div>
-                <p>El <strong>liberalismo</strong> emerge entre los siglos XVII y XVIII vinculado a las guerras de religión, el constitucionalismo inglés, la Ilustración y las revoluciones atlánticas. Postula que el individuo es el titular originario de derechos y libertades, y que la autoridad política solo es legítima cuando protege esos derechos mediante leyes generales, división de poderes y control constitucional.</p>
-                <p>En la filosofía política contemporánea se suele distinguir entre <em>libertad negativa</em> (ausencia de interferencia o coerción externa sobre un ámbito privado) y <em>libertad positiva</em> o condiciones materiales de agencia, dando lugar a tensiones internas entre el liberalismo clásico/libertario (énfasis en propiedad privada, libre mercado y Estado limitado) y el liberalismo igualitario o social (que incorpora equidad de oportunidades y garantías sociales).</p>
-                <div class="seccion-titulo">Tensiones internas y debates</div>
-                <p>Debate centrales: cómo equilibrar la libertad individual con la igualdad material y la cohesión cívica, y cómo sostener la neutralidad liberal del Estado frente a concepciones morales o religiosas diversas.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Liberalismo</span>
-                    <span class="concepto-tag">Libertad individual</span>
-                    <span class="concepto-tag">Constitucionalismo</span>
-                    <span class="concepto-tag">Estado de derecho</span>
-                    <span class="concepto-tag">Derechos fundamentales</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Locke, J. (1689). <em>Segundo tratado sobre el gobierno civil</em>. Madrid: Tecnos.</li>
-                        <li>Mill, J. S. (1859). <em>Sobre la libertad</em>. Madrid: Alianza Editorial.</li>
-                        <li>Berlin, I. (1969). "Dos conceptos de libertad", en <em>Cuatro ensayos sobre la libertad</em>. Madrid: Alianza.</li>
-                        <li>Rawls, J. (1993). <em>El liberalismo político</em>. Barcelona: Crítica.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"La única finalidad por la cual el poder puede, con pleno derecho, ser ejercido sobre un miembro de una comunidad civilizada contra su voluntad es evitar que perjudique a los demás." — John Stuart Mill</div>
-        </article>
-
-        <!-- 3. SOCIALISMO Y MARXISMO -->
-        <article class="tarjeta" data-epoca="contemporanea">
-            <div>
-                <span class="epoca">Teoría Política y Crítica Económica • Siglos XIX – XXI</span>
-                <h2>Socialismo y Marxismo</h2>
-                <span class="teoria">Materialismo Histórico, Modos de Producción, Lucha de Clases y Emancipación</span>
-                <div class="seccion-titulo">Origen, tesis central y argumentación</div>
-                <p>El <strong>socialismo</strong> surge en el siglo XIX en el contexto de la Revolución industrial y la cuestión obrera, articulando propuestas de propiedad social o colectiva de los medios de producción, planificación o democracia económica, cooperación y reducción de desigualdades de clase.</p>
-                <p>El <strong>marxismo</strong> (Marx y Engels) formula el <em>materialismo histórico</em>: las formas jurídicas, políticas e ideológicas de una sociedad no se explican por sí mismas ni por ideas abstractas, sino que se arraigan en las condiciones materiales de producción y reproducción de la vida, atravesadas por conflictos de clase (por ejemplo, burguesía y proletariado en el capitalismo). En su análisis económico, examina la mercancía, la plusvalía, la acumulación de capital y la alienación del trabajo.</p>
-                <div class="seccion-titulo">Tensiones internas y debates</div>
-                <p>A lo largo de los siglos XIX y XX se produjeron profundas divergencias entre socialdemocracia reformista/parlamentaria, marxismo revolucionario y variantes estatales o autogestionarias sobre el papel del Estado, el partido, la democracia y la transición económica.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Socialismo</span>
-                    <span class="concepto-tag">Marxismo</span>
-                    <span class="concepto-tag">Materialismo histórico</span>
-                    <span class="concepto-tag">Lucha de clases</span>
-                    <span class="concepto-tag">Modos de producción</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Marx, K. y Engels, F. (1848). <em>Manifiesto del Partido Comunista</em>.</li>
-                        <li>Marx, K. (1867). <em>El capital: Crítica de la economía política</em> (Libro I). Madrid: Siglo XXI.</li>
-                        <li>Marx, K. (1859). <em>Contribución a la crítica de la economía política</em> (Prólogo).</li>
-                        <li>Hobsbawm, E. (2011). <em>Cómo cambiar el mundo: Marx y el marxismo 1840–2011</em>. Barcelona: Crítica.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"En la producción social de su vida, los hombres contraen determinadas relaciones necesarias e independientes de su voluntad, relaciones de producción que corresponden a una determinada fase de desarrollo de sus fuerzas productivas materiales." — Karl Marx</div>
-        </article>
-
-        <!-- 4. ANARQUISMO -->
-        <article class="tarjeta" data-epoca="contemporanea">
-            <div>
-                <span class="epoca">Teoría Política • Siglos XIX – XXI</span>
-                <h2>Anarquismo</h2>
-                <span class="teoria">Crítica del Estado Coercitivo, Federalismo Libre y Apoyo Mutuo</span>
-                <div class="seccion-titulo">Origen, tesis central y argumentación</div>
-                <p>El <strong>anarquismo</strong> se consolida como corriente política en el siglo XIX —con antecedentes proto-anarquistas como William Godwin y figuras centrales como Pierre-Joseph Proudhon, Mijaíl Bakunin y Piotr Kropotkin— bajo la tesis de que el Estado, como monopolio legítimo de la coerción y aparato de dominación, es incompatible con la libertad plena y la justicia social.</p>
-                <p>Sostiene que el orden social no requiere imposición vertical desde arriba, sino que puede surgir de asociaciones libres, pactos federativos descentralizados, autogestión obrera o comunitaria y el <em>apoyo mutuo</em> como factor cooperativo tanto social como evolutivo.</p>
-                <div class="seccion-titulo">Tensiones internas y debates</div>
-                <p>Incluye corrientes colectivistas/comunistas libertarias y anarcosindicalistas (centradas en la propiedad colectiva y la acción sindical/social) frente a vertientes individualistas; también debatió intensamente con el marxismo sobre la abolición inmediata del Estado frente al uso transitorio del poder estatal.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Anarquismo</span>
-                    <span class="concepto-tag">Antiestatismo</span>
-                    <span class="concepto-tag">Autogestión</span>
-                    <span class="concepto-tag">Apoyo mutuo</span>
-                    <span class="concepto-tag">Libre asociación</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Proudhon, P.-J. (1840). <em>¿Qué es la propiedad?</em></li>
-                        <li>Kropotkin, P. (1902). <em>El apoyo mutuo: un factor de la evolución</em>.</li>
-                        <li>Bakunin, M. (1871/1882). <em>Dios y el Estado</em>.</li>
-                        <li>Woodcock, G. (1962). <em>Anarchism: A History of Libertarian Ideas and Movements</em>.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"Ser gobernado es ser vigilado, inspeccionado, espiado, dirigido, legislado, reglamentado, encuadrado, adoctrinado, sermonado, controlado, estimado, apreciado, censurado y mandado." — Pierre-Joseph Proudhon</div>
-        </article>
-
-        <!-- 5. UTILITARISMO -->
+        <!-- ARTÍCULO 2: LIBERALISMO -->
         <article class="tarjeta" data-epoca="ilustracion">
-            <div>
-                <span class="epoca">Ética Normativa y Filosofía Política • Siglos XVIII – XX</span>
-                <h2>Utilitarismo</h2>
-                <span class="teoria">Consecuencialismo, Principio de Utilidad y Bienestar Agregado</span>
-                <div class="seccion-titulo">Origen, tesis central y argumentación</div>
-                <p>Formulado sistemáticamente por Jeremy Bentham y refinado por John Stuart Mill y Henry Sidgwick, el <strong>utilitarismo</strong> es una ética normativa teleológica y consecuencialista: una acción, regla o institución es moralmente correcta en la medida en que tiende a promover la mayor felicidad (o bienestar) y reducir el dolor/sufrimiento del mayor número de seres afectados.</p>
-                <p>Bentham propuso una métrica hedonista y cuantitativa de placeres y dolores; Mill defendió la superioridad cualitativa de los placeres ligados a las facultades superiores humanas y articuló la utilidad a largo plazo con la libertad individual y la protección de derechos mediante reglas morales y jurídicas.</p>
-                <div class="seccion-titulo">Tensiones internas y debates</div>
-                <p>Se debate entre <em>utilitarismo del acto</em> (evaluar cada acción individual por sus consecuencias) y <em>utilitarismo de la regla</em> (seguir reglas que en general maximizan el bienestar), además de objeciones sobre la distribución justa y la protección de minorías o derechos individuales frente a agregaciones mayoritarias.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Utilitarismo</span>
-                    <span class="concepto-tag">Consecuencialismo</span>
-                    <span class="concepto-tag">Principio de utilidad</span>
-                    <span class="concepto-tag">Bienestar</span>
-                    <span class="concepto-tag">Hedonismo</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Bentham, J. (1789). <em>Introducción a los principios de la moral y la legislación</em>.</li>
-                        <li>Mill, J. S. (1861). <em>El utilitarismo</em>. Madrid: Alianza Editorial.</li>
-                        <li>Sidgwick, H. (1874). <em>The Methods of Ethics</em>.</li>
-                        <li>Singer, P. (1979). <em>Ética práctica</em>. Madrid: Akal.</li>
-                    </ul>
-                </div>
+            <span class="epoca">Teoría Política • Modernidad, Ilustración y Edad Contemporánea (Siglos XVII – XXI)</span>
+            <h2>Liberalismo</h2>
+            <span class="subtitulo-ficha">Libertad individual, derechos fundamentales, Estado de derecho, constitucionalismo y tolerancia</span>
+
+            <h3>Etimología y definición</h3>
+            <p>La palabra <em>liberal</em> deriva del latín <em>liberalis</em> («propio de un hombre libre»). Como filosofía política y moral, el <strong>liberalismo</strong> sitúa al individuo —y no a la tribu, el estamento, el monarca o la colectividad estatal— como la unidad básica y portadora originaria de dignidad y derechos. Su objetivo histórico ha sido limitar el poder arbitrario de los gobernantes y garantizar esferas de autonomía personal protegidas por la ley.</p>
+
+            <h3>Origen histórico</h3>
+            <p>El liberalismo nació en Europa entre los siglos XVII y XVIII como respuesta a dos grandes procesos: las devastadoras guerras de religión (que exigían inventar la <strong>tolerancia</strong> y la separación entre Iglesia y Estado para convivir en paz) y la lucha contra el absolutismo monárquico. En Inglaterra, la Revolución Gloriosa de 1688 y la obra de <strong>John Locke</strong> (<em>Segundo tratado sobre el gobierno civil</em>, 1689) establecieron la idea de que el poder político se basa en el consentimiento de los gobernados y tiene como fin proteger los derechos naturales a la vida, la libertad y la propiedad.</p>
+            <p>Posteriormente, la Ilustración francesa aportó la separación de poderes (<strong>Montesquieu</strong>) y el principio de igualdad ante la ley, mientras que en el siglo XIX <strong>John Stuart Mill</strong> consolidó la defensa de la libertad de pensamiento, expresión y estilo de vida frente tanto a la tiranía estatal como a la «tiranía de la mayoría» social.</p>
+
+            <h3>Principios y tesis centrales</h3>
+            <ul>
+                <li><strong>Libertad individual:</strong> El ser humano debe poder elegir su propio plan de vida, creencias, profesión y asociaciones sin ser coaccionado, siempre que no dañe los derechos iguales de los demás (el <em>principio del daño</em> de Mill).</li>
+                <li><strong>Estado de derecho y constitucionalismo:</strong> Nadie, ni siquiera el gobernante o la mayoría parlamentaria, está por encima de la ley. Las constituciones escritas y los tribunales independientes protegen los derechos fundamentales.</li>
+                <li><strong>Igualdad ante la ley:</strong> El liberalismo rechaza los privilegios de nacimiento, casta o estamento; todos los ciudadanos deben ser juzgados bajo las mismas normas generales.</li>
+                <li><strong>Libertad negativa y libertad positiva:</strong> En el siglo XX, <strong>Isaiah Berlin</strong> distinguió entre la <em>libertad negativa</em> (ausencia de interferencia externa o coerción) y la <em>libertad positiva</em> (la capacidad real o autogobierno para realizar los propios fines).</li>
+            </ul>
+
+            <h3>Variantes del liberalismo</h3>
+            <ul>
+                <li><strong>Liberalismo clásico:</strong> Pone énfasis en la libertad negativa, el Estado limitado, la propiedad privada y el libre mercado como motor de prosperidad y contrapeso al poder político.</li>
+                <li><strong>Liberalismo igualitario o social:</strong> Desarrollado por autores como <strong>John Rawls</strong> y <strong>Amartya Sen</strong>, sostiene que la libertad formal no basta si las personas carecen de educación, salud o recursos básicos; por ello apoya instituciones redistributivas que garanticen igualdad equitativa de oportunidades.</li>
+                <li><strong>Libertarismo:</strong> Lleva la defensa de la autonomía individual y la propiedad privada hasta proponer un Estado mínimo (o su abolición total en el anarcocapitalismo).</li>
+            </ul>
+
+            <h3>Conceptos clave</h3>
+            <div class="conceptos">
+                <span class="concepto-tag">Liberalismo</span>
+                <span class="concepto-tag">John Locke</span>
+                <span class="concepto-tag">John Stuart Mill</span>
+                <span class="concepto-tag">Estado de derecho</span>
+                <span class="concepto-tag">Libertad negativa y positiva</span>
+                <span class="concepto-tag">Tolerancia</span>
             </div>
-            <div class="cita">"La máxima felicidad para el mayor número es la medida de lo correcto y lo incorrecto." — Jeremy Bentham</div>
+
+            <div class="biblio">
+                <div class="biblio-titulo">Referencias bibliográficas</div>
+                <ul>
+                    <li>Locke, J. (1689). <em>Segundo tratado sobre el gobierno civil</em>. Madrid: Tecnos.</li>
+                    <li>Mill, J. S. (1859). <em>Sobre la libertad</em>. Madrid: Alianza Editorial.</li>
+                    <li>Berlin, I. (1969). <em>Cuatro ensayos sobre la libertad</em>. Madrid: Alianza Editorial.</li>
+                    <li>Rawls, J. (1971). <em>Teoría de la justicia</em>. México: Fondo de Cultura Económica.</li>
+                    <li>Rawls, J. (1993). <em>El liberalismo político</em>. Barcelona: Crítica.</li>
+                </ul>
+            </div>
+
+            <div class="cita">"El fin de la ley no es abolir ni restringir, sino preservar y ampliar la libertad." — John Locke</div>
         </article>
 
-        <!-- 6. CONTRACTUALISMO -->
-        <article class="tarjeta" data-epoca="modernidad">
-            <div>
-                <span class="epoca">Teoría Política y Moral • Siglos XVII – XX</span>
-                <h2>Contractualismo</h2>
-                <span class="teoria">Pacto Social, Estado de Naturaleza y Legitimación Racional</span>
-                <div class="seccion-titulo">Origen, tesis central y argumentación</div>
-                <p>El <strong>contractualismo</strong> explica la génesis y legitimidad del orden político y de las normas morales mediante la idea de un acuerdo o <strong>contrato social</strong> entre individuos, desplazando las justificaciones basadas exclusivamente en el derecho divino de los reyes o en jerarquías naturales inmutables.</p>
-                <p>Cada modelo contractualista construye un escenario previo o de justificación —el <em>estado de naturaleza</em> en Hobbes y Locke, la <em>voluntad general</em> en Rousseau o la <em>posición original</em> en Rawls— para mostrar qué reglas o instituciones aceptarían agentes racionales o razonables.</p>
-                <div class="seccion-titulo">Tensiones internas y debates</div>
-                <p>Se discute si el contrato es histórico, hipotético o normativo; si exige transferencia casi absoluta de poder para evitar la guerra civil (Hobbes), protección de derechos prepolíticos (Locke), autolegislación cívica (Rousseau) o imparcialidad distributiva (Rawls).</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Contractualismo</span>
-                    <span class="concepto-tag">Contrato social</span>
-                    <span class="concepto-tag">Estado de naturaleza</span>
-                    <span class="concepto-tag">Voluntad general</span>
-                    <span class="concepto-tag">Legitimidad política</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Hobbes, T. (1651). <em>Leviatán o la materia, forma y poder de una república eclesiástica y civil</em>.</li>
-                        <li>Rousseau, J.-J. (1762). <em>El contrato social o principios de derecho político</em>.</li>
-                        <li>Rawls, J. (1971). <em>Teoría de la justicia</em>. México: FCE.</li>
-                        <li>Scanlon, T. M. (1998). <em>What We Owe to Each Other</em>. Cambridge, MA: Harvard University Press.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"El más fuerte nunca es lo bastante fuerte para ser siempre el amo, a menos que transforme su fuerza en derecho y la obediencia en deber." — Jean-Jacques Rousseau</div>
-        </article>
-
-        <!-- 7. MAQUIAVELO -->
-        <article class="tarjeta" data-epoca="modernidad">
-            <div>
-                <span class="epoca">Renacimiento y Modernidad • Florencia (1469 - 1527)</span>
-                <h2>Nicolás Maquiavelo</h2>
-                <span class="teoria">Autonomía de la Política, Realismo Político, Virtù y Fortuna</span>
-                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
-                <p>En <em>El Príncipe</em> y en los <em>Discursos sobre la primera década de Tito Livio</em>, Maquiavelo examina la política desde la "verdad efectiva de la cosa" antes que desde construcciones imaginarias. Analiza la lógica del poder, la estabilidad estatal, el liderazgo, el conflicto social y las instituciones republicanas.</p>
-                <p>Su noción de <strong>virtù</strong> no equivale a virtud moral convencional, sino a la capacidad política, energía, prudencia estratégica y flexibilidad para actuar según exijan los tiempos; la <strong>fortuna</strong> representa las contingencias y fuerzas azarosas que condicionan —pero no determinan por completo— la acción política.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Maquiavelo</span>
-                    <span class="concepto-tag">Realismo político</span>
-                    <span class="concepto-tag">Virtù y fortuna</span>
-                    <span class="concepto-tag">El Príncipe</span>
-                    <span class="concepto-tag">Republicanismo</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Maquiavelo, N. (1532). <em>El Príncipe</em>.</li>
-                        <li>Maquiavelo, N. (1531). <em>Discursos sobre la primera década de Tito Livio</em>.</li>
-                        <li>Pocock, J. G. A. (1975). <em>The Machiavellian Moment</em>. Princeton University Press.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"Muchos se han imaginado repúblicas y principados que nunca se han visto ni conocido en la realidad." — Nicolás Maquiavelo</div>
-        </article>
-
-        <!-- 8. MONTESQUIEU -->
-        <article class="tarjeta" data-epoca="ilustracion">
-            <div>
-                <span class="epoca">Ilustración • Francia (1689 - 1755)</span>
-                <h2>Montesquieu</h2>
-                <span class="teoria">Separación de Poderes, Contrapesos y Tipología de Gobiernos</span>
-                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
-                <p>En <em>El espíritu de las leyes</em>, Charles-Louis de Secondat, barón de Montesquieu, adopta un enfoque comparativo e institucional para mostrar que las leyes positivas dependen de la naturaleza del gobierno, su principio animador (virtud, honor, temor) y factores sociales, económicos, geográficos y culturales.</p>
-                <p>Formula la articulación moderna de la <strong>separación de poderes</strong> —legislativo, ejecutivo y judicial— y los mecanismos de control mutuo para que el poder contenga al poder y se proteja la seguridad y libertad de los ciudadanos frente a la arbitrariedad.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Montesquieu</span>
-                    <span class="concepto-tag">Separación de poderes</span>
-                    <span class="concepto-tag">Contrapesos</span>
-                    <span class="concepto-tag">Espíritu de las leyes</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Montesquieu (1748). <em>El espíritu de las leyes</em>. Madrid: Tecnos.</li>
-                        <li>Montesquieu (1721). <em>Cartas persas</em>.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"La libertad política en un ciudadano es esa tranquilidad de espíritu que proviene de la opinión que cada uno tiene de su seguridad." — Montesquieu</div>
-        </article>
-
-        <!-- 9. JOHN RAWLS -->
+        <!-- ARTÍCULO 3: SOCIALISMO Y MARXISMO -->
         <article class="tarjeta" data-epoca="contemporanea">
-            <div>
-                <span class="epoca">Filosofía Política Contemporánea • EE. UU. (1921 - 2002)</span>
-                <h2>John Rawls</h2>
-                <span class="teoria">Justicia como Equidad, Posición Original y Velo de Ignorancia</span>
-                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
-                <p>En <em>Teoría de la justicia</em>, Rawls construye una alternativa contractualista al utilitarismo clásico para fundamentar la estructura básica de la sociedad (constitución, sistema legal, orden económico y social). Mediante la <strong>posición original</strong> y el <strong>velo de ignorancia</strong>, excluye sesgos egoístas derivados de conocer el propio estatus, riqueza o talentos.</p>
-                <p>Sostiene que partes racionales elegirían: (1) igual derecho al esquema más amplio de libertades básicas compatible con un esquema similar para los demás, y (2) desigualdades sociales y económicas solo justificadas si están ligadas a cargos abiertos a todos en igualdad equitativa de oportunidades y reportan el mayor beneficio a los menos aventajados (<em>principio de diferencia</em>).</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">John Rawls</span>
-                    <span class="concepto-tag">Justicia como equidad</span>
-                    <span class="concepto-tag">Velo de ignorancia</span>
-                    <span class="concepto-tag">Principio de diferencia</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Rawls, J. (1971). <em>Teoría de la justicia</em>. México: FCE.</li>
-                        <li>Rawls, J. (1993). <em>El liberalismo político</em>. Barcelona: Crítica.</li>
-                        <li>Rawls, J. (2001). <em>La justicia como equidad: una reformulación</em>. Barcelona: Paidós.</li>
-                    </ul>
-                </div>
+            <span class="epoca">Teoría Política y Crítica Económica • Edad Contemporánea (Siglos XIX – XXI)</span>
+            <h2>Socialismo y Marxismo</h2>
+            <span class="subtitulo-ficha">Materialismo histórico, modos de producción, lucha de clases, plusvalía y emancipación</span>
+
+            <h3>Origen histórico</h3>
+            <p>El <strong>socialismo</strong> nació en el siglo XIX como respuesta a las durísimas condiciones de vida generadas por la Revolución industrial: jornadas laborales extremas, trabajo infantil, salarios de subsistencia y profunda desigualdad entre los propietarios de las fábricas y la masa obrera (proletariado). Los primeros socialistas —llamados por Marx «utópicos», como Robert Owen, Charles Fourier y Henri de Saint-Simon— propusieron comunidades cooperativas e igualitarias.</p>
+            <p>A mediados de siglo, <strong>Karl Marx</strong> y <strong>Friedrich Engels</strong> formularon el <em>socialismo científico</em> o <strong>marxismo</strong>, buscando demostrar que la superación del capitalismo no era solo un deseo moral, sino el resultado de las propias contradicciones históricas y económicas del sistema.</p>
+
+            <h3>Tesis centrales del marxismo</h3>
+            <ul>
+                <li><strong>Materialismo histórico:</strong> La historia humana no avanza principalmente por ideas abstractas ni por la voluntad de grandes reyes, sino por la manera en que cada sociedad organiza la producción material de su subsistencia. Sobre la <em>base económica</em> (fuerzas productivas y relaciones de producción) se levanta la <em>superestructura</em> (leyes, Estado, política, religión y cultura).</li>
+                <li><strong>Lucha de clases:</strong> Toda sociedad dividida en clases —esclavos y amos en la Antigüedad, siervos y señores en el feudalismo, proletariado y burguesía en el capitalismo— está atravesada por un conflicto estructural entre quienes poseen los medios de producción y quienes solo poseen su fuerza de trabajo.</li>
+                <li><strong>Teoría de la plusvalía y crítica económica:</strong> En <em>El capital</em>, Marx sostiene que la ganancia capitalista proviene del trabajo no remunerado del obrero (la diferencia entre el valor producido por el trabajador y el salario que recibe para subsistir).</li>
+                <li><strong>Alienación:</strong> Bajo la división capitalista del trabajo, el trabajador queda alienado del producto que fabrica, del propio proceso creativo, de su naturaleza humana y de sus compañeros.</li>
+            </ul>
+
+            <h3>Variantes y evolución</h3>
+            <p>En el siglo XX, el movimiento socialista se dividió profundamente entre:</p>
+            <ul>
+                <li><strong>Socialdemocracia y socialismo democrático:</strong> Aceptan la democracia parlamentaria y promueven reformas graduales, sindicatos fuertes y un Estado de bienestar que regule el mercado y redistribuya la riqueza.</li>
+                <li><strong>Marxismo-leninismo y socialismo de Estado:</strong> Propone la toma revolucionaria del poder mediante un partido de vanguardia y la nacionalización/planificación central de la economía.</li>
+                <li><strong>Teoría crítica y marxismo occidental:</strong> Corrientes como la Escuela de Fráncfort o el pensamiento de Antonio Gramsci centraron el análisis en la cultura, los medios de comunicación, la ideología y la hegemonía.</li>
+            </ul>
+
+            <h3>Conceptos clave</h3>
+            <div class="conceptos">
+                <span class="concepto-tag">Socialismo</span>
+                <span class="concepto-tag">Marxismo</span>
+                <span class="concepto-tag">Materialismo histórico</span>
+                <span class="concepto-tag">Lucha de clases</span>
+                <span class="concepto-tag">Plusvalía</span>
+                <span class="concepto-tag">Alienación</span>
             </div>
-            <div class="cita">"Cada persona posee una inviolabilidad fundada en la justicia que ni siquiera el bienestar de la sociedad en conjunto puede atropellar." — John Rawls</div>
+
+            <div class="biblio">
+                <div class="biblio-titulo">Referencias bibliográficas</div>
+                <ul>
+                    <li>Marx, K. y Engels, F. (1848). <em>Manifiesto del Partido Comunista</em>.</li>
+                    <li>Marx, K. (1867). <em>El capital: Crítica de la economía política</em> (Libro I). Madrid: Siglo XXI.</li>
+                    <li>Gramsci, A. (1971). <em>Cuadernos de la cárcel</em>.</li>
+                    <li>Hobsbawm, E. (2011). <em>Cómo cambiar el mundo: Marx y el marxismo 1840–2011</em>. Barcelona: Crítica.</li>
+                </ul>
+            </div>
+
+            <div class="cita">"Los filósofos no han hecho más que interpretar de diversos modos el mundo; de lo que se trata es de transformarlo." — Karl Marx</div>
         </article>
 
-        <!-- 10. ESTOICISMO -->
-        <article class="tarjeta" data-epoca="antiguedad">
-            <div>
-                <span class="epoca">Filosofía Helenística y Romana • Antigüedad (Siglos III a. C. – II d. C.)</span>
-                <h2>Estoicismo</h2>
-                <span class="teoria">Física Racionalista, Ética de la Virtud y Tranquilidad del Ánimo</span>
-                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
-                <p>Fundado por Zenón de Citio en el Pórtico Pintado y desarrollado por Crisipo, Séneca, Epicteto y Marco Aurelio, el <strong>estoicismo</strong> integra lógica, física y ética en un sistema coherente: el universo está atravesado por una razón ordenadora inmanente (<em>logos</em>) y el fin de la vida es vivir conforme a la naturaleza racional.</p>
-                <p>En el plano ético, distingue entre lo que está en nuestro poder (<em>prohairesis</em>: juicios, asentimientos, impulsos y actitudes) y lo que no depende de nosotros, tratando las cosas externas (salud, riqueza, reputación, adversidad) como "indiferentes" preferibles o no preferibles, mientras la virtud es el único bien intrínseco.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Estoicismo</span>
-                    <span class="concepto-tag">Logos</span>
-                    <span class="concepto-tag">Virtud y autocontrol</span>
-                    <span class="concepto-tag">Prohairesis</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Epicteto (s. II d. C.). <em>Disertaciones</em> y <em>Manual</em>. Madrid: Gredos.</li>
-                        <li>Marco Aurelio (s. II d. C.). <em>Meditaciones</em>. Madrid: Gredos.</li>
-                        <li>Séneca (s. I d. C.). <em>Cartas morales a Lucilio</em>; <em>Sobre la brevedad de la vida</em>.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"A cada acontecimiento que te suceda, acuérdate de volverte hacia ti mismo y buscar qué facultad tienes para hacer uso de él." — Epicteto</div>
-        </article>
-
-        <!-- 11. SÓCRATES Y PLATÓN -->
-        <article class="tarjeta" data-epoca="antiguedad">
-            <div>
-                <span class="epoca">Filosofía Antigua • Atenas (Siglos V–IV a. C.)</span>
-                <h2>Sócrates y Platón</h2>
-                <span class="teoria">Examen Dialéctico, Teoría de las Ideas y Justicia en la Polis</span>
-                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
-                <p><strong>Sócrates</strong> (conocido principalmente a través de los diálogos de Platón y Jenofonte) orientó la indagación hacia las definiciones éticas universales, la refutación de falsas certezas y la <strong>mayéutica</strong>, sosteniendo que la virtud es conocimiento y que padecer injusticia es preferible a cometerla.</p>
-                <p><strong>Platón</strong> articuló ontología, epistemología, psicología y política en su <strong>Teoría de las Ideas</strong>: las Ideas o formas inteligibles son modelos estables y eternos frente a las cosas sensibles cambiantes. En <em>La República</em> vincula el alma tripartita (racional, irascible y apetitiva) con la estructura de la ciudad y usa la <strong>Alegoría de la Caverna</strong> para explicar el ascenso filosófico hacia el conocimiento del Bien.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Sócrates</span>
-                    <span class="concepto-tag">Platón</span>
-                    <span class="concepto-tag">Mayéutica</span>
-                    <span class="concepto-tag">Teoría de las Ideas</span>
-                    <span class="concepto-tag">Alegoría de la caverna</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Platón (s. IV a. C.). <em>Apología de Sócrates</em>; <em>Critón</em>; <em>Menón</em>; <em>Fedón</em>.</li>
-                        <li>Platón (s. IV a. C.). <em>La República</em> (especialmente Libros V–VII). Madrid: Gredos.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"El examen de uno mismo y de los demás es el mayor bien para el hombre." — Sócrates (en Platón, <em>Apología</em>)</div>
-        </article>
-
-        <!-- 12. ARISTÓTELES -->
-        <article class="tarjeta" data-epoca="antiguedad">
-            <div>
-                <span class="epoca">Filosofía Antigua • Estagira y Atenas (384 - 322 a. C.)</span>
-                <h2>Aristóteles</h2>
-                <span class="teoria">Hilemorfismo, Potencia y Acto, Ética de la Virtud y Política</span>
-                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
-                <p>Aristóteles rechaza separar las esencias de las cosas sensibles: las sustancias individuales son compuestos de <strong>materia y forma</strong> (<em>hilemorfismo</em>), y el movimiento o cambio se explica como actualización de una <em>potencia</em> hacia un <em>acto</em> conforme a una finalidad (<em>telos</em>).</p>
-                <p>En <em>Ética a Nicómaco</em> define la <em>eudaimonía</em> (florecimiento humano) como la actividad del alma conforme a la virtud, donde la virtud moral es un hábito deliberado situado en el <strong>justo medio</strong> relativo a nosotros. En <em>Política</em> analiza cómo la comunidad política surge naturalmente para la vida buena y examina regímenes rectos y desviados.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Aristóteles</span>
-                    <span class="concepto-tag">Hilemorfismo</span>
-                    <span class="concepto-tag">Potencia y acto</span>
-                    <span class="concepto-tag">Justo medio</span>
-                    <span class="concepto-tag">Eudaimonía</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Aristóteles (s. IV a. C.). <em>Ética a Nicómaco</em>. Madrid: Gredos.</li>
-                        <li>Aristóteles (s. IV a. C.). <em>Política</em>. Madrid: Gredos.</li>
-                        <li>Aristóteles (s. IV a. C.). <em>Metafísica</em> y <em>Física</em>.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"La virtud es, pues, un hábito selectivo que consiste en un término medio relativo a nosotros, determinado por la razón y por aquello por lo que decidiría el hombre prudente." — Aristóteles</div>
-        </article>
-
-        <!-- 13. DESCARTES Y RACIONALISMO -->
-        <article class="tarjeta" data-epoca="modernidad">
-            <div>
-                <span class="epoca">Filosofía Moderna • Francia (1596 - 1650)</span>
-                <h2>René Descartes y el Racionalismo</h2>
-                <span class="teoria">Duda Metódica, Cogito, Sustancias y Método Deductivo</span>
-                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
-                <p>El <strong>racionalismo</strong> moderno sostiene que la razón y las intuiciones intelectuales claras y distintas proveen criterios firmes de verdad y conocimiento necesario. Descartes emplea la <strong>duda metódica</strong> —provisional, hiperbólica y orientada a hallar un cimiento seguro— para suspender creencias dudosas sobre los sentidos, el mundo externo o las verdades matemáticas.</p>
-                <p>La certeza indubitable del <em>cogito</em> ("pienso, luego existo") inaugura el giro subjetivo de la filosofía moderna, a partir del cual Descartes busca fundamentar la veracidad divina, la distinción entre mente y extensión corporal (dualismo sustancial) y el método científico basado en análisis y síntesis.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">René Descartes</span>
-                    <span class="concepto-tag">Racionalismo</span>
-                    <span class="concepto-tag">Duda metódica</span>
-                    <span class="concepto-tag">Cogito, ergo sum</span>
-                    <span class="concepto-tag">Dualismo</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Descartes, R. (1637). <em>Discurso del método para dirigir bien la razón y hallar la verdad en las ciencias</em>.</li>
-                        <li>Descartes, R. (1641). <em>Meditaciones metafísicas</em>.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"Dividir cada una de las dificultades que examinare en tantas partes como fuere posible y como requiriese su mejor solución." — René Descartes</div>
-        </article>
-
-        <!-- 14. KANT Y EXISTENCIALISMO -->
-        <article class="tarjeta" data-epoca="contemporanea">
-            <div>
-                <span class="epoca">Ilustración y Filosofía Contemporánea</span>
-                <h2>Immanuel Kant y el Existencialismo</h2>
-                <span class="teoria">Giro Copernicano, Deontología Kantiana y Libertad Existencial</span>
-                <div class="seccion-titulo">Desarrollo teórico y argumentación</div>
-                <p><strong>Kant</strong> propone el "giro copernicano" en epistemología: nuestro conocimiento de los objetos fenoménicos está condicionado por las formas a priori de la sensibilidad (espacio y tiempo) y las categorías del entendimiento, mientras lo nouménico o "cosa en sí" escapa al conocimiento teórico. En ética, formula el <strong>imperativo categórico</strong>: obrar por deber y respeto a la ley racional universal, tratando a la humanidad siempre como un fin y nunca meramente como un medio.</p>
-                <p>El <strong>existencialismo</strong> (Kierkegaard, Sartre, Beauvoir, Camus) centra la reflexión en la existencia situada y libre del ser humano: la libertad implica angustia y responsabilidad irreductible por las propias elecciones y proyectos, así como el examen de las condiciones históricas y sociales que limitan o habilitan esa libertad.</p>
-                <div class="seccion-titulo">Conceptos clave</div>
-                <div class="conceptos">
-                    <span class="concepto-tag">Immanuel Kant</span>
-                    <span class="concepto-tag">Imperativo categórico</span>
-                    <span class="concepto-tag">Idealismo trascendental</span>
-                    <span class="concepto-tag">Existencialismo</span>
-                    <span class="concepto-tag">Libertad y responsabilidad</span>
-                </div>
-                <div class="biblio">
-                    <div class="biblio-titulo">Referencias bibliográficas</div>
-                    <ul>
-                        <li>Kant, I. (1781/1787). <em>Crítica de la razón pura</em>; (1785). <em>Fundamentación de la metafísica de las costumbres</em>.</li>
-                        <li>Sartre, J.-P. (1946). <em>El existencialismo es un humanismo</em>.</li>
-                        <li>Beauvoir, S. de (1949). <em>El segundo sexo</em>. Madrid: Cátedra.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cita">"Obra de tal modo que uses a la humanidad, tanto en tu persona como en la persona de cualquier otro, siempre a la vez como un fin y nunca simplemente como un medio." — Immanuel Kant</div>
-        </article>
     </main>
 
-    <section class="referencias-generales">
-        <div class="referencias-box">
-            <h2>Bibliografía general de consulta académica</h2>
-            <ul>
-                <li><strong>Historia del pensamiento político:</strong> Sabine, G. H. (1937). <em>Historia de la teoría política</em>. México: Fondo de Cultura Económica.</li>
-                <li><strong>Ideologías y teorías políticas:</strong> Heywood, A. (2017). <em>Political Ideologies: An Introduction</em> (6.ª ed.). Londres: Palgrave Macmillan.</li>
-                <li><strong>Panorama moderno y contemporáneo:</strong> Ballester, M. (2013). <em>Teorías y formas políticas modernas y contemporáneas</em>. Universidad Complutense de Madrid.</li>
-                <li><strong>Obras de consulta filosófica:</strong> Zalta, E. N. (Ed.). <em>Stanford Encyclopedia of Philosophy (SEP)</em>; Audi, R. (Ed.). <em>The Cambridge Dictionary of Philosophy</em>.</li>
-            </ul>
-        </div>
-    </section>
-
     <footer>
-        <p>Enciclopedia de Filósofos y sus Teorías • Publicada en GitHub Pages</p>
+        <p>Enciclopedia de Filósofos y Teorías Políticas • Publicada en GitHub Pages</p>
     </footer>
 
     <script>
@@ -794,7 +492,7 @@
                 const coincideEpoca = epocaActual === "todas" || epocaTarjeta === epocaActual;
 
                 if (coincideTexto && coincideEpoca) {
-                    tarjeta.style.display = "flex";
+                    tarjeta.style.display = "block";
                     visibles++;
                 } else {
                     tarjeta.style.display = "none";
@@ -809,8 +507,8 @@
                 sinResultados.style.display = "block";
             } else {
                 contador.textContent = visibles === 1
-                    ? "Mostrando 1 ficha de investigación"
-                    : `Mostrando ${visibles} fichas de investigación`;
+                    ? "Mostrando 1 artículo extenso de investigación"
+                    : `Mostrando ${visibles} artículos extensos de investigación`;
                 sinResultados.style.display = "none";
             }
         }
