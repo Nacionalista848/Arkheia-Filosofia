@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filósofos y sus Teorías</title>
+    <style>
+        :root {
+            --fondo: #f5f2eb;
+            --tarjeta: #ffffff;
+            --texto: #262422;
+            --suave: #5c5752;
+            --acento: #7c4d25;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--texto);
+            color: var(--fondo);
+            text-align: center;
+            padding: 2.5rem 1rem;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #d6d0c4;
+            max-width: 580px;
+            margin: 0 auto 1.2rem auto;
+        }
+
+        #buscador {
+            width: 100%;
+            max-width: 380px;
+            padding: 10px 16px;
+            border-radius: 20px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tarjeta {
+            background-color: var(--tarjeta);
+            border-radius: 10px;
+            padding: 1.4rem;
+            border-top: 4px solid var(--acento);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+        }
+
+        .epoca {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--acento);
+            font-weight: 700;
+        }
+
+        .tarjeta h2 {
+            font-family: Georgia, serif;
+            font-size: 1.4rem;
+            margin: 0.25rem 0;
+        }
+
+        .teoria {
+            font-weight: 600;
+            color: var(--suave);
+            margin-bottom: 0.7rem;
+            display: block;
+        }
+
+        .cita {
+            margin-top: 0.9rem;
+            padding-left: 0.8rem;
+            border-left: 3px solid #d6d0c4;
+            font-style: italic;
+            color: var(--suave);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--suave);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Filósofos y sus Teorías</h1>
+        <p>Explora ideas clave de la historia de la filosofía y filtra por nombre, época o teoría.</p>
+        <input type="text" id="buscador" placeholder="Buscar filósofo o teoría..." onkeyup="filtrar()">
+    </header>
+
+    <main id="grid">
+        <article class="tarjeta">
+            <span class="epoca">Antigüedad</span>
+            <h2>Sócrates</h2>
+            <span class="teoria">La Mayéutica</span>
+            <p>Sostenía que el conocimiento se descubre mediante el diálogo y las preguntas guiadas para examinar creencias.</p>
+            <div class="cita">"Solo sé que no sé nada."</div>
+        </article>
+
+        <article class="tarjeta">
+            <span class="epoca">Antigüedad</span>
+            <h2>Platón</h2>
+            <span class="teoria">Teoría de las Ideas</span>
+            <p>Planteó que el mundo sensible es un reflejo imperfecto de un plano inteligible de formas o ideas estables.</p>
+            <div class="cita">"La buena educación es lo que da a la mente y al cuerpo toda la belleza de que son capaces."</div>
+        </article>
+
+        <article class="tarjeta">
+            <span class="epoca">Modernidad</span>
+            <h2>René Descartes</h2>
+            <span class="teoria">Duda Metódica y Racionalismo</span>
+            <p>Buscó un punto de partida seguro frente a la duda y llegó a la certeza de la propia existencia al pensar.</p>
+            <div class="cita">"Pienso, luego existo."</div>
+        </article>
+
+        <article class="tarjeta">
+            <span class="epoca">Ilustración</span>
+            <h2>Immanuel Kant</h2>
+            <span class="teoria">Idealismo Trascendental</span>
+            <p>Propuso que la mente organiza la experiencia sensible mediante categorías y formuló una ética basada en el deber.</p>
+            <div class="cita">"Atrévete a saber."</div>
+        </article>
+    </main>
+
+    <footer>
+        <p>Página de filosofía publicada con GitHub Pages</p>
+    </footer>
+
+    <script>
+        function filtrar() {
+            const texto = document.getElementById("buscador").value.toLowerCase();
+            const tarjetas = document.querySelectorAll(".tarjeta");
+
+            tarjetas.forEach(tarjeta => {
+                const contenido = tarjeta.innerText.toLowerCase();
+                tarjeta.style.display = contenido.includes(texto) ? "block" : "none";
+            });
+        }
+    </script>
+
+</body>
+</html>
