@@ -27,7 +27,7 @@
         body {
             background-color: var(--fondo);
             color: var(--texto);
-            line-height: 1.8;
+            line-height: 1.82;
         }
 
         header {
@@ -134,13 +134,13 @@
             padding: 0 1.2rem;
             display: flex;
             flex-direction: column;
-            gap: 2.4rem;
+            gap: 2.6rem;
         }
 
         .tarjeta {
             background-color: var(--tarjeta);
             border-radius: 12px;
-            padding: 2.4rem;
+            padding: 2.5rem;
             border-top: 6px solid var(--acento);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
         }
@@ -155,7 +155,7 @@
 
         .tarjeta h2 {
             font-family: Georgia, serif;
-            font-size: 2.1rem;
+            font-size: 2.15rem;
             margin: 0.3rem 0;
         }
 
@@ -163,35 +163,35 @@
             font-weight: 700;
             font-size: 1.08rem;
             color: var(--suave);
-            margin-bottom: 1.35rem;
+            margin-bottom: 1.4rem;
             display: block;
             border-bottom: 1px solid var(--borde-suave);
-            padding-bottom: 0.75rem;
+            padding-bottom: 0.8rem;
         }
 
         .tarjeta h3 {
             font-family: Georgia, serif;
-            font-size: 1.3rem;
+            font-size: 1.32rem;
             color: var(--acento-oscuro);
-            margin-top: 1.55rem;
-            margin-bottom: 0.55rem;
+            margin-top: 1.7rem;
+            margin-bottom: 0.6rem;
         }
 
         .tarjeta p {
             color: #2e2a27;
             font-size: 0.99rem;
-            margin-bottom: 0.92rem;
+            margin-bottom: 0.95rem;
             text-align: justify;
         }
 
-        .tarjeta ul {
-            margin: 0.55rem 0 1.15rem 1.5rem;
+        .tarjeta ul, .tarjeta ol {
+            margin: 0.55rem 0 1.15rem 1.55rem;
             color: #2e2a27;
             font-size: 0.97rem;
         }
 
         .tarjeta li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.55rem;
             text-align: justify;
         }
 
@@ -220,12 +220,12 @@
         }
 
         .biblio {
-            margin-top: 1.45rem;
-            padding: 1.1rem 1.3rem;
+            margin-top: 1.5rem;
+            padding: 1.15rem 1.35rem;
             background-color: #faf7f2;
             border-radius: 8px;
             border: 1px solid var(--borde-suave);
-            font-size: 0.9rem;
+            font-size: 0.91rem;
             color: var(--suave);
         }
 
@@ -235,11 +235,11 @@
             text-transform: uppercase;
             font-size: 0.8rem;
             letter-spacing: 0.6px;
-            margin-bottom: 0.45rem;
+            margin-bottom: 0.5rem;
         }
 
         .cita {
-            margin-top: 1.3rem;
+            margin-top: 1.35rem;
             padding: 0.95rem 1.25rem;
             background-color: #faf7f2;
             border-left: 4px solid var(--acento);
@@ -272,7 +272,7 @@
 
     <header>
         <h1>Enciclopedia de Filosofía y Teoría Política</h1>
-        <p>Artículos de desarrollo teórico, genealogía conceptual, debates académicos, objeciones y fuentes bibliográficas sobre filosofía y teoría política.</p>
+        <p>Artículos extensos de nivel universitario con genealogía histórica, arquitectura conceptual, disputas internas, objeciones críticas y bibliografía académica.</p>
 
         <form class="search-form" id="formBusqueda" onsubmit="ejecutarBusqueda(event)">
             <input type="text" id="buscador" placeholder="Buscar teoría, filósofo, concepto, objeción o bibliografía..." autocomplete="off">
@@ -287,38 +287,64 @@
         </div>
     </header>
 
-    <div class="estado-resultados" id="contador">Mostrando 4 artículos de teoría política y filosofía</div>
+    <div class="estado-resultados" id="contador">Mostrando 2 artículos de investigación</div>
 
     <div class="sin-resultados" id="sinResultados">
         <h3>No encontramos coincidencias exactas</h3>
-        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con palabras como <strong>conservadurismo, burke, oakeshott, liberalismo, locke, rawls, hobbes, rousseau, marxismo, plusvalia</strong> o haz clic en <strong>Ver todos</strong>.</p>
+        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con palabras como <strong>conservadurismo, burke, oakeshott, prescripcion, liberalismo, locke, mill, berlin, rawls, pluralismo</strong> o haz clic en <strong>Ver todos</strong>.</p>
     </div>
 
     <main id="grid">
 
-        <!-- 1. CONSERVADURISMO -->
+        <!-- ARTÍCULO 1: CONSERVADURISMO -->
         <article class="tarjeta" data-epoca="modernidad">
-            <span class="epoca">Teoría Política • Modernidad e Ilustración / Contemporánea</span>
+            <span class="epoca">Teoría Política • Modernidad, Ilustración y Contemporánea</span>
             <h2>Conservadurismo</h2>
-            <span class="subtitulo-ficha">Epistemología anti-racionalista, prescripción histórica, orden institucional y reforma prudente</span>
+            <span class="subtitulo-ficha">Genealogía, epistemología anti-racionalista, prescripción histórica, orden institucional y disputas académicas</span>
 
-            <h3>Génesis histórica y marco problemático</h3>
-            <p>El conservadurismo moderno se articula entre finales del siglo XVIII y el siglo XIX como una respuesta crítica a la pretensión constructivista de reorganizar la sociedad a partir de principios racionales abstractos, derechos naturales concebidos al margen de la historia o rupturas revolucionarias. En <em>Reflections on the Revolution in France</em> (1790), Edmund Burke sostiene que la Revolución francesa incurrió en un error categorial y político al tratar una comunidad histórica compleja como un espacio vacío susceptible de rediseño geométrico o metafísico.</p>
-            <p>Mientras el conservadurismo contrarrevolucionario continental (Joseph de Maistre, Louis de Bonald) tendió a enfatizar el fundamento teológico-providencialista y la autoridad monárquica o eclesiástica frente al individualismo ilustrado, la vertiente anglosajona (Burke, y más tarde Michael Oakeshott o Roger Scruton) desarrolló un conservadurismo más empírico, constitucionalista y escéptico frente a la «ingeniería social» racionalista.</p>
-
-            <h3>Núcleo argumentativo y categorías analíticas</h3>
+            <h3>1. El problema filosófico y el giro anti-racionalista</h3>
+            <p>Para comprender el conservadurismo moderno como tradición filosófica y no meramente como una actitud psicológica de apego al pasado, hay que situarlo frente a la <strong>epistemología constructivista y racionalista</strong> de la modernidad ilustrada. Durante los siglos XVII y XVIII, amplios sectores de la filosofía política y jurídica tendieron a concebir la sociedad y el Estado como artefactos que podían diseñarse, depurarse o refundarse mediante principios racionales universales, leyes deducidas <em>a priori</em> o declaraciones abstractas de derechos.</p>
+            <p>Cuando estalla la Revolución francesa en 1789, <strong>Edmund Burke</strong> publica <em>Reflections on the Revolution in France</em> (1790) y formula una objeción de fondo: tratar una comunidad política histórica como si fuera una hoja en blanco o un problema geométrico equivale a ignorar la densidad temporal, moral e institucional que hace posible la convivencia. Para Burke, los «derechos abstractos» de los metafísicos políticos —definidos al margen de circunstancias, deberes recíprocos, hábitos y arreglos concretos— resultan ambiguos, conflictivos y políticamente destructivos cuando se intentan aplicar sin mediaciones.</p>
+            <p>Esta crítica epistemológica adquiere una formulación aún más sistemática en el siglo XX con <strong>Michael Oakeshott</strong>, particularmente en <em>Rationalism in Politics</em> (1962). Oakeshott contrapone dos formas de saber:</p>
             <ul>
-                <li><strong>Racionalismo político frente a conocimiento práctico:</strong> Michael Oakeshott distingue entre el «conocimiento técnico» (formulable en reglas explícitas y manuales) y el «conocimiento práctico» o tradicional, que solo existe en uso dentro de una práctica o forma de vida. Para el conservadurismo, la política depende decisivamente de este saber tácito acumulado en instituciones y costumbres.</li>
-                <li><strong>Prescripción y continuidad temporal:</strong> A diferencia de posturas que exigen que cada institución justifique su existencia ante un tribunal de razón abstracta en el presente, el argumento prescriptivo otorga peso normativo a la antigüedad y continuidad de arreglos que han demostrado viabilidad y estabilidad en el tiempo.</li>
-                <li><strong>Antropología política de la limitación:</strong> Rechaza tanto el perfeccionismo moral como el utopismo político. Asume que las pasiones, el autointerés, la ignorancia y la finitud humana hacen ilusoria la erradicación definitiva del conflicto, por lo que las instituciones deben canalizar y moderar las imperfecciones humanas antes que pretender redimir la naturaleza humana mediante el poder político.</li>
-                <li><strong>Sociedad civil e instituciones intermedias:</strong> Concibe el orden social no como un mero agregado de individuos atomizados ni como una creación exclusiva del Estado, sino como una trama de asociaciones intermedias (familia, vida local, iglesias, corporaciones, derecho consuetudinario) que sostienen la lealtad cívica y la cohesión.</li>
+                <li><strong>El conocimiento técnico:</strong> susceptible de formularse en reglas explícitas, preceptos, esquemas o manuales, y de transmitirse de manera codificada.</li>
+                <li><strong>El conocimiento práctico (o tradicional):</strong> inseparable de la actividad misma, aprendido por participación, habituación y ejemplo dentro de una práctica o tradición viva, que no puede reducirse íntegramente a fórmulas abstractas sin empobrecerse.</li>
+            </ul>
+            <p>Desde esta perspectiva, el «racionalismo en la política» comete el error de creer que toda acción inteligente consiste en aplicar un plan o ideología concebida de antemano por la razón técnica, subestimando el saber implícito inscrito en las instituciones, las prácticas jurídicas y los hábitos cívicos.</p>
+
+            <h3>2. Prescripción, continuidad temporal y antropología de la limitación</h3>
+            <p>Un eje decisivo del argumento conservador es la <strong>prescripción</strong> (un concepto tomado del derecho y adaptado a la filosofía política). En la tradición jurídica, la prescripción reconoce que la posesión continuada, pacífica y de buena fe a lo largo del tiempo genera títulos y expectativas legítimas. Trasladada a la teoría política, la prescripción sostiene que una institución, norma o práctica que ha perdurado y articulado la vida social durante generaciones posee una presunción de validez práctica: no es «irracional» por no haber sido inventada ayer mediante un cálculo abstracto.</p>
+            <p>A ello se suma una <strong>antropología política de la limitación</strong> (o del realismo moral):</p>
+            <ul>
+                <li>El ser humano es visto como un agente finito, situado y falible, expuesto al autoengaño, al interés propio, a las pasiones y a los límites de la previsión racional.</li>
+                <li>Quienes aspiran a construir un orden social perfecto o a redimir radicalmente la condición humana mediante el poder político suelen subestimar las consecuencias no intencionales de sus propias medidas.</li>
+                <li>En consecuencia, el propósito de las instituciones políticas y jurídicas no es fabricar virtudes angélicas ni imponer una utopía final, sino <strong>contener excesos, canalizar conflictos, proteger la estabilidad y preservar márgenes de orden</strong> frente a la fragilidad humana.</li>
             </ul>
 
-            <h3>Tipología y transformaciones contemporáneas</h3>
-            <p>En la teoría política contemporánea suelen diferenciarse: (a) el <em>conservadurismo tradicionalista</em>, centrado en la autoridad moral, la religión y la continuidad cultural; (b) el <em>conservadurismo liberal o constitucional</em>, que articula tradición jurídica, limitación del poder, propiedad y mercados con reglas estables; (c) el <em>conservadurismo social o de «una sola nación»</em>, atento a la cohesión comunitaria y la mitigación de la indigencia; y (d) el <em>neoconservadurismo</em>, que desde mediados del siglo XX combinó instituciones liberales y escepticismo ante el utopismo radical con una postura más asertiva en seguridad y política exterior.</p>
+            <h3>3. Sociedad civil, cuerpos intermedios y el peso de la historia</h3>
+            <p>El conservadurismo suele rechazar tanto el <strong>atomismo individualista extremo</strong> —que concibe la sociedad como una mera colección de individuos aislados o meros contratos momentáneos— como el <strong>estatismo absorcionista</strong> —que pretende que el Estado ocupe o reemplace todas las esferas de la vida social—. En su lugar, destaca el papel de las <strong>instituciones y asociaciones intermedias</strong>: la familia, las comunidades locales, las escuelas, las iglesias o confesiones, las asociaciones cívicas y las tradiciones jurídicas.</p>
+            <p>Estas instancias cumplen una doble función en la teoría conservadora:</p>
+            <ol>
+                <li><strong>Socialización y transmisión moral:</strong> enseñan lealtades, responsabilidades, reciprocidad y moderación antes de que el individuo enfrente las exigencias más impersonales del Estado o del mercado.</li>
+                <li><strong>Contención y arraigo:</strong> ofrecen pertenencia, sentido y protección frente al desarraigo y frente a la concentración desmedida del poder central.</li>
+            </ol>
 
-            <h3>Objeciones teóricas</h3>
-            <p>La crítica más recurrente señala el riesgo de naturalizar o sacralizar desigualdades, jerarquías o exclusiones históricas bajo el rótulo de «tradición» o «orden natural», así como la dificultad de fijar un criterio no arbitrario para distinguir entre la «reforma prudente» que conserva el todo y la inercia que bloquea demandas legítimas de justicia o igualdad.</p>
+            <h3>4. Genealogía interna y bifurcaciones históricas</h3>
+            <p>A lo largo de más de dos siglos, el conservadurismo no ha sido un bloque monolítico, sino un campo de tensiones y reconfiguraciones:</p>
+            <ul>
+                <li><strong>Contrarrevolución continental frente a conservadurismo anglosajón:</strong> En la Europa continental posterior a 1789, autores como <strong>Joseph de Maistre</strong> y <strong>Louis de Bonald</strong> desarrollaron un pensamiento contrarrevolucionario marcadamente teológico, antiliberal y hostil al individualismo ilustrado, defendiendo el trono, el altar y el orden jerárquico tradicional. En cambio, la línea anglosajona (Burke, Oakeshott, y más tarde <strong>Roger Scruton</strong> o <strong>John Kekes</strong>) articuló con mayor frecuencia la tradición con el constitucionalismo, la libertad civil, el imperio de la ley y una prudencia reformista.</li>
+                <li><strong>Conservadurismo liberal o constitucional:</strong> Integra la defensa de las instituciones heredadas y el orden social con la limitación jurídica del poder, los derechos civiles, la propiedad y el funcionamiento de los mercados.</li>
+                <li><strong>Conservadurismo social o de «una sola nación»:</strong> Sostiene que la estabilidad del orden social exige atender la cohesión comunitaria y evitar fracturas sociales extremas o miserias agudas que erosionen el sentido de pertenencia común.</li>
+                <li><strong>Neoconservadurismo:</strong> Surgido principalmente en la segunda mitad del siglo XX en Estados Unidos, retoma el escepticismo frente al utopismo social y la importancia de las instituciones y valores culturales, pero lo combina con una defensa más decidida de la democracia liberal, el dinamismo de mercado y una postura firme en política exterior y seguridad.</li>
+            </ul>
+
+            <h3>5. Objeciones críticas y debates abiertos en la academia</h3>
+            <p>En la discusión filosófica y politológica contemporánea, el conservadurismo enfrenta objeciones relevantes que todo estudiante o investigador debe conocer:</p>
+            <ol>
+                <li><strong>El problema de la justificación de injusticias históricas:</strong> Si una institución o costumbre es antigua y estable, ¿basta eso para considerarla legítima? Críticos de diversas tradiciones señalan que muchas prácticas de subordinación, desigualdad jurídica o exclusión fueron estables y «tradicionales» durante siglos antes de ser reconocidas como injustas.</li>
+                <li><strong>El criterio de «reforma prudente»:</strong> Decir que conviene cambiar «gradualmente» y «sin destruir lo esencial» plantea el problema de quién define qué es lo esencial, cuál es el ritmo adecuado de cambio y cuándo la prudencia se convierte en resistencia injustificada ante demandas urgentes de igualdad o derechos.</li>
+                <li><strong>Tradición en sociedades pluralistas y cambiantes:</strong> En sociedades modernas complejas, marcadas por el pluralismo cultural, la movilidad social y el cambio tecnológico acelerado, suele discutirse qué «tradición» debe tomarse como referencia cuando conviven memorias, valores y formas de vida distintos.</li>
+            </ol>
 
             <h3>Conceptos clave</h3>
             <div class="conceptos">
@@ -328,40 +354,58 @@
                 <span class="concepto-tag">Conocimiento práctico</span>
                 <span class="concepto-tag">Prescripción</span>
                 <span class="concepto-tag">Reforma gradual</span>
+                <span class="concepto-tag">Cuerpos intermedios</span>
             </div>
 
             <div class="biblio">
-                <div class="biblio-titulo">Bibliografía de referencia</div>
+                <div class="biblio-titulo">Bibliografía académica esencial</div>
                 <ul>
                     <li>Burke, E. (1790). <em>Reflexiones sobre la revolución en Francia</em>. Madrid: Alianza Editorial.</li>
+                    <li>Maistre, J. de (1797). <em>Consideraciones sobre Francia</em>.</li>
                     <li>Oakeshott, M. (1962). <em>El racionalismo en la política y otros ensayos</em>. México: Fondo de Cultura Económica.</li>
-                    <li>Scruton, R. (2001). <em>The Meaning of Conservatism</em> (3.ª ed.). Palgrave Macmillan.</li>
                     <li>Kekes, J. (1998). <em>A Case for Conservatism</em>. Ithaca: Cornell University Press.</li>
+                    <li>Scruton, R. (2001). <em>The Meaning of Conservatism</em> (3.ª ed.). Basingstoke: Palgrave Macmillan.</li>
+                    <li>Heywood, A. (2017). <em>Political Ideologies: An Introduction</em> (6.ª ed.). Londres: Palgrave Macmillan.</li>
                 </ul>
             </div>
 
-            <div class="cita">"Una política de perfección es la madre de la crueldad, porque ninguna realidad humana puede sostenerla sin violencia." — En la estela del escepticismo conservador frente al utopismo político</div>
+            <div class="cita">"Una sociedad es una asociación no solo entre quienes viven hoy, sino entre quienes viven, quienes han muerto y quienes están por nacer." — Edmund Burke</div>
         </article>
 
-        <!-- 2. LIBERALISMO -->
+        <!-- ARTÍCULO 2: LIBERALISMO -->
         <article class="tarjeta" data-epoca="modernidad">
             <span class="epoca">Teoría Política y Moral • Modernidad, Ilustración y Contemporánea</span>
             <h2>Liberalismo</h2>
-            <span class="subtitulo-ficha">Individualismo normativo, neutralidad o razonabilidad pública, libertades y justicia</span>
+            <span class="subtitulo-ficha">Individualismo normativo, neutralidad pública, libertades negativas y positivas y justicia distributiva</span>
 
-            <h3>Formación histórica y problema fundamental</h3>
-            <p>El liberalismo se configura en la modernidad temprana a partir de la crisis de la unidad religiosa y política europea y del cuestionamiento del absolutismo. Frente a concepciones que subordinan el bien del individuo a la salvación impuesta, a la gloria dinástica o a una concepción orgánica única del bien común, el liberalismo plantea cómo construir un orden político legítimo entre personas con fines, creencias y proyectos de vida diversos.</p>
-            <p>En John Locke, la legitimidad del gobierno deriva del consentimiento y de la protección de los derechos naturales (vida, libertad, propiedad) mediante leyes promulgadas y jueces imparciales. En John Stuart Mill, el eje se desplaza hacia la autonomía moral, la individualidad, la discusión libre como condición de verdad y el principio de daño (<em>harm principle</em>) como límite a la coerción estatal y social.</p>
+            <h3>1. Génesis histórica y el problema de la convivencia plural</h3>
+            <p>El liberalismo político se forma entre los siglos XVII y XVIII como respuesta a dos crisis estructurales de la modernidad temprana: las <strong>guerras de religión</strong> en Europa (que demostraron el costo devastador de intentar imponer una única verdad teológica mediante la espada) y el <strong>absolutismo monárquico</strong> (que concentraba la autoridad legislativa y ejecutiva sin frenos jurídicos efectivos ni reconocimiento de derechos prepolíticos).</p>
+            <p>Frente a concepciones organicistas o teocráticas que subordinaban el bien del individuo a la salvación impuesta, a la gloria dinástica o a una única definición estatal de la vida buena, el liberalismo reformula el problema político fundamental: <em>¿cómo construir un orden político legítimo, estable y justo entre personas libres e iguales que sostienen creencias religiosas, filosóficas y proyectos de vida diversos e incluso incompatibles?</em></p>
+            <p>En <strong>John Locke</strong> (<em>Segundo tratado sobre el gobierno civil</em>, 1689), la respuesta pasa por fundamentar la autoridad en el consentimiento de los gobernados y en la protección de los derechos naturales (vida, libertad y propiedad) mediante leyes promulgadas, jueces imparciales y el derecho de resistencia frente a la tiranía. Posteriormente, <strong>Montesquieu</strong> aporta la arquitectura institucional de la separación de poderes, mientras que en el siglo XIX <strong>John Stuart Mill</strong> (<em>Sobre la libertad</em>, 1859) desplaza el eje hacia la autonomía moral, el pluralismo vital, la libertad de discusión como condición del progreso del conocimiento y la defensa del individuo frente tanto al Estado como a la «tiranía de la mayoría» social.</p>
 
-            <h3>Ejes conceptuales y debates internos</h3>
+            <h3>2. Arquitectura conceptual: derechos, libertad y principio del daño</h3>
             <ul>
-                <li><strong>Libertad negativa y libertad positiva:</strong> Isaiah Berlin sistematizó la distinción entre la libertad negativa (el ámbito en que el sujeto no es impedido intencionalmente por otros para actuar) y la libertad positiva (el control racional sobre la propia vida o participación en el autogobierno). Berlin advirtió que el concepto positivo puede derivar en paternalismo o coerción cuando alguien pretende imponer lo que el individuo «realmente» querría si fuera racional.</li>
-                <li><strong>Liberalismo clásico / libertarismo frente a liberalismo igualitario:</strong> Mientras el liberalismo clásico y el libertarismo (Friedrich Hayek, Robert Nozick) enfatizan los derechos de propiedad, las reglas generales del mercado, el orden espontáneo y un Estado mínimo o limitado, el liberalismo igualitario (John Rawls, Ronald Dworkin, Amartya Sen) sostiene que la autonomía efectiva exige igualdad equitativa de oportunidades y garantías socioeconómicas básicas.</li>
-                <li><strong>Pluralismo razonable y neutralidad estatal:</strong> En el liberalismo político contemporáneo (Rawls), el problema central es cómo lograr una «sociedad bien ordenada» y estable por las razones correctas pese al hecho del pluralismo razonable (la persistencia de doctrinas comprehensivas religiosas, filosóficas y morales incompatibles pero razonables).</li>
+                <li><strong>Individualismo normativo:</strong> El individuo es la unidad última de preocupación moral y política. Ninguna colectividad, tradición o Estado posee derechos morales que anulen arbitrariamente la dignidad y los derechos básicos de las personas que la integran.</li>
+                <li><strong>Principio del daño (<em>harm principle</em>):</strong> Formulado por Mill, establece que la única razón legítima por la cual la sociedad o el Estado pueden ejercer coerción sobre una persona adulta contra su voluntad es evitar que perjudique a terceros. El mero desacuerdo moral, el paternalismo o la ofensa subjetiva no bastan por sí solos para justificar la prohibición legal.</li>
+                <li><strong>Libertad negativa y libertad positiva:</strong> En el siglo XX, <strong>Isaiah Berlin</strong> distinguió entre la <em>libertad negativa</em> (el ámbito en el que un sujeto puede actuar sin interferencia intencional ni coerción de otros) y la <em>libertad positiva</em> (la capacidad de autodeterminación o autogobierno racional). Berlin advirtió que el ideal positivo puede ser distorsionado históricamente para justificar la coerción si una autoridad afirma saber mejor que el propio individuo qué es lo que este «verdaderamente» debería querer.</li>
+                <li><strong>Estado de derecho y neutralidad liberal:</strong> El poder político debe ejercerse mediante normas generales, públicas y predecibles, bajo control constitucional y tribunales independientes. En su versión política contemporánea, el Estado liberal aspira a no imponer una doctrina comprehensiva única sobre el sentido último de la vida, manteniendo un marco imparcial para que convivan distintas visiones razonables.</li>
             </ul>
 
-            <h3>Objeciones teóricas</h3>
-            <p>El comunitarismo (Michael Sandel, Charles Taylor, Alasdair MacIntyre) ha objetado que el liberalismo presupone un «yo desvinculado» o previo a sus fines y a su identidad comunitaria; el republicanismo cívico (Philip Pettit, Quentin Skinner) sostiene que la libertad requiere «no dominación» (ausencia de poder arbitrario) y no solo ausencia de interferencia actual; y el marxismo critica la separación entre igualdad jurídica formal y desigualdad material en las relaciones de producción.</p>
+            <h3>3. Bifurcaciones internas: del liberalismo clásico al igualitario</h3>
+            <p>A lo largo de los siglos XIX y XX, el liberalismo se dividió en torno a una pregunta decisiva: <em>¿basta la ausencia de coerción legal para ser libre, o la libertad real exige también condiciones materiales y educativas mínimas?</em></p>
+            <ul>
+                <li><strong>Liberalismo clásico y libertarismo:</strong> Defienden un Estado estrictamente limitado a proteger la vida, la libertad, la propiedad y el cumplimiento de contratos. Autores como <strong>Friedrich Hayek</strong> subrayan los límites del conocimiento estatal y el valor del mercado como orden espontáneo de coordinación, mientras que <strong>Robert Nozick</strong> (<em>Anarquía, Estado y utopía</em>, 1974) plantea un Estado mínimo basado en los derechos individuales inviolables.</li>
+                <li><strong>Liberalismo igualitario o social:</strong> Desarrollado por <strong>John Rawls</strong>, <strong>Ronald Dworkin</strong> y <strong>Amartya Sen</strong>, sostiene que la libertad formal carece de valor equitativo si las personas nacen en condiciones de privación extrema o sin acceso real a educación y oportunidades. Por ello, defiende instituciones públicas y redistributivas que aseguren el «valor equitativo» de las libertades básicas y una competencia justa.</li>
+                <li><strong>Liberalismo político y pluralismo razonable:</strong> En <em>El liberalismo político</em> (1993), Rawls reformula el liberalismo ya no como una filosofía moral comprehensiva (como en Kant o Mill), sino como una concepción estrictamente política capaz de generar un <em>consenso entrecruzado</em> entre ciudadanos con distintas religiones o filosofías de vida.</li>
+            </ul>
+
+            <h3>4. Objeciones teóricas y debates contemporáneos</h3>
+            <p>El liberalismo ha sido objeto de tres grandes líneas de crítica académica:</p>
+            <ol>
+                <li><strong>Crítica comunitarista:</strong> Autores como <strong>Michael Sandel</strong>, <strong>Charles Taylor</strong> y <strong>Alasdair MacIntyre</strong> sostienen que el liberalismo presupone un «yo desvinculado» que elige sus fines en el vacío, ignorando que nuestra identidad, lenguaje y criterios morales se forman dentro de comunidades históricas concretas y compromisos heredados.</li>
+                <li><strong>Crítica republicana:</strong> Pensadores como <strong>Philip Pettit</strong> y <strong>Quentin Skinner</strong> argumentan que la libertad negativa es insuficiente: un esclavo con un amo benévolo no sufre interferencia actual, pero sigue siendo no-libre porque está sujeto a la voluntad arbitraria de otro. Por ello proponen entender la libertad como <em>no dominación</em> garantizada por instituciones cívicas y leyes.</li>
+                <li><strong>Crítica marxista y socialista:</strong> Señala que la igualdad jurídica y política formal propia del liberalismo suele convivir con asimetrías profundas de poder económico y de clase en las relaciones de producción, lo que restringe en la práctica la autonomía de quienes dependen de vender su fuerza de trabajo.</li>
+            </ol>
 
             <h3>Conceptos clave</h3>
             <div class="conceptos">
@@ -369,109 +413,24 @@
                 <span class="concepto-tag">John Locke</span>
                 <span class="concepto-tag">John Stuart Mill</span>
                 <span class="concepto-tag">Isaiah Berlin</span>
+                <span class="concepto-tag">John Rawls</span>
+                <span class="concepto-tag">Libertad negativa</span>
                 <span class="concepto-tag">Pluralismo razonable</span>
-                <span class="concepto-tag">Autonomía individual</span>
             </div>
 
             <div class="biblio">
-                <div class="biblio-titulo">Bibliografía de referencia</div>
+                <div class="biblio-titulo">Bibliografía académica esencial</div>
                 <ul>
                     <li>Locke, J. (1689). <em>Segundo tratado sobre el gobierno civil</em>. Madrid: Tecnos.</li>
                     <li>Mill, J. S. (1859). <em>Sobre la libertad</em>. Madrid: Alianza Editorial.</li>
                     <li>Berlin, I. (1969). <em>Cuatro ensayos sobre la libertad</em>. Madrid: Alianza Editorial.</li>
-                    <li>Rawls, J. (1993). <em>El liberalismo político</em>. Barcelona: Crítica.</li>
+                    <li>Nozick, R. (1974). <em>Anarquía, Estado y utopía</em>. México: Fondo de Cultura Económica.</li>
                     <li>Sandel, M. (1982). <em>Liberalism and the Limits of Justice</em>. Cambridge University Press.</li>
+                    <li>Rawls, J. (1993). <em>El liberalismo político</em>. Barcelona: Crítica.</li>
                 </ul>
             </div>
 
             <div class="cita">"El hecho de una pluralidad de doctrinas comprehensivas razonables pero incompatibles es el resultado normal del ejercicio de la razón humana dentro de instituciones libres." — John Rawls</div>
-        </article>
-
-        <!-- 3. CONTRACTUALISMO -->
-        <article class="tarjeta" data-epoca="modernidad">
-            <span class="epoca">Teoría Política y Moral • Siglos XVII – XX</span>
-            <h2>Contractualismo</h2>
-            <span class="subtitulo-ficha">Justificación consensual del Estado, estado de naturaleza, voluntad general y posición original</span>
-
-            <h3>Arquitectura teórica del modelo contractualista</h3>
-            <p>El contractualismo es un paradigma de justificación normativo-política (y, en versiones contemporáneas como la de T. M. Scanlon, también moral) según el cual la autoridad legítima de las instituciones políticas o la validez de ciertos principios normativos descansa en un acuerdo o pacto entre agentes.</p>
-            <p>Su estructura analítica suele articular: (1) una situación inicial o dispositivo de justificación (como el estado de naturaleza o la posición original), (2) una caracterización de las partes (motivaciones, racionalidad, información disponible) y (3) el contenido del acuerdo, que determina qué formas de coerción, obediencia o distribución resultan justificables.</p>
-
-            <h3>Variaciones decisivas entre autores</h3>
-            <ul>
-                <li><strong>Thomas Hobbes (<em>Leviatán</em>, 1651):</strong> En un estado de naturaleza carente de un poder común que mantenga a todos en temor reverencial, la igualdad aproximada de capacidades, la escasez y la desconfianza producen un estado de guerra de todos contra todos donde la vida es solitaria, pobre, desagradable, brutal y corta. Individuos racionales interesados en la autopreservación pactan autorizar a un soberano con poder suficiente para hacer cumplir los pactos y garantizar la paz civil.</li>
-                <li><strong>Jean-Jacques Rousseau (<em>El contrato social</em>, 1762):</strong> Busca una forma de asociación en la que cada individuo, al unirse a todos, no obedezca más que a sí mismo y permanezca tan libre como antes. Distingue entre la <em>voluntad de todos</em> (suma de voluntades particulares o intereses privados) y la <em>voluntad general</em> (orientada al interés común y a la igualdad cívica), identificando la soberanía inalienable con el pueblo.</li>
-                <li><strong>John Rawls (<em>Teoría de la justicia</em>, 1971):</strong> Transforma el contrato en un experimento mental de imparcialidad: detrás de un <em>velo de ignorancia</em>, representantes libres y racionales eligen los principios de justicia para la estructura básica sin conocer su posición socioeconómica, dotación natural o plan de vida específico.</li>
-            </ul>
-
-            <h3>Problemas clásicos y debates</h3>
-            <p>Entre los problemas más discutidos figuran: el problema de la obligación política y el consentimiento tácito (si haber nacido bajo un gobierno o usar servicios públicos equivale a consentir válidamente); la tensión entre soberanía popular y derechos individuales o minoritarios; y la objeción de si un contrato hipotético obliga realmente a quienes no participaron en él.</p>
-
-            <h3>Conceptos clave</h3>
-            <div class="conceptos">
-                <span class="concepto-tag">Contractualismo</span>
-                <span class="concepto-tag">Thomas Hobbes</span>
-                <span class="concepto-tag">Jean-Jacques Rousseau</span>
-                <span class="concepto-tag">Voluntad general</span>
-                <span class="concepto-tag">Posición original</span>
-                <span class="concepto-tag">Obligación política</span>
-            </div>
-
-            <div class="biblio">
-                <div class="biblio-titulo">Bibliografía de referencia</div>
-                <ul>
-                    <li>Hobbes, T. (1651). <em>Leviatán o la materia, forma y poder de una república eclesiástica y civil</em>. México: FCE.</li>
-                    <li>Rousseau, J.-J. (1762). <em>El contrato social o principios de derecho político</em>. Madrid: Tecnos.</li>
-                    <li>Rawls, J. (1971). <em>Teoría de la justicia</em>. México: Fondo de Cultura Económica.</li>
-                    <li>Hampton, J. (1986). <em>Hobbes and the Social Contract Tradition</em>. Cambridge University Press.</li>
-                </ul>
-            </div>
-
-            <div class="cita">"Los pactos que no descansan en la espada no son más que palabras, sin fuerza alguna para proteger al hombre." — Thomas Hobbes</div>
-        </article>
-
-        <!-- 4. MATERIALISMO HISTÓRICO Y MARXISMO -->
-        <article class="tarjeta" data-epoca="contemporanea">
-            <span class="epoca">Teoría Política, Crítica Económica y Filosofía de la Historia • Siglos XIX – XXI</span>
-            <h2>Materialismo Histórico y Marxismo</h2>
-            <span class="subtitulo-ficha">Fuerzas y relaciones de producción, base y superestructura, fetichismo de la mercancía e ideología</span>
-
-            <h3>Fundamentos epistemológicos y sociales</h3>
-            <p>Desarrollado por Karl Marx y Friedrich Engels a partir de la crítica a la filosofía hegeliana del derecho y del Estado, a la economía política clásica inglesa y al socialismo pre-marxista, el materialismo histórico sostiene que la conciencia social y las formas políticas o jurídicas no son autónomas ni determinan primariamente la historia, sino que se explican en relación con los modos en que los seres humanos producen y reproducen su existencia material.</p>
-            <p>En esta perspectiva, las <em>fuerzas productivas</em> (instrumentos, tecnologías, conocimientos técnicos, fuerza de trabajo) entran en correspondencia o contradicción con las <em>relaciones de producción</em> (formas de propiedad, control y distribución del excedente). Cuando las relaciones sociales existentes traban el desarrollo de las fuerzas productivas, se abren épocas de transformación social y conflicto de clases.</p>
-
-            <h3>Categorías centrales de la crítica marxiana</h3>
-            <ul>
-                <li><strong>Base económica y superestructura:</strong> El conjunto de las relaciones de producción forma la estructura económica real sobre la que se eleva una superestructura jurídico-política y formas determinadas de conciencia social. En el marxismo posterior, este vínculo ha sido objeto de amplias discusiones sobre el grado de «autonomía relativa» del Estado, el derecho y la cultura.</li>
-                <li><strong>Explotación, plusvalía y fetichismo de la mercancía:</strong> En <em>El capital</em>, Marx analiza cómo bajo el capitalismo la fuerza de trabajo se convierte en mercancía cuyo valor de uso consiste en crear más valor que el equivalente a su propio costo de reproducción (plusvalía). Con el concepto de <em>fetichismo de la mercancía</em> explica cómo las relaciones sociales entre productores adoptan la apariencia fantasmagórica de relaciones entre cosas o valores en el mercado.</li>
-                <li><strong>Ideología y hegemonía:</strong> La ideología opera no solo como engaño deliberado, sino como un conjunto de representaciones y categorías que presentan intereses particulares o relaciones históricas contingentes como si fueran universales, naturales o inevitables. Antonio Gramsci amplió este análisis con el concepto de <em>hegemonía</em>, atendiendo al consentimiento cultural e institucional.</li>
-            </ul>
-
-            <h3>Debates y desarrollos posteriores</h3>
-            <p>El marxismo atravesó debates decisivos entre determinismo económico y agencia política/cultural, entre democracia representativa y formas de democracia directa o consejos, y entre las experiencias históricas de Estados de inspiración marxista-leninista y las reelaboraciones de la teoría crítica, el marxismo analítico o los estudios sociales contemporáneos.</p>
-
-            <h3>Conceptos clave</h3>
-            <div class="conceptos">
-                <span class="concepto-tag">Materialismo histórico</span>
-                <span class="concepto-tag">Karl Marx</span>
-                <span class="concepto-tag">Relaciones de producción</span>
-                <span class="concepto-tag">Plusvalía</span>
-                <span class="concepto-tag">Fetichismo de la mercancía</span>
-                <span class="concepto-tag">Hegemonía</span>
-            </div>
-
-            <div class="biblio">
-                <div class="biblio-titulo">Bibliografía de referencia</div>
-                <ul>
-                    <li>Marx, K. (1859). <em>Contribución a la crítica de la economía política</em>. Madrid: Alberto Corazón.</li>
-                    <li>Marx, K. (1867). <em>El capital: Crítica de la economía política</em> (Libro I). México: Siglo XXI.</li>
-                    <li>Marx, K. y Engels, F. (1845–1846/1932). <em>La ideología alemana</em>.</li>
-                    <li>Gramsci, A. (1971). <em>Cuadernos de la cárcel</em>. México: Era.</li>
-                    <li>Cohen, G. A. (1978). <em>Karl Marx's Theory of History: A Defence</em>. Oxford University Press.</li>
-                </ul>
-            </div>
-
-            <div class="cita">"Los hombres hacen su propia historia, pero no la hacen a su libre arbitrio, bajo circunstancias elegidas por ellos mismos, sino bajo aquellas circunstancias con que se encuentran directamente, que existen y les han sido legadas por el pasado." — Karl Marx</div>
         </article>
 
     </main>
@@ -617,8 +576,3 @@
                     primeraVisible.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }
             }
-        }
-    </script>
-
-</body>
-</html>
