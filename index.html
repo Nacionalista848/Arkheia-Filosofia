@@ -14,6 +14,7 @@
             --acento-oscuro: #5a3415;
             --etiqueta: #ece4d8;
             --borde-suave: #e6dfd3;
+            --resaltado: #f7df9c;
         }
 
         * {
@@ -26,7 +27,7 @@
         body {
             background-color: var(--fondo);
             color: var(--texto);
-            line-height: 1.75;
+            line-height: 1.78;
         }
 
         header {
@@ -53,7 +54,7 @@
             display: flex;
             justify-content: center;
             gap: 0.5rem;
-            max-width: 620px;
+            max-width: 640px;
             margin: 0 auto 1.2rem auto;
             flex-wrap: wrap;
         }
@@ -66,6 +67,7 @@
             border: none;
             font-size: 1rem;
             outline: none;
+            color: var(--texto);
         }
 
         .search-form button {
@@ -118,7 +120,7 @@
         }
 
         .estado-resultados {
-            max-width: 1050px;
+            max-width: 1060px;
             margin: 1.5rem auto 0;
             padding: 0 1.2rem;
             color: var(--suave);
@@ -127,18 +129,18 @@
         }
 
         main {
-            max-width: 1050px;
+            max-width: 1060px;
             margin: 1.2rem auto 3rem;
             padding: 0 1.2rem;
             display: flex;
             flex-direction: column;
-            gap: 2.2rem;
+            gap: 2.3rem;
         }
 
         .tarjeta {
             background-color: var(--tarjeta);
             border-radius: 12px;
-            padding: 2.2rem;
+            padding: 2.3rem;
             border-top: 6px solid var(--acento);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
         }
@@ -153,7 +155,7 @@
 
         .tarjeta h2 {
             font-family: Georgia, serif;
-            font-size: 2rem;
+            font-size: 2.05rem;
             margin: 0.3rem 0;
         }
 
@@ -161,35 +163,42 @@
             font-weight: 700;
             font-size: 1.08rem;
             color: var(--suave);
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.3rem;
             display: block;
             border-bottom: 1px solid var(--borde-suave);
-            padding-bottom: 0.7rem;
+            padding-bottom: 0.75rem;
         }
 
         .tarjeta h3 {
             font-family: Georgia, serif;
-            font-size: 1.25rem;
+            font-size: 1.28rem;
             color: var(--acento-oscuro);
-            margin-top: 1.4rem;
-            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.55rem;
         }
 
         .tarjeta p {
             color: #2e2a27;
-            font-size: 0.98rem;
-            margin-bottom: 0.85rem;
+            font-size: 0.99rem;
+            margin-bottom: 0.9rem;
             text-align: justify;
         }
 
         .tarjeta ul {
-            margin: 0.5rem 0 1rem 1.4rem;
+            margin: 0.5rem 0 1.1rem 1.45rem;
             color: #2e2a27;
-            font-size: 0.96rem;
+            font-size: 0.97rem;
         }
 
         .tarjeta li {
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.45rem;
+        }
+
+        mark.coincidencia {
+            background-color: var(--resaltado);
+            color: var(--texto);
+            padding: 0 2px;
+            border-radius: 2px;
         }
 
         .conceptos {
@@ -211,7 +220,7 @@
 
         .biblio {
             margin-top: 1.4rem;
-            padding: 1rem 1.2rem;
+            padding: 1.05rem 1.25rem;
             background-color: #faf7f2;
             border-radius: 8px;
             border: 1px solid var(--borde-suave);
@@ -225,12 +234,12 @@
             text-transform: uppercase;
             font-size: 0.8rem;
             letter-spacing: 0.6px;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.45rem;
         }
 
         .cita {
-            margin-top: 1.2rem;
-            padding: 0.9rem 1.2rem;
+            margin-top: 1.25rem;
+            padding: 0.95rem 1.25rem;
             background-color: #faf7f2;
             border-left: 4px solid var(--acento);
             font-style: italic;
@@ -262,26 +271,26 @@
 
     <header>
         <h1>Enciclopedia de Filósofos y Teorías Políticas</h1>
-        <p>Artículos extensos de investigación con origen histórico, etimología, desarrollo conceptual, variantes por época y región, críticas y referencias bibliográficas.</p>
+        <p>Artículos extensos de investigación con origen histórico, etimología, desarrollo conceptual, variantes por época y región, críticas, citas y referencias bibliográficas.</p>
 
-        <form class="search-form" onsubmit="ejecutarBusqueda(event)">
-            <input type="text" id="buscador" placeholder="Buscar filósofo, teoría, obra, concepto o autor..." oninput="filtrar()">
-            <button type="submit">Buscar</button>
-            <button type="button" class="btn-limpiar" onclick="limpiarBusqueda()">Ver todos</button>
+        <form class="search-form" id="formBusqueda" onsubmit="ejecutarBusqueda(event)">
+            <input type="text" id="buscador" placeholder="Buscar filósofo, teoría, obra, concepto o autor..." autocomplete="off">
+            <button type="submit" id="btnBuscar">Buscar</button>
+            <button type="button" class="btn-limpiar" id="btnLimpiar" onclick="limpiarBusqueda()">Ver todos</button>
         </form>
 
         <div class="filtros-epoca">
-            <button class="filtro-btn activo" onclick="filtrarPorEpoca('todas', this)">Todas las épocas</button>
-            <button class="filtro-btn" onclick="filtrarPorEpoca('ilustracion', this)">Ilustración y Modernidad</button>
-            <button class="filtro-btn" onclick="filtrarPorEpoca('contemporanea', this)">Contemporánea</button>
+            <button type="button" class="filtro-btn activo" data-epoca="todas" onclick="filtrarPorEpoca('todas', this)">Todas las épocas</button>
+            <button type="button" class="filtro-btn" data-epoca="ilustracion" onclick="filtrarPorEpoca('ilustracion', this)">Ilustración y Modernidad</button>
+            <button type="button" class="filtro-btn" data-epoca="contemporanea" onclick="filtrarPorEpoca('contemporanea', this)">Contemporánea</button>
         </div>
     </header>
 
-    <div class="estado-resultados" id="contador">Mostrando 3 artículos extensos de investigación</div>
+    <div class="estado-resultados" id="contador">Mostrando 2 artículos extensos de investigación</div>
 
     <div class="sin-resultados" id="sinResultados">
         <h3>No encontramos coincidencias exactas</h3>
-        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con palabras como <strong>conservadurismo, burke, liberalismo, locke, mill, marxismo, lucha de clases</strong> o haz clic en <strong>Ver todos</strong>.</p>
+        <p style="margin-top: 0.5rem; color: #57524d;">Prueba con palabras como <strong>conservadurismo, burke, oakeshott, liberalismo, locke, mill, berlin, rawls</strong> o haz clic en <strong>Ver todos</strong>.</p>
     </div>
 
     <main id="grid">
@@ -308,14 +317,17 @@
                 <li><strong>Cambio gradual frente a revolución:</strong> El conservadurismo burkeano no rechaza todo cambio; distingue entre la <em>reforma prudente</em> —necesaria para adaptar las instituciones a nuevas circunstancias sin romper su esencia— y la <em>revolución destructiva</em> que pretende hacer tabla rasa del pasado.</li>
             </ul>
 
-            <h3>Variantes y evolución</h3>
+            <h3>Variantes y evolución por regiones y épocas</h3>
             <p>A lo largo de los siglos XIX y XX, el conservadurismo se diversificó en múltiples vertientes según el contexto nacional y los desafíos políticos:</p>
             <ul>
                 <li><strong>Conservadurismo tradicionalista:</strong> Pone énfasis en la herencia cultural, la religión, la familia tradicional y el rechazo a la secularización o al relativismo moral acelerado.</li>
                 <li><strong>Conservadurismo liberal o constitucional:</strong> Integra el respeto a la tradición institucional con la defensa de la libertad individual, la propiedad privada, la separación de poderes y la economía de mercado.</li>
-                <li><strong>Conservadurismo social o compasivo:</strong> Sostiene que las élites y el Estado tienen el deber moral de velar por la cohesión comunitaria y aliviar la pobreza extrema para evitar la fractura social (ej. la tradición <em>One Nation</em> en el Reino Unido).</li>
+                <li><strong>Conservadurismo social o compasivo:</strong> Sostiene que las élites y el Estado tienen el deber moral de velar por la cohesión comunitaria y aliviar la pobreza extrema para evitar la fractura social (por ejemplo, la tradición <em>One Nation</em> en el Reino Unido).</li>
                 <li><strong>Neoconservadurismo:</strong> Surgido en Estados Unidos en la segunda mitad del siglo XX, combina la defensa de la democracia liberal y el libre mercado con una política exterior activa y la preocupación por el deterioro de los valores cívicos tradicionales.</li>
             </ul>
+
+            <h3>Críticas y debates</h3>
+            <p>Sus críticos señalan que apelar a la «tradición» o a las «instituciones heredadas» puede justificar privilegios injustos, desigualdades históricas o prácticas discriminatorias que existieron durante siglos antes de ser cuestionadas. Asimismo, se debate cómo definir qué parte de una tradición merece conservarse y qué parte debe abandonarse cuando las condiciones sociales y tecnológicas cambian.</p>
 
             <h3>Conceptos clave</h3>
             <div class="conceptos">
@@ -369,6 +381,9 @@
                 <li><strong>Libertarismo:</strong> Lleva la defensa de la autonomía individual y la propiedad privada hasta proponer un Estado mínimo (o su abolición total en el anarcocapitalismo).</li>
             </ul>
 
+            <h3>Críticas y debates</h3>
+            <p>Desde el comunitarismo y el republicanismo se ha criticado que el liberalismo pueda concebir al individuo de forma demasiado aislada o desarraigada de su comunidad; desde el marxismo y el socialismo se señala que la igualdad jurídica formal convive a menudo con desigualdades económicas profundas; y desde el conservadurismo tradicional se advierte sobre el debilitamiento de vínculos morales compartidos cuando todo se reduce a elecciones individuales.</p>
+
             <h3>Conceptos clave</h3>
             <div class="conceptos">
                 <span class="concepto-tag">Liberalismo</span>
@@ -393,55 +408,6 @@
             <div class="cita">"El fin de la ley no es abolir ni restringir, sino preservar y ampliar la libertad." — John Locke</div>
         </article>
 
-        <!-- ARTÍCULO 3: SOCIALISMO Y MARXISMO -->
-        <article class="tarjeta" data-epoca="contemporanea">
-            <span class="epoca">Teoría Política y Crítica Económica • Edad Contemporánea (Siglos XIX – XXI)</span>
-            <h2>Socialismo y Marxismo</h2>
-            <span class="subtitulo-ficha">Materialismo histórico, modos de producción, lucha de clases, plusvalía y emancipación</span>
-
-            <h3>Origen histórico</h3>
-            <p>El <strong>socialismo</strong> nació en el siglo XIX como respuesta a las durísimas condiciones de vida generadas por la Revolución industrial: jornadas laborales extremas, trabajo infantil, salarios de subsistencia y profunda desigualdad entre los propietarios de las fábricas y la masa obrera (proletariado). Los primeros socialistas —llamados por Marx «utópicos», como Robert Owen, Charles Fourier y Henri de Saint-Simon— propusieron comunidades cooperativas e igualitarias.</p>
-            <p>A mediados de siglo, <strong>Karl Marx</strong> y <strong>Friedrich Engels</strong> formularon el <em>socialismo científico</em> o <strong>marxismo</strong>, buscando demostrar que la superación del capitalismo no era solo un deseo moral, sino el resultado de las propias contradicciones históricas y económicas del sistema.</p>
-
-            <h3>Tesis centrales del marxismo</h3>
-            <ul>
-                <li><strong>Materialismo histórico:</strong> La historia humana no avanza principalmente por ideas abstractas ni por la voluntad de grandes reyes, sino por la manera en que cada sociedad organiza la producción material de su subsistencia. Sobre la <em>base económica</em> (fuerzas productivas y relaciones de producción) se levanta la <em>superestructura</em> (leyes, Estado, política, religión y cultura).</li>
-                <li><strong>Lucha de clases:</strong> Toda sociedad dividida en clases —esclavos y amos en la Antigüedad, siervos y señores en el feudalismo, proletariado y burguesía en el capitalismo— está atravesada por un conflicto estructural entre quienes poseen los medios de producción y quienes solo poseen su fuerza de trabajo.</li>
-                <li><strong>Teoría de la plusvalía y crítica económica:</strong> En <em>El capital</em>, Marx sostiene que la ganancia capitalista proviene del trabajo no remunerado del obrero (la diferencia entre el valor producido por el trabajador y el salario que recibe para subsistir).</li>
-                <li><strong>Alienación:</strong> Bajo la división capitalista del trabajo, el trabajador queda alienado del producto que fabrica, del propio proceso creativo, de su naturaleza humana y de sus compañeros.</li>
-            </ul>
-
-            <h3>Variantes y evolución</h3>
-            <p>En el siglo XX, el movimiento socialista se dividió profundamente entre:</p>
-            <ul>
-                <li><strong>Socialdemocracia y socialismo democrático:</strong> Aceptan la democracia parlamentaria y promueven reformas graduales, sindicatos fuertes y un Estado de bienestar que regule el mercado y redistribuya la riqueza.</li>
-                <li><strong>Marxismo-leninismo y socialismo de Estado:</strong> Propone la toma revolucionaria del poder mediante un partido de vanguardia y la nacionalización/planificación central de la economía.</li>
-                <li><strong>Teoría crítica y marxismo occidental:</strong> Corrientes como la Escuela de Fráncfort o el pensamiento de Antonio Gramsci centraron el análisis en la cultura, los medios de comunicación, la ideología y la hegemonía.</li>
-            </ul>
-
-            <h3>Conceptos clave</h3>
-            <div class="conceptos">
-                <span class="concepto-tag">Socialismo</span>
-                <span class="concepto-tag">Marxismo</span>
-                <span class="concepto-tag">Materialismo histórico</span>
-                <span class="concepto-tag">Lucha de clases</span>
-                <span class="concepto-tag">Plusvalía</span>
-                <span class="concepto-tag">Alienación</span>
-            </div>
-
-            <div class="biblio">
-                <div class="biblio-titulo">Referencias bibliográficas</div>
-                <ul>
-                    <li>Marx, K. y Engels, F. (1848). <em>Manifiesto del Partido Comunista</em>.</li>
-                    <li>Marx, K. (1867). <em>El capital: Crítica de la economía política</em> (Libro I). Madrid: Siglo XXI.</li>
-                    <li>Gramsci, A. (1971). <em>Cuadernos de la cárcel</em>.</li>
-                    <li>Hobsbawm, E. (2011). <em>Cómo cambiar el mundo: Marx y el marxismo 1840–2011</em>. Barcelona: Crítica.</li>
-                </ul>
-            </div>
-
-            <div class="cita">"Los filósofos no han hecho más que interpretar de diversos modos el mundo; de lo que se trata es de transformarlo." — Karl Marx</div>
-        </article>
-
     </main>
 
     <footer>
@@ -450,12 +416,80 @@
 
     <script>
         let epocaActual = 'todas';
+        const tarjetasOriginales = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('#grid .tarjeta').forEach(tarjeta => {
+                tarjetasOriginales.push({
+                    elemento: tarjeta,
+                    htmlInicial: tarjeta.innerHTML
+                });
+            });
+
+            const inputBuscador = document.getElementById('buscador');
+            inputBuscador.addEventListener('input', () => {
+                if (inputBuscador.value.trim() === '') {
+                    filtrar();
+                }
+            });
+        });
 
         function normalizar(texto) {
             return texto
                 .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "");
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function escaparRegex(texto) {
+            return texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function resaltarTextoEnNodo(nodo, termino) {
+            if (!termino) return;
+            const regex = new RegExp(`(${escaparRegex(termino)})`, 'gi');
+
+            if (nodo.nodeType === Node.TEXT_NODE) {
+                const texto = nodo.nodeValue;
+                if (!texto || !normalizar(texto).includes(normalizar(termino))) return;
+
+                // Buscamos coincidencias exactas o normalizadas por longitud del término
+                const fragmento = document.createDocumentFragment();
+                let ultimoIndice = 0;
+
+                // Coincidencia directa o insensible a tildes usando mapeo aproximado
+                const textoNorm = normalizar(texto);
+                const terminoNorm = normalizar(termino);
+                let pos = textoNorm.indexOf(terminoNorm);
+
+                while (pos !== -1) {
+                    if (pos > ultimoIndice) {
+                        fragmento.appendChild(document.createTextNode(texto.slice(ultimoIndice, pos)));
+                    }
+                    const mark = document.createElement('mark');
+                    mark.className = 'coincidencia';
+                    mark.textContent = texto.slice(pos, pos + terminoNorm.length);
+                    fragmento.appendChild(mark);
+
+                    ultimoIndice = pos + terminoNorm.length;
+                    pos = textoNorm.indexOf(terminoNorm, ultimoIndice);
+                }
+
+                if (ultimoIndice < texto.length) {
+                    fragmento.appendChild(document.createTextNode(texto.slice(ultimoIndice)));
+                }
+
+                if (fragmento.childNodes.length > 0 && nodo.parentNode) {
+                    nodo.parentNode.replaceChild(fragmento, nodo);
+                }
+            } else if (
+                nodo.nodeType === Node.ELEMENT_NODE &&
+                nodo.tagName !== 'SCRIPT' &&
+                nodo.tagName !== 'STYLE' &&
+                nodo.tagName !== 'MARK'
+            ) {
+                Array.from(nodo.childNodes).forEach(hijo => resaltarTextoEnNodo(hijo, termino));
+            }
         }
 
         function ejecutarBusqueda(event) {
@@ -471,45 +505,57 @@
         }
 
         function limpiarBusqueda() {
-            document.getElementById("buscador").value = "";
+            document.getElementById('buscador').value = '';
             epocaActual = 'todas';
-            document.querySelectorAll('.filtro-btn').forEach((btn, idx) => {
-                btn.classList.toggle('activo', idx === 0);
+            document.querySelectorAll('.filtro-btn').forEach(btn => {
+                btn.classList.toggle('activo', btn.getAttribute('data-epoca') === 'todas');
             });
             filtrar();
         }
 
         function filtrar() {
-            const consulta = normalizar(document.getElementById("buscador").value.trim());
-            const tarjetas = document.querySelectorAll(".tarjeta");
+            const consultaRaw = document.getElementById('buscador').value.trim();
+            const consultaNorm = normalizar(consultaRaw);
             let visibles = 0;
+            let primeraVisible = null;
 
-            tarjetas.forEach(tarjeta => {
-                const contenido = normalizar(tarjeta.innerText);
-                const epocaTarjeta = tarjeta.getAttribute("data-epoca");
+            tarjetasOriginales.forEach(({ elemento, htmlInicial }) => {
+                elemento.innerHTML = htmlInicial;
 
-                const coincideTexto = consulta === "" || contenido.includes(consulta);
-                const coincideEpoca = epocaActual === "todas" || epocaTarjeta === epocaActual;
+                const textoPlanoNorm = normalizar(elemento.innerText);
+                const epocaTarjeta = elemento.getAttribute('data-epoca');
+
+                const coincideTexto = consultaNorm === '' || textoPlanoNorm.includes(consultaNorm);
+                const coincideEpoca = epocaActual === 'todas' || epocaTarjeta === epocaActual;
 
                 if (coincideTexto && coincideEpoca) {
-                    tarjeta.style.display = "block";
+                    elemento.style.display = 'block';
+                    if (consultaNorm !== '') {
+                        resaltarTextoEnNodo(elemento, consultaRaw);
+                    }
                     visibles++;
+                    if (!primeraVisible) primeraVisible = elemento;
                 } else {
-                    tarjeta.style.display = "none";
+                    elemento.style.display = 'none';
                 }
             });
 
-            const contador = document.getElementById("contador");
-            const sinResultados = document.getElementById("sinResultados");
+            const contador = document.getElementById('contador');
+            const sinResultados = document.getElementById('sinResultados');
 
             if (visibles === 0) {
-                contador.textContent = "0 resultados encontrados";
-                sinResultados.style.display = "block";
+                contador.textContent = '0 resultados encontrados';
+                sinResultados.style.display = 'block';
             } else {
+                const sufijo = consultaRaw ? ` para "${consultaRaw}"` : '';
                 contador.textContent = visibles === 1
-                    ? "Mostrando 1 artículo extenso de investigación"
-                    : `Mostrando ${visibles} artículos extensos de investigación`;
-                sinResultados.style.display = "none";
+                    ? `Mostrando 1 artículo${sufijo}`
+                    : `Mostrando ${visibles} artículos${sufijo}`;
+                sinResultados.style.display = 'none';
+
+                if (consultaRaw && primeraVisible) {
+                    primeraVisible.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
             }
         }
     </script>
